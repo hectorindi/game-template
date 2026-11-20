@@ -1,0 +1,179 @@
+{
+    "group": "default",
+    "audioPath": "./assets/audio/",
+    "audio": [
+        {
+            "id": "Stop_1",
+            "src": "Stop_1.ogg"
+        },
+        {
+            "id": "Stop_2",
+            "src": "Stop_2.ogg"
+        },
+        {
+            "id": "Stop_3",
+            "src": "Stop_3.ogg"
+        },
+        {
+            "id": "Stop_4",
+            "src": "Stop_4.ogg"
+        },
+        {
+            "id": "Stop_5",
+            "src": "Stop_5.ogg"
+        },
+        {
+            "id": "Stop_6",
+            "src": "Stop_6.ogg"
+        },
+        {
+            "id": "Stop_7",
+            "src": "Stop_7.ogg"
+        },
+        {
+            "id": "Stop_8",
+            "src": "Stop_8.ogg"
+        },
+        {
+            "id": "Kraken_Entry_Title_Animation",
+            "src": "Kraken_Entry_Title_Animation.ogg"
+        },
+        {
+            "id": "Kraken_Entry_Title_Dismiss_Game_Plan",
+            "src": "Kraken_Entry_Title_Dismiss_Game_Plan.ogg"
+        },
+        {
+            "id": "Spin_Button",
+            "src": "Spin_Button.ogg"
+        },
+        {
+            "id": "Symbol_Deselect_Hide",
+            "src": "Symbol_Deselect_Hide.ogg"
+        },
+        {
+            "id": "Symbol_Select_Show",
+            "src": "Symbol_Select_Show.ogg"
+        },
+        {
+            "id": "Main_Reels_Music_Less_Tense_Full",
+            "src": "Main_Reels_Music_Less_Tense_Full.ogg"
+        },
+        
+        {
+            "id": "Free_Spins_Music",
+            "src": "Free_Spins_Music.ogg"
+        },
+        {
+            "id": "Spin_Stop_Final",
+            "src": "Spin_Stop_Final.ogg"
+        },
+        {
+            "id": "Transition_Mr_To_Wheel_To_Mr",
+            "src": "Transition_Mr_To_Wheel_To_Mr.ogg"
+        },
+        {
+            "id": "Transition_From_Black",
+            "src": "Transition_From_Black.ogg"
+        },
+        {
+            "id": "Transition_To_Black",
+            "src": "Transition_To_Black.ogg"
+        },
+        {
+            "id": "Winline_1",
+            "src": "Winline_1.ogg"
+        },
+        {
+            "id": "Winline_2",
+            "src": "Winline_2.ogg"
+        },
+        {
+            "id": "Winline_3",
+            "src": "Winline_3.ogg"
+        },
+        {
+            "id": "Winline_4",
+            "src": "Winline_4.ogg"
+        },
+        {
+            "id": "Vert_Reels_Anticipation_1",
+            "src": "Vert_Reels_Anticipation_1.ogg"
+        },
+        {
+            "id": "Vert_Reels_Anticipation_2",
+            "src": "Vert_Reels_Anticipation_2.ogg"
+        }, 
+        {
+            "id": "Vert_Reels_Anticipation_3",
+            "src": "Vert_Reels_Anticipation_3.ogg"
+        }, 
+        {
+            "id": "You_Won_Banner_Appear",
+            "src": "You_Won_Banner_Appear.ogg"
+        },
+        {
+            "id": "You_Won_Banner_Dismiss",
+            "src": "You_Won_Banner_Dismiss.ogg"
+        },
+        {
+            "id": "Big_Win_Winstages",
+            "src": "Big_Win_Winstages.ogg"
+        }, 
+        {
+            "id": "Big_Win_Coins",
+            "src": "Big_Win_Coins.ogg"
+        },
+        {
+            "id": "Big_Win_Initial_Popup",
+            "src": "Big_Win_Initial_Popup.ogg"
+        }, 
+        {
+            "id": "Mr_Spin_Win_Amount_Popup",
+            "src": "Mr_Spin_Win_Amount_Popup.ogg"
+        },        
+        {
+            "id": "Big_Win_Music_Loop",
+            "src": "Big_Win_Music_Loop.ogg"
+        }, 
+        {
+            "id": "Big_Win_End_Music_Hit",
+            "src": "Big_Win_End_Music_Hit.ogg"
+        },
+        {
+            "id": "Big_Win_Impact_Layer_03_02_26",
+            "src": "Big_Win_Impact_Layer_03_02_26.ogg"
+        },         
+        {
+            "id": "Counter_Tick",
+            "src": "Counter_Tick.ogg"
+        }, 
+        {
+            "id": "Spin_Reel_Force_Spin",
+            "src": "Spin_Reel_Force_Spin.ogg"
+        }, 
+        {
+            "id": "Spin_Reel_Force_Land",
+            "src": "Spin_Reel_Force_Land.ogg"
+        }, 
+        {
+            "id": "Any_Win_Music",
+            "src": "Any_Win_Music.ogg"
+        }, 
+        {
+            "id": "Generic_Toggle_Panel_Button",
+            "src": "Generic_Toggle_Panel_Button.ogg"
+        }, 
+        {
+            "id": "Big_Win_Bell_Medium",
+            "src": "Big_Win_Bell_Medium.ogg"
+        },
+        {
+            "id": "Win_Value_Pop_Up_Short",
+            "src": "Win_Value_Pop_Up_Short.ogg"
+        }, 
+        {
+            "id": "Win_Value_Pop_Up_Long",
+            "src": "Win_Value_Pop_Up_Long.ogg"
+        }
+    ]
+}

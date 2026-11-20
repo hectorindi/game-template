@@ -1,0 +1,668 @@
+{
+    "stage": {
+        "id": "stage0",
+        "children": [
+            {
+                "id": "slot",
+                "class": "GameMain",
+                "freespinEndGameCycleDelay": 500
+            },
+            {
+                "id": "gameSceneRoot",
+                "class": "DisplayObject",
+                "children": [
+                    {
+                        "id": "playWindowLandscape",
+                        "class": "DisplayObject",
+                        "x": 960,
+                        "y": 507,
+                        "mask": {
+                            "x": -1350,
+                            "y": -955,
+                            "width": 2700,
+                            "height": 1900
+                        }
+                    },
+                    {
+                        "id": "playWindowPortrait",
+                        "class": "DisplayObject",
+                        "x": 539,
+                        "y": 958,
+                        "mask": {
+                            "x": -2040,
+                            "y": -1345,
+                            "width": 3080,
+                            "height": 2699
+                        }   
+                    },
+                    {
+                        "id": "settingsWindowLandscape",
+                        "class": "DisplayObject",
+                        "x": 413,
+                        "y": 53,
+                        "mask": {                            
+                            "width": 1000,
+                            "height": 1200
+                        }
+                    },
+                    {
+                        "id": "settingsWindowPortrait",
+                        "class": "DisplayObject",
+                        "x": 53,
+                        "y": 413,
+                        "mask": {
+                            "width": 900,
+                            "height": 1000
+                        }   
+                    },
+                    {
+                        "id": "backgroundLandscape",
+                        "class": "BitmapObject",
+                        "layouts": true,
+                        "x": 960,
+                        "y": 507,
+                        "anchorX": 0.5,
+                        "anchorY": 0.5,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "forceHidden": true,
+                        "children":[
+                            {
+                                "id": "sea",
+                                "class": "BitmapObject",
+                                "y": 379,        
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_MainSea",
+                                    "group": "baseGame"
+                                }
+                            },                            
+                            {
+                                "id": "sky",
+                                "class": "BitmapObject",
+                                "y": -578,
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_MainSky",
+                                    "group": "baseGame"
+                                }
+                            },
+                            {
+                                "id": "clouds",
+                                "class": "SpineObject",
+                                "y": -194,
+                                "component": "cloudComponent"
+                            },
+                            {
+                                "id": "boatA",
+                                "class": "SpineObject",
+                                "x": 638,
+                                "y": 5,
+                                "animationMixes": [
+                                ],
+                                "startingAnimation":{
+                                    "id" :"Day",
+                                    "loop" : true
+                                },
+                                "spine" : {
+                                    "id": "bg_boatA",
+                                    "group": "baseGame"
+                                }
+                            },
+                            {
+                                "id": "ship",
+                                "class": "BitmapObject",
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_MainShipL",
+                                    "group": "baseGame"
+                                }
+                            }
+                        ],
+                        "mask": {
+                            "x": -1090,
+                            "y": -639,
+                            "width": 2180,
+                            "height": 1278
+                        }
+                    },
+                    {
+                        "id": "backgroundPortrait",
+                        "class": "BitmapObject",
+                        "layouts": true,
+                        "x": 539,
+                        "y": 958,
+                        "anchorX": 0.5,
+                        "anchorY": 0.5,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "forceHidden": true,
+                        "children":[
+                            {                                
+                                "id": "sea",
+                                "class": "BitmapObject",
+                                "y": 379,        
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_MainSea",
+                                    "group": "baseGame"
+                                }                                    
+                            },
+                            {
+                                "id": "sky",
+                                "class": "BitmapObject",
+                                "y": -578,
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_MainSky",
+                                    "group": "baseGame"
+                                }
+                            },
+                            {
+                                "id": "clouds",
+                                "class": "SpineObject",
+                                "y": -194,
+                                "component": "cloudComponent"
+                            },
+                            {
+                                "id": "boatA",
+                                "class": "SpineObject",
+                                "x": 509,
+                                "y": 5,
+                                "animationMixes": [
+                                ],
+                                "startingAnimation":{
+                                    "id" :"Day",
+                                    "loop" : true
+                                },
+                                "spine" : {
+                                    "id": "bg_boatA",
+                                    "group": "baseGame"
+                                }
+                            },
+                            {
+                                "id": "ship",
+                                "class": "BitmapObject",
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_MainShipP",
+                                    "group": "baseGame"
+                                }
+                            }
+                        ],
+                        "mask": {
+                            "x": -2040,
+                            "y": -891,
+                            "width": 3080,
+                            "height": 1800
+                        }
+                    },
+                    {
+                        "id": "bigBootyStormLandscape",
+                        "class": "BitmapObject",
+                        "layouts": true,
+                        "alpha": 0,
+                        "x": 960,
+                        "y": 507,
+                        "anchorX": 0.5,
+                        "anchorY": 0.5,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "forceHidden": true,
+                        "children":[
+                            {                                
+                                "id": "sea",
+                                "class": "BitmapObject",
+                                "y": 379,        
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_BBSea",
+                                    "group": "freeSpins"
+                                }                                    
+                            },
+                            {
+                                "id": "sky",
+                                "class": "SpineObject",
+                                "y": -578,
+                                "animationMixes": [
+                                ],
+                                "startingAnimation":{
+                                    "id" :"static",
+                                    "loop" : true
+                                },
+                                "spine" : {
+                                    "id": "skyLightning",
+                                    "group": "freeSpins"
+                                }
+                            },
+                            {
+                                "id": "boatAStormL",
+                                "class": "SpineObject",
+                                "x": 638,
+                                "y": 5,
+                                "animationMixes": [
+                                ],
+                                "startingAnimation":{
+                                    "id" :"Storm",
+                                    "loop" : true
+                                },
+                                "spine" : {
+                                    "id": "bg_boatA",
+                                    "group": "baseGame"
+                                }
+                            }
+                        ],
+                        "mask": {
+                            "x": -1090,
+                            "y": -639,
+                            "width": 2180,
+                            "height": 1278
+                        }
+                    },
+                    {
+                        "id": "bigBootyStormPortrait",
+                        "class": "BitmapObject",
+                        "layouts": true,
+                        "alpha": 0,
+                        "x": 539,
+                        "y": 958,
+                        "anchorX": 0.5,
+                        "anchorY": 0.5,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "forceHidden": true,
+                        "children":[
+                            {
+                                "id": "sea",
+                                "class": "BitmapObject",
+                                "y": 379,        
+                                "anchorX": 0.5,
+                                "anchorY": 0.5,
+                                "image": {
+                                    "id": "scene_BBSea",
+                                    "group": "freeSpins"
+                                }                                    
+                            },
+                            {
+                                "id": "sky",
+                                "class": "SpineObject",
+                                "y": -578,
+                                "animationMixes": [
+                                ],
+                                "startingAnimation":{
+                                    "id" :"static",
+                                    "loop" : true
+                                },
+                                "spine" : {
+                                    "id": "skyLightning",
+                                    "group": "freeSpins"
+                                }
+                            },                            
+                            {
+                                "id": "boatAStormP",
+                                "class": "SpineObject",
+                                "x": 509,
+                                "y": 5,
+                                "animationMixes": [
+                                ],
+                                "startingAnimation":{
+                                    "id" :"Storm",
+                                    "loop" : true
+                                },
+                                "spine" : {
+                                    "id": "bg_boatA",
+                                    "group": "baseGame"
+                                }
+                            }
+                        ],
+                        "mask": {
+                            "x": -2040,
+                            "y": -891,
+                            "width": 3080,
+                            "height": 1800
+                        }
+                    },
+                    
+                    {
+                        "id": "backgroundStormLandscape",
+                        "class": "BitmapObject",
+                        "layouts": true,
+                        "alpha": 0,
+                        "x": 960,
+                        "y": 507,
+                        "anchorX": 0.5,
+                        "anchorY": 0.5,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "image": {
+                            "id": "scene_FS_L",
+                            "group": "freeSpins"
+                        }                        
+                    },
+                    {
+                        "id": "backgroundStormPortrait",
+                        "class": "BitmapObject",
+                        "layouts": true,
+                        "alpha": 0,
+                        "x": 539,
+                        "y": 958,
+                        "anchorX": 0.5,
+                        "anchorY": 0.5,
+                        "scale": {
+                            "x": 1.5,
+                            "y": 1.5
+                        },
+                        "image": {
+                            "id": "scene_FS_P",
+                            "group": "freeSpins"
+                        }                        
+                    },                    
+                    {
+                        "id": "rainEmitterBehind",
+                        "class": "Emitter",
+                        "group": "emitters",
+                        "component": "rainEmitterComponent"
+                    },
+                    {
+                        "id": "Reels",
+                        "class": "SGFeature"
+                    },           
+                    {
+                        "id": "wheelScreenDim",
+                        "class": "ScreenDimmer",
+                        "component": "wheelScreenDimComponent"
+                    },
+                    {
+                        "id": "wheel",
+                        "class": "GAMEWheel",
+                        "component": "krakenWheel"
+                    },
+                    {
+                        "id": "reelSet",
+                        "class": "DisplayObject",
+                        "component": "reelSet"
+                    },
+                    {
+                        "id": "reelsetFrame",
+                        "class": "SpineObject",
+                        "component": "reelsetFrame"
+                    },
+                    {
+                        "id": "portraitLogo",
+                        "class": "DisplayObject",
+                        "component": "portraitLogo"
+                    },
+                    {
+                        "id": "desktopLogos",
+                        "class": "DisplayObject",
+                        "component": "desktopLogos"
+                    },
+                    {
+                        "id": "lanternsSet",
+                        "class": "DisplayObject",
+                        "component": "lanternsSet"
+                    },
+                    {
+                        "id": "reelsetFrame2",
+                        "class": "SpineObject",
+                        "visible": false,
+                        "component": "reelsetFrame2"
+                    },
+                    {
+                        "id": "buyBonusOpenButtonContainer",
+                        "class": "ScreenAnchoredContainer",
+                        "component": "buyBonusOpenButtonContainerComponent"
+                    },
+                    
+                    {
+                        "id": "featureManager",
+                        "class": "GAMEFeatureManager",
+                        "minimiseAutoplayFeatures" : ["wheel", "bigBooty"],
+                        "turboFeatures": ["wheel", "bigBooty","giantChestFreespins", "ACashAward", "BLargeChests"],
+                        "orderedFeatures": ["wheel", "bigBooty","giantChestFreespins", "ACashAward", "BLargeChests"],
+                        "reelSpinFeatureManager": "reelSpinFeatureManager",
+                        "preWinFeatureManager": "preWinFeatureManager",
+                        "postWinFeatureManager": "postWinFeatureManager",
+                        "offReelFeatureManager": "offReelFeatureManager"
+                    },
+                    {
+                        "id": "reelSpinFeatureManager",
+                        "class": "SGSpinFeatureManager"
+                    },
+                    {
+                        "id": "preWinFeatureManager",
+                        "class": "SGPreWinFeatureManager"
+                    },
+                    {
+                        "id": "postWinFeatureManager",
+                        "class": "SGPostWinFeatureManager"
+                    },
+                    {
+                        "id": "offReelFeatureManager",
+                        "class": "SGOffReelFeatureManager"
+                    },
+                    {
+                        "id": "transitionManager",
+                        "class": "TransitionManager",
+                        "layouts": true
+                    },
+                    {
+                        "id": "giantChestFreespins",
+                        "class": "GAMEFreeSpins",
+                        "component": "wildCashComponent"
+                    },
+                    {
+                        "id": "bigBooty",
+                        "class": "ReleaseTheKraken",
+                        "component": "ReleaseTheKrakenComponent"
+                    },
+                    {
+                        "id": "rainEmitter",
+                        "class": "Emitter",
+                        "group": "emitters",
+                        "component": "rainEmitterComponent"
+                    },
+                    {
+                        "id": "transitionSilhouette",
+                        "class": "SpineObject",
+                        "component": "transitionSilhouette"
+                    },
+                    {
+                        "id": "introBB2",
+                        "class": "BitmapObject",
+                        "component": "introBB2Component"
+                    },                    
+                    {
+                        "id": "symbolPopup",
+                        "class": "SymbolPopup",
+                        "component": "symbolPopupComponent"
+                    },
+                    {
+                        "id": "wheelEmitters",
+                        "class": "ParticleEmitters",
+                        "component": "wheelEmittersComponent"
+                    },
+                    {
+                        "id": "wheelFreespinExplosionEmitters",
+                        "class": "ParticleEmitters",
+                        "component": "wheelFreespinExplosionEmittersComponent"
+                    },
+                    
+                    {
+                        "id": "introGateways",
+                        "class": "GAMEBonusIntro",
+                        "component": "introGateways"
+                    },
+                    {
+                        "id": "freespinComplete",
+                        "class": "FreespinOutro",
+                        "component": "freespinComplete"
+                    },
+                    {
+                        "id": "guiWheelClick",
+                        "class": "GuiClick",
+                        "x": 0,
+                        "y": 0,
+                        "activationEvent": "initWheelClickToContinue",
+                        "width": 2920,
+                        "height": 2920,
+                        "mouseEnabled": false,
+                        "cursor": "pointer"
+                    },
+                    {
+                        "id": "guiContainer",
+                        "class": "DisplayObject",
+                        "component": "guiContainer"
+                    },
+                    {
+                        "id": "buyBonusRoot",
+                        "class": "BuyABonusRoot",
+                        "component": "buyBonusRootComponent",
+                        "buyBonusDefinitions": [
+                            {
+                                "bonusType": "buy-wheel",
+                                "multiplier": 40,
+                                "imageScale": 0.8,
+                                "imageOffset": 20,
+                                "confirmImageOffset": 0
+                            },
+                            {
+                                "bonusType": "buy-freespins",
+                                "multiplier": 100,
+                                "imageScale": 0.8
+                            },
+                            {
+                                "bonusType": "buy-big-booty",
+                                "multiplier": 200,
+                                "imageOffset": -35,
+                                "confirmImageOffset": 0
+                            }
+                        ]
+                    },
+                    {
+                        "id": "wildCashEmitters",
+                        "class": "ParticleTweenEmitters",
+                        "component": "wildCashEmittersComponent"
+                    },
+                    {
+                        "id": "wildCashParticleContainer",
+                        "class": "DisplayObject"
+                    },
+                    {
+                        "id": "krakenParticleContainer",
+                        "class": "DisplayObject"
+                    },
+                    {
+                        "id": "announceWheelSymbols",
+                        "class": "AnnounceWheelSymbols"
+                    },
+                    {
+                        "id": "dimmedBackground",
+                        "class": "ScreenDimmer",
+                        "visible": false,
+                        "component": "dimmedBackgroundContainer"
+                    },
+                    {
+                        "id": "winManager",
+                        "class": "GAMEWinManager",
+                        "showValueOnWinLine": false
+                    },
+                    {
+                        "id": "bigWinEmittersContainer",
+                        "class": "DisplayObject",
+                        "component": "bigWinEmittersContainerComponent"
+                    },
+                    {
+                        "id": "bigWinCoreManagerContainer",
+                        "class": "ScreenAnchoredContainer",
+                        "component": "bigWinCoreManagerContainerComponent"
+                    },
+                    {
+                        "id": "bigWinObjectContainer",
+                        "class": "ScreenAnchoredContainer",
+                        "component": "bigWinObjectContainerComponent"
+                    },
+                    
+                    {
+                        "id": "guiClick",
+                        "class": "GuiClick",
+                        "width": 3120,
+                        "height": 3280,
+                        "mouseEnabled": false,
+                        "cursor": "pointer"
+                    },
+                    {
+                        "id": "guiClickWildCashAward",
+                        "class": "GuiClick",
+                        "activationEvent": "initWildCashAwardClickToContinue",
+                        "cancelEvent": "cancelWildCashAwardClickToContinue",
+                        "width": 3120,
+                        "height": 3280,
+                        "mouseEnabled": false,
+                        "cursor": "pointer"
+                    },
+                    {
+                        "id": "guiClickSkipWins",
+                        "class": "GuiClick",
+                        "activationEvent": "initClickToSkipWins",
+                        "cancelEvent": "cancelClickToSkipWins",
+                        "width": 3120,
+                        "height": 3280,
+                        "mouseEnabled": false,
+                        "cursor": "pointer"
+                    },
+                    {
+                        "id": "guiClickSkipBigWins",
+                        "class": "GuiClick",
+                        "activationEvent": "initClickToSkipBigWin",
+                        "cancelEvent": "cancelClickToSkipBigWin",
+                        "width": 3120,
+                        "height": 3280,
+                        "mouseEnabled": false,
+                        "cursor": "pointer"
+                    },
+                    
+                    {
+                        "id": "gameIntroManager",
+                        "class": "GAMEGameIntroManager",
+                        "component": "gameIntroManager"
+                    },
+                    {
+                        "id": "realityCheckManager",
+                        "class": "RealityCheckManager"
+                    },                    
+                    {
+                        "id": "alertmanager",
+                        "class": "AlertManager"
+                    },
+                    {
+                        "id": "poolManager",
+                        "class": "PoolManager",
+                        "component": "poolManagerComponent"
+                    },
+                    {
+                        "id": "debugProperties",
+                        "class": "DisplayObject"
+                    }
+                ]
+            }
+        ]
+    }
+}

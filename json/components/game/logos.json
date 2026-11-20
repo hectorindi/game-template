@@ -1,0 +1,188 @@
+{
+    "dependencies": {},
+    "components": [
+    {
+            "name": "desktopLogos",
+            "x": 834,
+            "y": 504,
+            "layouts": true,
+            "useSpecifiedLayout": "backgroundLandscapeLayout",
+            "scale": {
+                "x": 1,
+                "y": 1
+            },
+            "children": [
+                {
+                    "id": "baseGameLogoContainerDesktop",
+                    "class": "YmirBasicObject",                    
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "viewSettings": [
+                        {
+                            "listener": "logoStatic",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "L_Static",
+                                    "spineLoop": true,
+                                    "endSpineVisible": true
+                                }
+                                
+                            ]
+                        },
+                        {
+                            "listener": "playLogoAnim",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "L_Anim",
+                                    "spineLoop": false,
+                                    "runEventOnComplete": "logoStatic",
+                                    "endSpineVisible": true
+                                }
+                            ]
+                        },
+                        {
+                            "listener": "playBBLogoAnim",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "L_Anim",
+                                    "spineLoop": false,
+                                    "runEventOnComplete": "playBBLogoStatic",
+                                    "endSpineVisible": true
+                                }
+                            ]
+                        },
+                        {
+                            "listener": "playBBLogoStatic",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "L_Static",
+                                    "spineLoop": true,
+                                    "endSpineVisible": true
+                                }
+                            ]
+                        }
+                    ],
+                    "children": [
+                        {
+                            "id": "baseGameLogo",
+                            "class": "SpineObject",
+                            "animationMixes": [
+                            ],
+                            "startingAnimation":{
+                                "id" :"L_Static",
+                                "loop" : true
+                            },
+                            "spine" : {
+                                "id": "baseGameLogo",
+                                "group": "baseGame"
+                            }
+                        }
+                    ]
+                }                
+            ]
+        },
+        
+        {
+            "name": "portraitLogo",
+            "x": 535,
+            "y": 967,
+            "layouts": true,
+            "useSpecifiedLayout": "backgroundPortraitLayout",
+            "children": [
+                {
+                    "id": "baseGameLogoContainerPortrait",
+                    "class": "YmirBasicObject",                    
+                    "viewSettings": [
+                        {
+                            "listener": "logoStatic",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "P_Static",
+                                    "spineLoop": true,
+                                    "endSpineVisible": true
+                                }
+                                
+                            ]
+                        },
+                        {
+                            "listener": "playLogoAnim",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "P_Anim",
+                                    "spineLoop": false,
+                                    "runEventOnComplete": "logoStatic",
+                                    "endSpineVisible": true
+                                }
+                            ]
+                        },
+                        {
+                            "listener": "playBBLogoAnim",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "P_Anim_BB",
+                                    "spineLoop": false,
+                                    "runEventOnComplete": "playBBLogoStatic",
+                                    "endSpineVisible": true
+                                }
+                            ]
+                        },
+                        {
+                            "listener": "playBBLogoStatic",
+                            "viewList": [
+                                {
+                                    "name": "baseGameLogo",
+                                    "paramsAllTrue": false,
+                                    "display": true,
+                                    "spineAnimName": "P_StaticBB",
+                                    "spineLoop": true,
+                                    "endSpineVisible": true
+                                }
+                            ]
+                        }
+                    ],
+                    "children": [
+                        {
+                            "id": "baseGameLogo",
+                            "class": "SpineObject",
+                            "animationMixes": [
+                            ],
+                            "startingAnimation":{
+                                "id" :"P_Static",
+                                "loop" : true
+                            },
+                            "spine" : {
+                                "id": "baseGameLogo",
+                                "group": "baseGame"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

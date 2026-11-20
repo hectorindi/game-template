@@ -1,0 +1,18 @@
+{
+    "dependencies": {},
+    "components": [        
+        {
+            "name": "symbolBackgroundSpineComponent-9",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"1x1",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_BGs",
+                "group": "symbols"
+            }
+        }
+    ]
+}

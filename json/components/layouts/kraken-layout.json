@@ -1,0 +1,1043 @@
+{
+    "components": [
+        {
+            "name": "lightningContainerLandscapeLayout",
+            "tags": ["portrait"],
+            "visible": false,
+            "preGenerated": 12,
+            "activateEvents":[
+                {
+                    "listener": "createLightning",                    
+                    "lightningProperties": [
+                        {"thickness": 1, "height": 100, "component": "lightningComponent","spawnRangeX": [-400, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 2, "height": 200, "component": "lightningComponent","spawnRangeX": [-400, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 3, "height": 300, "component": "lightningComponent","spawnRangeX": [-400, 540], "spawnRangeY": [-400, -400],"audio": "lightningAudio"}]                        
+                    
+                }
+            ]
+        },
+        {
+            "name": "lightningContainerLandscapeLayout",
+            "tags": ["landscape"],
+            "visible": true,
+            "preGenerated": 12,
+            "activateEvents":[
+                {
+                    "listener": "createLightning",                   
+                    "lightningProperties": [
+                        {"thickness": 1, "height": 100, "component": "lightningComponent","spawnRangeX": [-700, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 2, "height": 200, "component": "lightningComponent","spawnRangeX": [-700, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 3, "height": 300, "component": "lightningComponent","spawnRangeX": [-700, 540], "spawnRangeY": [-400, -400],"audio": "lightningAudio"}]                        
+                    
+                }
+            ]
+
+        },
+        {
+            "name": "lightningContainerPortraitLayout",
+            "tags": ["portrait"],
+            "visible": true,
+            "preGenerated": 12,
+            "activateEvents":[
+                {
+                    "listener": "createLightning",                    
+                    "lightningProperties": [
+                        {"thickness": 1, "height": 100, "component": "lightningComponent","spawnRangeX": [-400, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 2, "height": 200, "component": "lightningComponent","spawnRangeX": [-400, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 3, "height": 300, "component": "lightningComponent","spawnRangeX": [-400, 540], "spawnRangeY": [-400, -400],"audio": "lightningAudio"}]                        
+                    
+                }
+            ]
+        },
+        {
+            "name": "lightningContainerPortraitLayout",
+            "tags": ["landscape"],
+            "visible": false,
+            "preGenerated": 12,
+            "activateEvents":[
+                {
+                    "listener": "createLightning",                   
+                    "lightningProperties": [
+                        {"thickness": 1, "height": 100, "component": "lightningComponent","spawnRangeX": [-700, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 2, "height": 200, "component": "lightningComponent","spawnRangeX": [-700, 540], "spawnRangeY": [-350, -350],"audio": "lightningAudio"},
+                        {"thickness": 3, "height": 300, "component": "lightningComponent","spawnRangeX": [-700, 540], "spawnRangeY": [-400, -400],"audio": "lightningAudio"}]                        
+                    
+                }
+            ]
+
+        },
+        {
+            "name": "bigBootyLayout",
+            "tags": ["portrait"],
+            "maxWinLevelYPosition": 1200,
+            "maxWinYPosition": 1673,
+            "winshineTentacleScales": [
+                0.45,
+                0.5,
+                0.6,
+                0.7,
+                0.7,
+                0.7,
+                0.7,
+                0.6,
+                0.6,
+                0.55
+            ],
+            "valueTentacleScales": [
+                0.8,
+                0.8,
+                0.9,
+                1,
+                1,
+                1,
+                1,
+                0.9,
+                0.9,
+                0.8
+            ],
+            "winshineTentaclePathXExtra": [
+                25,
+                25,
+                35,
+                50,
+                50,
+                50,
+                50,
+                35,
+                35,
+                25
+            ]
+        },
+        {
+            "name": "bigBootyLayout",
+            "tags": ["landscape"],
+            "maxWinLevelYPosition": 700,
+            "maxWinYPosition": 834,
+            "winshineTentacleScales": [
+                0.55,
+                0.55,
+                0.6,
+                0.7,
+                0.7,
+                0.7,
+                0.7,
+                0.6,
+                0.6,
+                0.55
+            ],
+            "valueTentacleScales": [
+                0.8,
+                0.8,
+                0.9,
+                1,
+                1,
+                1,
+                1,
+                0.9,
+                0.9,
+                0.8
+            ],
+            "winshineTentaclePathXExtra": [
+                25,
+                25,
+                35,
+                50,
+                50,
+                50,
+                50,
+                35,
+                35,
+                25
+            ]
+        },
+        {
+            "name": "minMaxDisplayLayout",
+            "tags": ["portrait"],
+            "x": 544,
+            "y": 1673
+        },
+        {
+            "name": "minMaxDisplayLayout",
+            "tags": ["landscape"],
+            "x": 949,
+            "y": 834
+        },
+        {
+            "name": "gameTrailLayout",
+            "tags": ["portrait"],
+            "scale": {
+                "x": 1.5,
+                "y": 1.5
+            },
+            "x": 505,
+            "y": 202,
+            "mask": {
+                "x": -336,
+                "y": -100,
+                "alpha": 0.5,
+                "width": 712,
+                "height": 350,
+                "image": {
+                    "id": "BB_trailMask",
+                    "group": "kraken"
+                }
+            },
+            "trailProperties": [
+                {
+                    "trailIndexs": [0],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",
+                    "x": -234,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [1],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",
+                    "x": -142,
+                    "y": 0,
+                    "stopMove":true
+                    
+                },
+                {
+                    "trailIndexs": [2],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",
+                    "x": -50,
+                    "y": 0,
+                    "stopMove": true 
+                    
+                },
+                {
+                    "trailIndexs": [3,4],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",
+                    "levelUp": "BB_trail_lvlUp0",
+                    "group": "featureLang",
+                    "x": 42,
+                    "y": 0,
+                    "stopMove": true 
+                    
+                },
+                {
+                    "trailIndexs": [5],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "x": 134,     
+                    "y": 0                    
+                },
+                {
+                    "trailIndexs": [6],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "x": 226,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [7],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "x": 318,
+                    "y": 0                   
+                },
+                {
+                    "trailIndexs": [8,9],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "levelUp": "BB_trail_lvlUp0",
+                    "group": "featureLang",
+                    "x": 410,
+                    "y": 0                   
+                },
+                {
+                    "trailIndexs": [10],
+                    "onImage": "BB_trail_gold",
+                    "offImage": "BB_trail_Off",
+                    "x": 502,
+                    "y": 0                   
+                },
+                {
+                    "trailIndexs": [11],
+                    "onImage": "BB_trail_gold",
+                    "offImage": "BB_trail_Off",
+                    "x": 594,
+                    "y": 0
+                },
+                {
+                    "trailIndexs": [12],
+                    "onImage": "BB_trail_gold",
+                    "offImage": "BB_trail_Off",
+                    "x": 686,
+                    "y": 0,
+                    "stopMove": true
+                    
+                },
+                {
+                    "trailIndexs": [13,14,15,16,17,18,19,20,21,22,23],
+                    "onImage": "BB_trail_red",
+                    "offImage": "BB_trail_Off",
+                    "levelUp": "BB_trail_lvlUp4",
+                    "group": "featureLang",
+                    "x": 778,
+                    "y": 0,
+                    "stopMove": true
+                }
+            ]
+        },
+        {
+            "name": "gameTrailLayout",
+            "tags": ["landscape"],
+            "scale": {
+                "x": 1,
+                "y": 1
+            },
+            "x": 960,
+            "y": 60,
+            "mask": {
+                "x": -1100,
+                "y": -100,
+                "width": 2000,
+                "height": 350
+            },
+            "trailProperties": [
+                {
+                    "trailIndexs": [0],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",        
+                    "x": -506,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [1],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",
+                    "x": -414,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [2],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",
+                    "x": -322,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [3,4],
+                    "onImage": "BB_trail_bronze",
+                    "offImage": "BB_trail_Off",
+                    "levelUp": "BB_trail_lvlUp0",
+                    "group": "featureLang",
+                    "x": -230,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [5],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "x": -138,                        
+                    "y": 0                    
+                },
+                {
+                    "trailIndexs": [6],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "x": -46,                        
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [7],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "x": 46,                        
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [8,9],
+                    "onImage": "BB_trail_silver",
+                    "offImage": "BB_trail_Off",
+                    "levelUp": "BB_trail_lvlUp0",
+                    "group": "featureLang",
+                    "x": 138,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [10],
+                    "onImage": "BB_trail_gold",
+                    "offImage": "BB_trail_Off",
+                    "x": 230,
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [11],
+                    "onImage": "BB_trail_gold",
+                    "offImage": "BB_trail_Off",
+                    "x": 322,            
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [12],
+                    "onImage": "BB_trail_gold",
+                    "offImage": "BB_trail_Off",
+                    "x": 414,             
+                    "y": 0
+                    
+                },
+                {
+                    "trailIndexs": [13,14,15,16,17,18,19,20,21],
+                    "onImage": "BB_trail_red",
+                    "offImage": "BB_trail_Off",
+                    "levelUp": "BB_trail_lvlUp4",
+                    "group": "featureLang",
+                    "x": 506,                                               
+                    "y": 0                    
+                }
+            ]
+        },
+        {
+            "name": "gameTrailBackgroundLayout",
+            "tags": ["portrait"],            
+            "visible": false
+        },
+        {
+            "name": "gameTrailBackgroundLayout",
+            "tags": ["landscape"],            
+            "visible": true
+        },
+        
+        {
+            "name": "krakenTotalLayout",
+            "tags": ["portrait"],            
+            "x": 920,
+            "y": 0
+        },
+        {
+            "name": "krakenTotalLayout",
+            "tags": ["landscape"],            
+            "x": 940,
+            "y": 1000
+        },
+        
+        {
+            "name": "levelCongratsLayout",
+            "tags": ["portrait"],            
+            "x": 920,
+            "y": 200
+        },
+        {
+            "name": "levelCongratsLayout",
+            "tags": ["landscape"],            
+            "x": 960,
+            "y": 87
+        },
+        
+        {
+            "name": "transitionSilhouetteLayout",
+            "tags": ["portrait"],            
+            "x": 537,
+            "y": 873
+        },
+        {
+            "name": "transitionSilhouetteLayout",
+            "tags": ["landscape"],    
+            "x": 964,
+            "y": 500
+        },
+        {
+            "name": "introBB2Layout",
+            "tags": ["portrait"],            
+            "x": 537,
+            "y": 873
+        },
+        {
+            "name": "introBB2Layout",
+            "tags": ["landscape"],    
+            "x": 964,
+            "y": 500
+        },
+        
+        {
+            "name": "theKrakenLayout",
+            "tags": ["portrait"],
+            "x": 529,
+            "y": 819
+        },
+        {
+            "name": "theKrakenLayout",
+            "tags": ["landscape"],
+            "x": 949,
+            "y": 498
+        },
+        {
+            "name": "krakenTentacle0Layout",
+            "tags": ["landscape"],
+            "x": 364,
+            "y": 211,
+            "scale": {
+                "x": -0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "krakenTentacle0Layout",
+            "tags": ["portrait"],
+            "x": 261,
+            "y": 69,
+            "scale": {
+                "x": -0.7,
+                "y": 0.7
+            }
+        },
+        {
+            "name": "tentacle1SplashLayout",
+            "tags": ["landscape"],
+            "x": 65,
+            "y": -527,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "tentacle1SplashLayout",
+            "tags": ["portrait"],
+            "x": 261,
+            "y": -289,
+            "scale": {
+                "x": 0.7,
+                "y": 0.7
+            }
+        },
+        {
+            "name": "tentacle2SplashContainerLayout",
+            "tags": ["landscape"],
+            "x": 252,
+            "y": 300,
+            "mask": {
+                "x": 0,
+                "y": 0,
+                "width": 800,
+                "height": 210
+            }
+        },
+        {
+            "name": "tentacle2SplashContainerLayout",
+            "tags": ["portrait"],
+            "x": -50,
+            "y": 376,
+            "mask": {
+                "x": -255,
+                "y": -100,
+                "width": 800,
+                "height": 350
+            }
+        },
+        {
+            "name": "tentacle3SplashContainerLayout",
+            "tags": ["landscape"],
+            "x": -860,
+            "y": 300,
+            "mask": {
+                "x": 0,
+                "y": 0,
+                "width": 800,
+                "height": 210
+            }
+        },
+        {
+            "name": "tentacle3SplashContainerLayout",
+            "tags": ["portrait"],
+            "x": -632,
+            "y": 376,
+            "mask": {
+                "x": -255,
+                "y": -100,
+                "width": 800,
+                "height": 350
+            }
+        },
+        {
+            "name": "tentacleLandscapeLeftSplashLayout",
+            "tags": ["landscape"],
+            "x": -860,
+            "y": 100,
+            "visible": true,
+            "mask": {
+                "x": 0,
+                "y": 0,
+                "width": 800,
+                "height": 210
+            }
+        },
+        {
+            "name": "tentacleLandscapeLeftSplashLayout",
+            "tags": ["portrait"],
+            "x": -632,
+            "y": 376,
+            "visible": false,
+            "mask": {
+                "x": -255,
+                "y": -100,
+                "width": 800,
+                "height": 350
+            }
+        },
+        {
+            "name": "tentacleLandscapeRightSplashLayout",
+            "tags": ["landscape"],
+            "x": 252,
+            "y": 100,
+            "visible": true,
+            "mask": {
+                "x": 0,
+                "y": 0,
+                "width": 800,
+                "height": 210
+            }
+        },
+        {
+            "name": "tentacleLandscapeRightSplashLayout",
+            "tags": ["portrait"],
+            "x": -632,
+            "y": 376,
+            "visible": false,
+            "mask": {
+                "x": -255,
+                "y": -100,
+                "width": 800,
+                "height": 350
+            }
+        },
+        
+
+
+        
+        {
+            "name": "tentaclePortraitSplashLayout",
+            "tags": ["landscape"],
+            "visible": false,
+            "x": 370,
+            "y": 138,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "tentaclePortraitSplashLayout",
+            "tags": ["portrait"],
+            "visible": true,
+            "x": 261,
+            "y": 264,
+            "scale": {
+                "x": 0.7,
+                "y": 0.7
+            }
+        },
+        
+        {
+            "name": "tentacle4SplashLayout",
+            "tags": ["landscape"],
+            "x": 370,
+            "y": 138,
+            "visible": true,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "tentacle4SplashLayout",
+            "tags": ["portrait"],
+            "x": 261,
+            "y": 640,
+            "visible": false,
+            "scale": {
+                "x": 0.7,
+                "y": 0.7
+            }
+        },
+        
+        {
+            "name": "krakenTentacle1Layout",
+            "tags": ["landscape"],
+            "x": 706,
+            "y": 206,
+            "scale": {
+                "x": -0.8,
+                "y": 0.8
+            },
+            "rotation": 16,
+            "mask": {
+                "x": -483,
+                "y": -1113,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle1Layout",
+            "tags": ["portrait"],
+            "x": 324,
+            "y": 404,
+            "scale": {
+                "x": -0.8,
+                "y": 0.8
+            },
+            "rotation": 3.5,
+            "mask": {
+                "x": -483,
+                "y": -1374, 
+                "width": 930,
+                "height": 1160 
+            }
+        },
+        {
+            "name": "krakenTentacle2Layout",
+            "tags": ["landscape"],
+            "x": 584,
+            "y": 489,
+            "scale": {
+                "x": 0.9,
+                "y": 0.9
+            },
+            "rotation": 5,
+            "mask": {
+                "x": -483,
+                "y": -1352,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle2Layout",
+            "tags": ["portrait"],
+            "x": 335,
+            "y": 701,
+            "scale": {
+                "x": 0.9,
+                "y": 0.9
+            },
+            "rotation": 5,
+            "mask": {
+                "x": -483,
+                "y": -1539, 
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle3Layout",
+            "tags": ["landscape"],
+            "x": 688,
+            "y": 970,
+            "scale": {
+                "x": -1,
+                "y": 1
+            }
+        },
+        {
+            "name": "krakenTentacle3Layout",
+            "tags": ["portrait"],
+            "x": 339,
+            "y": 1247,
+            "scale": {
+                "x": -1,
+                "y": 1
+            }
+            
+        },
+        {
+            "name": "krakenTentacle4Layout",
+            "tags": ["landscape"],
+            "x": -329,
+            "y": 890,
+            "scale": {
+                "x": -1,
+                "y": 1
+            },
+            "mask": {
+                "x": -483,
+                "y": -1540,
+                "width": 930,
+                "height": 1160
+            }
+            
+        },
+        {
+            "name": "krakenTentacle4Layout",
+            "tags": ["portrait"],
+            "x": -340,
+            "y": 1044,
+            "scale": {
+                "x": 1,
+                "y": 1
+            }
+        },
+        {
+            "name": "krakenTentacle5Layout",
+            "tags": ["landscape"],
+            "x": -630,
+            "y": 960,
+            "scale": {
+                "x": 1,
+                "y": 1
+            },
+            "mask": {
+                "x": -483,
+                "y": -1514,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle5Layout",
+            "tags": ["portrait"],
+            "x": -142,
+            "y": 1267,
+            "scale": {
+                "x": -1,
+                "y": 1
+            },
+            "mask": {
+                "x": -483,
+                "y": -1529,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle6Layout",
+            "tags": ["landscape"],
+            "x": 277,
+            "y": 854,
+            "scale": {
+                "x": 1,
+                "y": 1
+            },
+            "rotation": 5
+        },
+        {
+            "name": "krakenTentacle6Layout",
+            "tags": ["portrait"],
+            "x": 152,
+            "y": 994,
+            "scale": {
+                "x": 1,
+                "y": 1
+            },
+            "rotation": 5
+        },
+        {
+            "name": "krakenTentacle7Layout",
+            "tags": ["landscape"],
+            "x": -547,
+            "y": 525,
+            "scale": {
+                "x": -0.9,
+                "y": 0.9
+            },
+            "mask": {
+                "x": -483,
+                "y": -1386,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle7Layout",
+            "tags": ["portrait"],
+            "x": -377,
+            "y": 674,
+            "scale": {
+                "x": -0.9,
+                "y": 0.9
+            },
+            "mask": {
+                "x": -483,
+                "y": -1542,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle8Layout",
+            "tags": ["landscape"],
+            "x": -601,
+            "y": 253,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            },
+            "rotation": -21,
+            "mask": {
+                "x": -483,
+                "y": -1183,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle8Layout",
+            "tags": ["portrait"],
+            "x": -181,
+            "y": 385,
+            "scale": {
+                "x": 0.9,
+                "y": 0.9
+            },
+            "rotation": -21,
+            "mask": {
+                "x": -483,
+                "y": -1316,
+                "width": 930,
+                "height": 1160
+            }
+        },
+        {
+            "name": "krakenTentacle9Layout",
+            "tags": ["landscape"],
+            "x": -330,
+            "y": 225,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "krakenTentacle9Layout",
+            "tags": ["portrait"],
+            "x": -209,
+            "y": 113,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "krakenTotalWinLayout",
+            "tags": ["landscape"],
+            "x": 960,
+            "y": 1010
+        },
+        {
+            "name": "krakenTotalWinLayout",
+            "tags": ["portrait"],
+            "x": 543,
+            "y": 1635
+        },
+        {
+            "name": "splashCover1Layout",
+            "tags": ["landscape"],
+            "x": -948,
+            "y": 184
+        },
+        {
+            "name": "splashCover1Layout",
+            "tags": ["portrait"],
+            "x": -646,
+            "y": 202
+        },
+        {
+            "name": "splashPortraitBodyCoverLayout",
+            "tags": ["landscape"],
+            "visible": false
+        },
+        {
+            "name": "splashPortraitBodyCoverLayout",
+            "tags": ["portrait"],
+            "visible": true
+        },
+
+
+        {
+            "name": "splashCover2Layout",
+            "tags": ["landscape"],
+            "x": -948,
+            "y": 253
+        },
+        {
+            "name": "splashCover2Layout",
+            "tags": ["portrait"],
+            "x": -667,
+            "y": 283
+        },
+        {
+            "name": "splashCoverPortraitOnlyLayout",
+            "tags": ["landscape"],
+            "x": -948,
+            "y": 465
+        },
+        {
+            "name": "splashCoverPortraitOnlyLayout",
+            "tags": ["portrait"],
+            "x": -802,
+            "y": 644
+        },
+
+        
+        {
+            "name": "splashCover3Layout",
+            "tags": ["landscape"],
+            "x": -1115,
+            "y": 573,
+            "scale": {
+                "x": 1.15,
+                "y": 1.15
+            }
+        },
+        {
+            "name": "splashCover3Layout",
+            "tags": ["portrait"],
+            "x": -633,
+            "y": 859,
+            "scale": {
+                "x": 1,
+                "y": 1
+            }
+        },
+
+        {
+            "name": "backSplashLayout",
+            "tags": ["landscape"],
+            "visible": false,
+            "mask": {
+                "x": -503,
+                "y": -300,
+                "width": 1457,
+                "height": 541
+            },
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "backSplashLayout",
+            "tags": ["portrait"],
+            "visible": true,
+            "mask": {
+                "x": -503,
+                "y": -300,
+                "width": 1257,
+                "height": 521
+            },
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        }
+        
+    ]
+}
+

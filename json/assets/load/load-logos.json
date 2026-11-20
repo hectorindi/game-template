@@ -1,0 +1,10 @@
+{
+    "group": "loadLogos",
+    "assets": [
+        {
+            "id": "loading_logo",
+            "type": "image",
+            "src": "./assets/load/loading_logo.png$(ver)"
+        }
+    ]
+}

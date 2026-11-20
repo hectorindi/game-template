@@ -1,0 +1,75 @@
+{
+    "group": "wheel",
+    "assets": [     
+        {
+            "id": "win_glow",
+            "type": "image",
+            "src": "./assets/features/wheel/win_glow.png$(ver)"
+        },   
+        {
+            "id": "Wheel_effects",
+            "type": "spine",
+            "src": "./assets/features/wheel/Wheel_effects.png$(ver)",
+            "atlas": "./assets/features/wheel/Wheel_effects.atlas$(ver)",
+            "animations": "./assets/features/wheel/Wheel_effects.json$(ver)"
+        },
+        {
+            "id": "Wheel_Kraken",
+            "type": "spine",
+            "src": "./assets/features/wheel/level2/Wheel_Kraken.png$(ver)",
+            "atlas": "./assets/features/wheel/level2/Wheel_Kraken.atlas$(ver)",
+            "animations": "./assets/features/wheel/level2/Wheel_Kraken.json$(ver)"
+        },
+        {
+            "id": "wheel",
+            "type": "image",
+            "src": "./assets/features/wheel/wheel.png$(ver)"
+        },
+        {
+            "id": "Wheel_Clicker",
+            "type": "image",
+            "src": "./assets/features/wheel/Wheel_Clicker.png$(ver)"
+        },     
+        {
+            "id": "wheel_lvl1Seg",
+            "type": "image",
+            "src": "./assets/features/wheel/wheel_lvl1Seg.png$(ver)"
+        },       
+        {
+            "id": "wheel_lvl1Seg_lit",
+            "type": "image",
+            "src": "./assets/features/wheel/wheel_lvl1Seg_lit.png$(ver)"
+        },
+        {
+            "id": "wheel_lvl2Seg",
+            "type": "image",
+            "src": "./assets/features/wheel/wheel_lvl2Seg.png$(ver)"
+        },
+        {
+            "id": "wheel_lvl2Seg_lit",
+            "type": "image",
+            "src": "./assets/features/wheel/wheel_lvl2Seg_lit.png$(ver)"
+        },
+        {
+            "id": "wheel_lvl1_arrow",
+            "type": "image",
+            "src": "./assets/features/wheel/level1/wheel_lvl1_arrow.png$(ver)"
+        },
+        {
+            "id": "wheel_lvl2_arrow",
+            "type": "image",
+            "src": "./assets/features/wheel/level2/wheel_lvl2_arrow.png$(ver)"
+        },
+        
+        {
+            "id": "wheel_lvl3_Inner",
+            "type": "image",
+            "src": "./assets/features/wheel/level2/wheel_lvl3_Inner.png$(ver)"
+        },
+        {
+            "id": "wheel_lvl3_Outer",
+            "type": "image",
+            "src": "./assets/features/wheel/level2/wheel_lvl3_Outer.png$(ver)"
+        }
+    ]
+}

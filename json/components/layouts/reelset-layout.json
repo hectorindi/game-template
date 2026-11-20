@@ -1,0 +1,260 @@
+{
+    "components": [
+        {
+            "name": "ChestsBGOverlayLayout",
+            "tags": ["portrait"],
+            "x": -540,
+            "y": -1271
+        },
+        {
+            "name": "ChestsBGOverlayLayout",
+            "tags": ["landscape"],
+            "x": -964,
+            "y": -559
+        },
+        {
+            "name": "BLargeChestsLayout",
+            "tags": ["portrait"],
+            "x": -540,
+            "y": -1271
+        },
+        {
+            "name": "BLargeChestsLayout",
+            "tags": ["landscape"],
+            "x": -964,
+            "y": -559
+        },
+        {
+            "name": "AWildCashAwardLayout",
+            "tags": ["portrait"],
+            "x": -540,
+            "y": -1271
+        },
+        {
+            "name": "AWildCashAwardLayout",
+            "tags": ["landscape"],
+            "x": -964,
+            "y": -559
+        },
+        
+        {
+            "name": "reelsRootLayout",
+            "tags": ["portrait"],
+            "x": 532,
+            "y": 872,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            },
+            "scaleDuringMainReels": 1,
+            "featureActiveX": 532,
+            "featureActiveY": 2300,
+            "scaleDuringWheelFeature": 1.2
+        },
+        {
+            "name": "reelsRootLayout",
+            "tags": ["landscape"],
+            "x": 951,
+            "y": 518,
+            "scale": {
+                "x": 1.1,
+                "y": 1.1
+            },
+            "scaleDuringMainReels": 1,
+            "featureActiveX": -500,
+            "featureActiveY": 1600,
+            "scaleDuringWheelFeature": 1.2
+        },        
+        {
+            "name": "lanternsSetRootLayout",
+            "tags": ["portrait"],
+            "x": 532,
+            "y": 1271,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            }
+        },
+        {
+            "name": "lanternsSetRootLayout",
+            "tags": ["landscape"],
+            "x": 951,
+            "y": 518,
+            "scale": {
+                "x": 1.1,
+                "y": 1.1
+            }
+        },
+        {
+            "name": "reelsetFrameLayout",
+            "tags": ["portrait"],
+            "x": 532,
+            "y": 867,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            },
+            "counterYOffset": -300,
+            "originalScale": 0.8,
+            "reelSetScaleX": 0.8,
+            "currentScaleX": 0.8
+        },
+        {
+            "name": "reelsetFrameLayout",
+            "tags": ["landscape"],
+            "x": 951,
+            "y": 518,
+            "scale": {
+                "x": 1.1,
+                "y": 1.1
+            },
+            "counterYOffset": 5,
+            "originalScale": 1.1,
+            "reelSetScaleX": 1.1,
+            "currentScaleX": 1.1
+        },  
+        {
+            "name": "reelsetFrame2Layout",
+            "tags": ["portrait"],
+            "x": 532,
+            "y": 867,
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            },
+            "counterYOffset": -300,
+            "originalScale": 0.8
+        },
+        {
+            "name": "reelsetFrame2Layout",
+            "tags": ["landscape"],
+            "x": 951,
+            "y": 518,
+            "scale": {
+                "x": 1.1,
+                "y": 1.1
+            },
+            "counterYOffset": 5,
+            "originalScale": 1.1
+        },
+        {
+            "name": "reelSetFloor2Layout",
+            "tags": ["portrait"]
+        },
+        {
+            "name": "reelSetFloor2Layout",
+            "tags": ["landscape"]
+        },
+        {
+            "name": "symbolPopupLayout",
+            "tags": ["portrait"],
+            "centreYPosition": 1000,
+            "topYposition": 950,
+            "symbolValueComponents": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "wildSymbolPopupValues",
+                "",
+                ""
+            ]
+        },
+        {
+            "name": "symbolPopupLayout",
+            "tags": ["landscape"],
+            "centreYPosition": 750,
+            "topYposition": 700,
+            "symbolValueComponents": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "wildSymbolPopupValues",
+                "",
+                ""
+            ]
+        },
+        {
+            "name": "symbolPopupCompLayout",
+            "tags": ["portrait"],
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            },
+            "forceHidden": true,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+        },
+        {
+            "name": "symbolPopupCompLayout",
+            "tags": ["landscape"],
+            "scale": {
+                "x": 1,
+                "y": 1
+            },
+            "forceHidden": true,
+            "anchorX": 0.5,
+            "anchorY": 0.5
+        },
+        {
+            "name": "symbolPopupPanelLeftLayout",
+            "tags": ["portrait"],
+            "x": 121,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "symbol_popUp",
+                "group": "baseGame"
+            }
+        },
+        {
+            "name": "symbolPopupPanelLeftLayout",
+            "tags": ["landscape"],
+            "x": 121,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "symbol_popUp",
+                "group": "baseGame"
+            }
+        },
+        {
+            "name": "symbolPopupPanelRightLayout",
+            "tags": ["portrait"],
+            "x": -121,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "scale": {
+                "x": -1,
+                "y": 1
+            },
+            "image": {
+                "id": "symbol_popUp",
+                "group": "baseGame"
+            }
+        },
+        {
+            "name": "symbolPopupPanelRightLayout",
+            "tags": ["landscape"],
+            "x": -121,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "scale": {
+                "x": -1,
+                "y": 1
+            },
+            "image": {
+                "id": "symbol_popUp",
+                "group": "baseGame"
+            }
+        }
+        
+    ]
+}

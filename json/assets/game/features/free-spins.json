@@ -1,0 +1,56 @@
+{
+    "group": "freeSpins",
+    "assets": [
+        {
+            "id": "explosion",
+            "type": "spine",
+            "src": "./assets/features/krakens-big-booty/explosion.png$(ver)",
+            "atlas": "./assets/features/krakens-big-booty/explosion.atlas$(ver)",
+            "animations": "./assets/features/krakens-big-booty/explosion.json$(ver)"
+        },
+        {
+            "id": "scene_BBSky",
+            "type": "image",
+            "src": "./assets/features/free-spins/scene_BBSky.png$(ver)"
+        },
+        {
+            "id": "skyLightning",
+            "type": "spine",
+            "src": "./assets/features/free-spins/SkyLightning.png$(ver)",
+            "atlas": "./assets/features/free-spins/SkyLightning.atlas$(ver)",
+            "animations": "./assets/features/free-spins/SkyLightning.json$(ver)"
+        },        
+        {
+            "id": "scene_BBSea",
+            "type": "image",
+            "src": "./assets/features/free-spins/scene_BBSea.png$(ver)"
+        },
+        {
+            "id": "scene_FS_L",
+            "type": "image",
+            "src": "./assets/features/free-spins/scene_FS_L.png$(ver)"
+        },
+        {
+            "id": "scene_FS_P",
+            "type": "image",
+            "src": "./assets/features/free-spins/scene_FS_P.png$(ver)"
+        },
+        {
+            "id": "FS_counter_panel",
+            "type": "image",
+            "src": "./assets/features/free-spins/FS_counter_panel.png$(ver)"
+        },
+        {
+            "id": "FS_counter_panel_L",
+            "type": "image",
+            "src": "./assets/features/free-spins/FS_counter_panel_L.png$(ver)"
+        },        
+        {
+            "id": "introAnim_FS",
+            "type": "spine",
+            "src": "./assets/features/free-spins/introAnim_FS.png$(ver)",
+            "atlas": "./assets/features/free-spins/introAnim_FS.atlas$(ver)",
+            "animations": "./assets/features/free-spins/introAnim_FS.json$(ver)"
+        }        
+    ]
+}

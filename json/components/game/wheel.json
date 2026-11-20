@@ -1,0 +1,490 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "wheelEmittersComponent",
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "wheelEmitterContainer",
+            "eventListener": "createWheelParticleEmitter"
+        },
+        {
+            "name": "wheelEmitterContainer",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "wheelCoinEmitter"
+                }
+            ]
+        },
+        {
+            "name": "wheelExplosionEmittersComponent",
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "wheelExplosionEmitterContainer",
+            "eventListener": "createWheelExplosionParticleEmitter"
+        },
+       
+        {
+            "name": "wheelExplosionEmitterContainer",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "wheelExplosionEmitter"
+                }
+            ]
+        },
+        {
+            "name": "wheelCashExplosionEmitterSmallContainer",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "wheelCashExplosionEmitterSmall"
+                }
+            ]
+        },
+        {
+            "name": "wheelCashExplosionEmitterMediumContainer",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "wheelCashExplosionEmitterMedium"
+                }
+            ]
+        },
+        {
+            "name": "wheelCashExplosionEmitterLargeContainer",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "wheelCashExplosionEmitterLarge"
+                }
+            ]
+        },
+        {
+            "name": "wheelFreespinExplosionEmittersComponent",
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "wheelFreespinExplosionEmitterContainer",
+            "eventListener": "createWheelFreespinExplosionParticleEmitter"
+        },
+        {
+            "name": "wheelFreespinExplosionEmitterContainer",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "wheelFreespinExplosionEmitter"
+                }
+            ]
+        },
+        
+        {
+            "name": "wheelSegment",            
+            "children": [
+                {
+                    "id": "segmentBackground",
+                    "class": "BitmapObject",
+                    "scale": {
+                        "x": 0.5,
+                        "y": 0.5
+                    },
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "rotation": 90,
+                    "image": {
+                        "id": "wheel_lvl1Seg",
+                        "group": "wheel"
+                    }
+                },
+                {
+                    "id": "segmentLitBackground",
+                    "class": "BitmapObject",
+                    "scale": {
+                        "x": 0.5,
+                        "y": 0.5
+                    },
+                    "alpha": 0,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "rotation": 90,
+                    "image": {
+                        "id": "wheel_lvl1Seg_lit",
+                        "group": "wheel"
+                    }
+                }  
+            ]
+            
+        },
+        {
+            "name": "wheelSegmentBitmap",
+            "scale": {
+                "x": 0.5,
+                "y": 0.5
+            },
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "rotation": 90,
+            "image": {
+                "id": "wheel_lvl1_arrow",
+                "group": "wheel"
+            }
+        },
+        {
+            "name": "wheelInnerSegmentBitmap",
+            "scale": {
+                "x": 0.3,
+                "y": 0.3
+            },
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "rotation": 90,
+            "image": {
+                "id": "wheel_lvl1_arrow",
+                "group": "wheel"
+            }
+        },        
+        {
+            "name": "wheelSegmentTextObject",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "scale": {
+                "x": 0.5,
+                "y": 0.5
+            },
+            "rotation": 90,
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 56,
+                "fontWeight": "bold",
+                "fill": [
+                    "#ffffff"
+                ],
+                "stroke": "#601f00",
+                "strokeThickness": 6,
+                "align": "center",
+                "letterSpacing": 1                
+            }
+        },
+        {
+            "name": "wheelInnerSegmentTextObject",
+            "x": 14,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "rotation": 90,
+            "scale": {
+                "x": 0.3,
+                "y": 0.3
+            },
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 90,
+                "fontWeight": "bold",
+                "fill": [
+                    "#ffffff"
+                ],
+                "stroke": "#000d57",
+                "strokeThickness": 6,
+                "align": "center",
+                "letterSpacing": 1
+            }
+        },
+        {
+            "name": "innerWheelSegment",
+            "children": [
+                {
+                    "id": "segmentBackground",
+                    "class": "BitmapObject",
+                    "scale": {
+                        "x": 0.3,
+                        "y": 0.3
+                    },
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "rotation": 90,
+                    "image": {
+                        "id": "wheel_lvl2Seg",
+                        "group": "wheel"
+                    }
+                },
+                {
+                    "id": "segmentLitBackground",
+                    "class": "BitmapObject",
+                    "scale": {
+                        "x": 0.3,
+                        "y": 0.3
+                    },
+                    "alpha": 0,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "rotation": 90,
+                    "image": {
+                        "id": "wheel_lvl2Seg_lit",
+                        "group": "wheel"
+                    }
+                }  
+            ]
+        },
+        {
+            "name": "wheelScreenDimComponent",
+            "x": 0,
+            "y": 0,
+            "alpha": 0,
+            "group": "background",
+            "geometry": [
+                {
+                    "fillColour": "0x000000",
+                    "type": "rect",
+                    "x": 0,
+                    "y": 0,
+                    "width": 3320,
+                    "height": 3280
+                }
+            ]                
+        },
+        {
+            "name": "krakenWheel",
+            "layouts": true,            
+            "children": [                
+                {
+                    "id": "wheelContainer",
+                    "class": "BitmapObject",
+                    "x": 960,
+                    "y": 259,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "alpha": 0,
+                    "layouts": true,
+                    "forceHidden": true,                   
+                    "children": [
+                        {
+                            "id": "wheelSparks",
+                            "class": "SpineObject",
+                            "alpha": 0,
+                            "scale": {
+                                "x": 0.5,
+                                "y": 0.5
+                            },
+                            "animationMixes": [
+                            ],
+                            "startingAnimation":{
+                                "id" :"Wheel_sparks",
+                                "loop" : true
+                            },
+                            "spine" : {
+                                "id": "s_Circles",
+                                "group": "symbols"
+                            }
+                        },
+                        {
+                            "id": "backgroundWheel",
+                            "class": "BitmapObject",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "scale": {
+                                "x": 0.52,
+                                "y": 0.52
+                            },
+                            "image": {
+                                "id": "wheel",
+                                "group": "wheel"
+                            }
+                        },
+                        {
+                            "id": "outerWheelContainer",
+                            "class": "DisplayObject",
+                            "mask": {                                
+                                "type": "circle",
+                                "x": 0,
+                                "y": 0,
+                                "radius": 252
+                            },
+                            "children": [
+                                {
+                                    "id": "outerWheel",
+                                    "class": "Wheel",
+                                    "positions":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+                                    "randomRange": 0.8,
+                                    "rotations": 4,
+                                    "spinTime": 6200,
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "wheelEasing": "easeWheel",
+                                    "forceHidden": true,
+                                    
+                                    "children": [
+                                        
+                                        {
+                                            "id": "segments",
+                                            "class": "GAMEWheelSegments",
+                                            "rotation": -90,
+                                            "forceHidden": true,
+                                            "values" : [{"name": "arrow", "value" : null},{"name": "cash", "value" : 250},{"name": "cash", "value" : 10},{"name": "cash", "value" : 1000},{"name": "cash", "value" : 150},{"name": "arrow", "value" : null},{"name": "cash", "value" : 200},{"name": "cash", "value" : 30},{"name": "cash", "value" : 500},{"name": "cash", "value" : 250},{"name": "arrow", "value" : null},{"name": "cash", "value" : 100},{"name": "cash", "value" : 1000},{"name": "cash", "value" : 20},{"name": "cash", "value" : 200},{"name": "arrow", "value" : null},{"name": "cash", "value" : 150},{"name": "cash", "value" : 500},{"name": "cash", "value" : 50},{"name": "cash", "value" : 100}],
+                                            "wheelSegment": { 
+                                                "component":"wheelSegment", 
+                                                "class": "DisplayObject",
+                                                "valueBitmapObjectComp": "wheelSegmentBitmap",
+                                                "valueTextObjectComp": "wheelSegmentTextObject",
+                                                "assetDetails" : {
+                                                    "id": "wheel_lvl1_",
+                                                    "group": "wheel" 
+                                                }, 
+                                                "hasX": true
+                                            },
+                                            "particleEvent": "createWheelExplosionParticleEmitter",
+                                            "wheelSegmentCount": 20,
+                                            "wheelSegmentSpacing": 50,
+                                            "wheelRadius": 200
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "id": "innerWheelContainer",
+                            "class": "DisplayObject",
+                             "mask": {                                
+                                "type": "circle",
+                                "x": 0,
+                                "y": 0,
+                                "radius": 252                                    
+                            },
+                            "children": [                        
+                                {
+                                    "id": "innerWheel",
+                                    "class": "Wheel",
+                                    "positions":[0,1,2,3,4,5,6,7,8,9],
+                                    "randomRange": 0.8,
+                                    "rotations": 4,
+                                    "spinTime": 6200,
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "wheelEasing": "easeWheel",
+                                    "forceHidden": true,
+                                    "children": [
+                                        {
+                                            "id": "segments",
+                                            "class": "GAMEWheelSegments",
+                                            "rotation": -90,
+                                            "forceHidden": true,
+                                            "values" : [{"name": "arrow", "value" : null},{"name": "giantChestFreespins", "value" : 8},{"name": "giantChestFreespins", "value" : 25},{"name": "giantChestFreespins", "value" : 12},{"name": "giantChestFreespins", "value" : 6},{"name": "arrow", "value" : null},{"name": "giantChestFreespins", "value" : 15},{"name": "giantChestFreespins", "value" : 4},{"name": "giantChestFreespins", "value" : 10},{"name": "giantChestFreespins", "value" : 20}],
+                                            "wheelSegment": { 
+                                                "component":"innerWheelSegment", 
+                                                "class": "DisplayObject",
+                                                "hasChest": true,
+                                                "valueBitmapObjectComp": "wheelInnerSegmentBitmap",
+                                                "valueTextObjectComp": "wheelInnerSegmentTextObject",
+                                                "assetDetails" : {
+                                                    "id": "wheel_lvl2_",
+                                                    "group": "wheel" 
+                                                }
+                                            },
+                                            "particleEvent": "createWheelFreespinExplosionParticleEmitter",
+                                            "wheelSegmentCount": 10,
+                                            "wheelSegmentSpacing": 50,
+                                            "wheelRadius": 115
+                                        }
+                                        
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "id": "krakenCentre",
+                            "class": "Wheel",
+                            "positions": [0],
+                            "rotations": 1,
+                            "spinTime": 6200,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "scale": {
+                                "x": 0.18,
+                                "y": 0.18
+                            },
+                            "wheelEasing": "easeWheel",
+                            "image": {
+                                "id": "wheel_lvl3_Inner",
+                                "group": "wheel"
+                            },
+                            "children": [
+                                {
+                                    "id": "blackCircle",
+                                    "class": "GraphicsObject",
+                                    "geometry": [
+                                        {
+                                            "fillColour": "0x000000",
+                                            "type": "circle",
+                                            "x": 0,
+                                            "y": 0,
+                                            "radius": 350
+                                        }
+                                    ]
+                                },                                
+                                {
+                                    "id": "outerWheelLvl3",
+                                    "class": "BitmapObject",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "image": {
+                                        "id": "wheel_lvl3_Outer",
+                                        "group": "wheel"
+                                    }
+                                },
+                                {
+                                    "id": "krakenBody",
+                                    "class": "SpineObject",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"closed",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Wheel_Kraken",
+                                        "group": "wheel"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "id": "wheelEffects",
+                            "class": "SpineObject",
+                            "alpha": 0,
+                            "scale": {
+                                "x": 0.5,
+                                "y": 0.5
+                            },
+                            "animationMixes": [
+                            ],
+                            "startingAnimation":{
+                                "id" :"animation",
+                                "loop" : false
+                            },
+                            "spine" : {
+                                "id": "Wheel_effects",
+                                "group": "wheel"
+                            }
+                        },
+                        {
+                            "id": "wheelArrow",
+                            "class": "BitmapObject",
+                            "y": -275,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,      
+                                    "scale": {
+                                        "x": 0.5,
+                                        "y": 0.5
+                                    },              
+                            "image": {
+                                "id": "Wheel_Clicker",
+                                "group": "wheel"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "group": "chests",
+    "assets": [        
+        {
+            "id": "s_Frames",
+            "type": "spine",
+            "src": "./assets/features/chest/s_Frames.png$(ver)",
+            "atlas": "./assets/features/chest/s_Frames.atlas$(ver)",
+            "animations": "./assets/features/chest/s_Frames.json$(ver)"
+        },
+        {
+            "id": "s_Chest",
+            "type": "spine",
+            "src": "./assets/features/chest/s_Chest.png$(ver)",
+            "atlas": "./assets/features/chest/s_Chest.atlas$(ver)",
+            "animations": "./assets/features/chest/s_Chest.json$(ver)"
+        }
+    ]
+}

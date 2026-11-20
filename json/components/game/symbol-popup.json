@@ -1,0 +1,652 @@
+{
+    "dependencies": {},
+    "components": [
+        
+        {
+            "name": "symbolPopupValues-Left",
+            "text": "",
+            "x": 250,
+            "y": 0,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 34,
+                "fontWeight": "bold",
+                "fill": [
+                    "#ffffff"
+                ],
+                "lineHeight": 45,
+                "stroke": "rgba(0, 0, 0, 0.5)",
+                "strokeThickness": 5,
+                "dropShadow": false,
+                "wordWrap": true,
+                "align": "left",
+                "wordWrapWidth": 390
+            }
+        },
+        {
+            "name": "symbolPopupValues-Right",
+            "text": "",
+            "x": -250,
+            "y": 0,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 34,
+                "fontWeight": "bold",
+                "fill": [
+                    "#ffffff"
+                ],
+                "lineHeight": 45,
+                "stroke": "rgba(0, 0, 0, 0.5)",
+                "strokeThickness": 5,
+                "dropShadow": false,
+                "wordWrap": true,
+                "align": "left",
+                "wordWrapWidth": 390
+            }
+        },
+        {
+            "name": "wildSymbolPopupValues-Left",
+            "text": "",
+            "x": 250,
+            "y": -45,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 34,
+                "fontWeight": "bold",
+                "fill": [
+                    "#ffffff"
+                ],
+                "lineHeight": 45,
+                "stroke": "rgba(0, 0, 0, 0.5)",
+                "strokeThickness": 5,
+                "dropShadow": false,
+                "wordWrap": true,
+                "align": "left",
+                "wordWrapWidth": 390
+            }
+        },
+        {
+            "name": "wildSymbolPopupValues-Right",
+            "text": "",
+            "x": -250,
+            "y": -45,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 34,
+                "fontWeight": "bold",
+                "fill": [
+                    "#ffffff"
+                ],
+                "lineHeight": 45,
+                "stroke": "rgba(0, 0, 0, 0.5)",
+                "strokeThickness": 5,
+                "dropShadow": false,
+                "wordWrap": true,
+                "align": "left",
+                "wordWrapWidth": 390
+            }
+        },
+        {
+            "name": "symbolPopupComponent",
+            "x": 0,
+            "y": 0,
+            "layouts": true,
+            "mouseEnabled": true,
+            "stayVisibleButtons":[
+                "plusBet",
+                "minusBet"
+            ],            
+            "maxNoOfSymbols": 3,
+            "symbolValues": [
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 2
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 1
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 0.5
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 2
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 1
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 0.5
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 2
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 1
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 0.5
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 2
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 1
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 0.5
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 10
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 2
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 1
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 20
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 4
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 2
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 50
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 10
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 2.5
+                        }
+                    ]
+                },
+                {
+                    "values": [
+                        {
+                            "winline": 5, 
+                            "pays": 100
+                        },
+                        {
+                            "winline": 4, 
+                            "pays": 20
+                        },
+                        {
+                            "winline": 3, 
+                            "pays": 5
+                        }
+                    ]
+                },
+                {
+                    
+                },
+                {
+                    
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-0",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [                
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"                    
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-0",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [                
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-1",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-1",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-2",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-2",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-3",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-3",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-4",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-4",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-5",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-5",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-6",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-6",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-7",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                },
+                {
+                    "id": "info",
+                    "class": "TextObject",
+                    "x": -250,
+                    "y": 75,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "text": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_wild_info"
+                    },
+                    "textFormat": {
+                        "fontFamily": "igx-ui",
+                        "fontSize": 20,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "dropShadow": false,
+                        "wordWrap": true,
+                        "align": "left",
+                        "wordWrapWidth": 243
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-7",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                },
+                {
+                    "id": "info",
+                    "class": "TextObject",
+                    "x": 250,
+                    "y": 75,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "text": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_wild_info"
+                    },
+                    "textFormat": {
+                        "fontFamily": "igx-ui",
+                        "fontSize": 20,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "dropShadow": false,
+                        "wordWrap": true,
+                        "align": "left",
+                        "wordWrapWidth": 243
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-8",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                },
+                {
+                    "id": "info",
+                    "class": "TextObject",
+                    "x": -250,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "text": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_scatter_popup"
+                    },
+                    "textFormat": {
+                        "fontFamily": "igx-ui",
+                        "fontSize": 30,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "dropShadow": false,
+                        "wordWrap": true,
+                        "align": "left",
+                        "wordWrapWidth": 210
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-8",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                },
+                {
+                    "id": "info",
+                    "class": "TextObject",
+                    "x": 250,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "text": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_scatter_popup"
+                    },
+                    "textFormat": {
+                        "fontFamily": "igx-ui",
+                        "fontSize": 30,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "dropShadow": false,
+                        "wordWrap": true,
+                        "align": "left",
+                        "wordWrapWidth": 210
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Right-9",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelRightLayout"
+                },
+                {
+                    "id": "info",
+                    "class": "TextObject",
+                    "x": -250,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "text": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_chest_info"
+                    },
+                    "textFormat": {
+                        "fontFamily": "igx-ui",
+                        "fontSize": 30,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "dropShadow": false,
+                        "wordWrap": true,
+                        "align": "left",
+                        "wordWrapWidth": 210
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolPopup-Left-9",
+            "layouts": true,
+            "useSpecifiedLayout": "symbolPopupCompLayout",
+            "children": [
+                {
+                    "id": "panel",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "useSpecifiedLayout": "symbolPopupPanelLeftLayout"
+                },
+                {
+                    "id": "info",
+                    "class": "TextObject",
+                    "x": 250,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "text": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_chest_info"
+                    },
+                    "textFormat": {
+                        "fontFamily": "igx-ui",
+                        "fontSize": 30,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "dropShadow": false,
+                        "wordWrap": true,
+                        "align": "left",
+                        "wordWrapWidth": 210
+                    }
+                }
+            ]
+        }
+    ]
+}

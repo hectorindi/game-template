@@ -1,0 +1,692 @@
+
+
+{
+    "components": [
+        
+        {
+            "name": "rainEmitterComponent",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    -1024,
+                    2048
+                ],
+                "yRange": [
+                    -1024,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 400,
+            "maxParticles": 50,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "rainParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "wheelCashExplosionEmitterSmall",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wheelExplosionCashParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "wheelCashExplosionEmitterMedium",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 300,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wheelExplosionCashParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "wheelCashExplosionEmitterLarge",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 500,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wheelExplosionCashParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "wheelExplosionEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wheelExplosionGoldParticles"
+                }
+            ],
+            "initializationTime": 500
+        },
+        {
+            "name": "wheelFreespinExplosionEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wheelExplosionBlueParticles"
+                },
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wheelExplosionWhiteParticles"
+                }
+            ],
+            "initializationTime": 500
+        },
+        
+        {
+            "name": "wheelCoinEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 400,
+            "maxParticles": 40,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wheelCoinParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "coinBounceEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    -500,
+                    500                    
+                ],
+                "yRange": [
+                    -20, 
+                    20
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 500,
+            "maxParticles": 50,
+            "frequency": 0.05,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "coinBounceParticles"
+                }
+            ],
+            "initializationTime": 0
+        },
+        {
+            "name": "coinBounceFullScreenEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    -1200,
+                    1200                    
+                ],
+                "yRange": [
+                    -20, 
+                    20
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 400,
+            "maxParticles": 70,
+            "frequency": 0.05,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "coinBounceFullScreenParticles"
+                }
+            ],
+            "initializationTime": 0
+        },
+        {
+            "name": "bigWinCoinFountainBottomScreenEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0                    
+                ],
+                "yRange": [
+                    0, 
+                    0
+                ]
+            },
+            "frequency": 0.05,
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 250,
+            "maxParticles": 50,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinFountainParticles"
+                }
+            ],
+            "initializationTime": 0
+        },
+        {
+            "name": "bigWinCoinExplosionEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 70,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinExplosionParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "bigWinCoinExplosionMediumEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 50,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinExplosionMediumParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "bigWinCoinExplosionRepeatEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 30,
+            "frequency": 0.03,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinExplosionParticles"
+                }
+            ],
+            "initializationTime": 0
+        },
+        {
+            "name": "bigWinCoinWaterfallEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    -1224,
+                    1248
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 400,
+            "maxParticles": 50,
+            "frequency": 0.05,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinWaterfallParticles"
+                }
+            ],
+            "initializationTime": 0
+        },
+        {
+            "name": "bigWinCoinWaterfallMediumEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    -1224,
+                    1248
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 400,
+            "maxParticles": 20,
+            "frequency": 0.05,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinWaterfallMediumParticles"
+                }
+            ],
+            "initializationTime": 0
+        },
+        {
+            "name": "bigWinCoinWaterfallLargeEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    -1224,
+                    1248
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 400,
+            "maxParticles": 20,
+            "frequency": 0.05,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinWaterfallLargeParticles"
+                }
+            ],
+            "initializationTime": 0
+        },
+        {
+            "name": "bigWinCoinJackpotExplosionEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "bigWinCoinJackpotExplosionParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "wildCashAwardCoinEmitter",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": true,
+            "emitCenter": {
+                "type": "point",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": false,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 40,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "wildCashAwardCoinParticles"
+                }
+            ],
+            "initializationTime": 1500
+        },
+        {
+            "name": "krakenExplosionEmitter1",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "krakenExplosionBronzeParticles"
+                },
+                {
+                    "class": "AdvancedParticle",
+                    "component": "krakenExplosionWhiteParticles"
+                }
+            ],
+            "initializationTime": 10
+        },
+        {
+            "name": "krakenExplosionEmitter2",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "krakenExplosionWhiteParticles"
+                }
+            ],
+            "initializationTime": 10
+        },
+        {
+            "name": "krakenExplosionEmitter3",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "krakenExplosionGoldParticles"
+                },
+                {
+                    "class": "AdvancedParticle",
+                    "component": "krakenExplosionWhiteParticles"
+                }
+            ],
+            "initializationTime": 10
+        },
+        {
+            "name": "krakenExplosionEmitter4",
+            "class": "Emitter",
+            "enabled": false,
+            "respawn": false,
+            "emitCenter": {
+                "type": "square",
+                "x": 0,
+                "y": 0,
+                "xRange": [
+                    0,
+                    0
+                ],
+                "yRange": [
+                    0,
+                    0
+                ]
+            },
+            "emitForwards": true,
+            "wind": 0,
+            "gravity": 0,
+            "maxParticles": 100,
+            "particleTypes": [
+                {
+                    "class": "AdvancedParticle",
+                    "component": "krakenExplosionRedParticles"
+                },
+                {
+                    "class": "AdvancedParticle",
+                    "component": "krakenExplosionWhiteParticles"
+                }
+            ],
+            "initializationTime": 10
+        }
+        
+    ]
+}

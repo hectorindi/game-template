@@ -1,0 +1,471 @@
+{
+    "components": [
+        {
+            "name": "bigWinCoreManagerContainerComponent",
+            "displayYPosition": "center",
+            "displayXPosition": "center",
+            "safeZone": {
+                "top": true,
+                "right": true,
+                "bottom": true,
+                "left": false
+            },
+            "children": [
+                {
+                    "id": "bigWinCoreManager",
+                    "class": "GAMEBigWinCoreManager",
+                    "component": "bigWinObjects"
+                }
+            ]
+        },
+        {
+            "name": "bigWinEmittersContainerComponent",
+            "children": [
+                {
+                    "id": "bigWinCoins0",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins0Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionRepeatEmitter"
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinCoins0_spread",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins0Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionEmitter"
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinCoins1",
+                    "class": "ScreenAnchoredContainer",
+                    "widthOverride": 1,
+                    "heightOverride": 1,
+                    "displayYPosition": "top",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins1Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinWaterfallEmitter"
+                        }
+                    ]                    
+                },
+                {
+                    "id": "bigWinCoins1_spread",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins1Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionEmitter"
+                        }
+                    ]
+                },
+                
+                {
+                    "id": "bigWinCoins2",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins2Emitter",
+                            "class": "Emitter",
+                            "component": "coinBounceEmitter"
+                        }
+                    ]                    
+                },
+                {
+                    "id": "bigWinCoins2_spread",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[{
+                            "id": "bigWinCoins2_spreadEmitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionEmitter"
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinCoins3",
+                    "class": "ScreenAnchoredContainer",
+                    "widthOverride": 1,
+                    "heightOverride": 1,
+                    "displayYPosition": "bottom",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins3Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinFountainBottomScreenEmitter"
+                        }
+                    ]                    
+                },
+                {
+                    "id": "bigWinCoins3_spread",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins3_spreadEmitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionEmitter"
+                        }
+                    ]                    
+                },
+                {
+                    "id": "bigWinCoins4",
+                    "class": "ScreenAnchoredContainer",
+                    "widthOverride": 1,
+                    "heightOverride": 1,
+                    "displayYPosition": "bottom",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins4Emitter",
+                            "class": "Emitter",
+                            "component": "coinBounceFullScreenEmitter"
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinCoins4_spread",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins4_spreadEmitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionMediumEmitter"
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinCoins5",
+                    "class": "ScreenAnchoredContainer",
+                    "widthOverride": 1,
+                    "heightOverride": 1,
+                    "displayYPosition": "top",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins3Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinWaterfallMediumEmitter"
+                        }
+                    ]                    
+                },
+                {
+                    "id": "bigWinCoins5_spread",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins5_spreadEmitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionMediumEmitter"
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinCoins6",
+                    "class": "ScreenAnchoredContainer",
+                    "widthOverride": 1,
+                    "heightOverride": 1,
+                    "displayYPosition": "top",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins3Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinWaterfallLargeEmitter"
+                        }
+                    ]                    
+                },
+                {
+                    "id": "bigWinCoins6_spread",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins6_spreadEmitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinExplosionMediumEmitter"
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinCoins7",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "safeZone": {
+                        "top": true,
+                        "right": true,
+                        "bottom": true,
+                        "left": false
+                    },
+                    "group": "emitters",
+                    "children":[
+                        {
+                            "id": "bigWinCoins7Emitter",
+                            "class": "Emitter",
+                            "component": "bigWinCoinJackpotExplosionEmitter"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "bigWinObjects",
+            "bigWinHideDuration": 3000,
+            "reelsDimmedBackgroundEndAlpha": 0.5,
+            "fullScreenDimmedBackgroundEndAlpha": 0.8,
+            "splittedAmountAdjustmentOffsetX": 10,
+            "bigWinIds": ["bigWinObj","bigWinObj","bigWinObj","bigWinObj","bigWinObj","bigWinObj","bigWinObj","bigWinObj"],
+            "countEasings": ["easeOutCubic","easeOutCubic", "easeInOutSine", "easeInOutSine", "easeInOutSine", "easeInOutSine", "easeInOutSine", "easeInOutSine"],
+            "bigWinThresholds": [
+                20, 40, 60, 100, 150, 250, 500, 5000
+            ],
+            "bigWinStartThresholds": [
+                18, 35, 55, 90, 140, 240, 480, 4998
+            ],
+            "bigWinDurations": [3500,
+            5000,
+            8000,
+            10000,
+            12000,
+            15000,
+            20000,
+            30000],
+            "initTextHeight": 96,
+            "bigWinTextHeights": [1, 1.025, 1.05, 1.075, 1.1, 1.15, 1.2, 1.25],
+            "hideAmountProps": {
+                "properties": {
+                    "alpha": {
+                        "start": 1,
+                        "end": 0
+                    }
+                },
+                "duration": 500,
+                "easing": "easeInQuad"
+            },
+            "children": [
+                {
+                    "id": "bigWinObj",
+                    "class": "GAMEBigWinObject",
+                    "layouts": true,                    
+                    "bigWinSpineAnims": [
+                        {
+                            "start": "bw1_In",
+                            "loop": "bw1_Loop",
+                            "end": "bw1_Out"
+                        },
+                        {
+                            "start": "bw2_In",
+                            "loop": "bw2_Loop",
+                            "end": "bw2_Out"
+                        },
+                        {
+                            "start": "bw3_In",
+                            "loop": "bw3_Loop",
+                            "end": "bw3_Out"
+                        },
+                        {
+                            "start": "bw4_In",
+                            "loop": "bw4_Loop",
+                            "end": "bw4_Out"
+                        },
+                        {
+                            "start": "bw5_In",
+                            "loop": "bw5_Loop",
+                            "end": "bw5_Out"
+                        },
+                        {
+                            "start": "bw6_In",
+                            "loop": "bw6_Loop",
+                            "end": "bw6_Out"
+                        },
+                        {
+                            "start": "bw7_In",
+                            "loop": "bw7_Loop",
+                            "end": "bw7_Out"
+                        },
+                        {
+                            "start": "bw8_In",
+                            "loop": "bw8_Loop",
+                            "end": "bw8_Out"
+                        }
+                    ],
+                    "children": [
+                        {
+                            "id": "bigWin",
+                            "class": "SpineObject",
+                            "animationMixes": [
+                            ],
+                            "visible": false,
+                            "startingAnimation":{
+                                "id" :"test",
+                                "loop" : true
+                            },
+                            "spine" : {
+                                "id": "BigWins",
+                                "group": "big-wins"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "bigWinAmount",
+                    "class": "CurrencyGameMeter",
+                    "layouts": true,
+                    "x": 0,
+                    "y": 10,
+                    "abbreviate": false,
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "scaleToFit": true,
+                    "visible": false,
+                    "maxWidth": 640,
+                    "duration": 3500,
+                    "showMajor": false,
+                    "showDecimalPlaces": true,
+                    "showThousands": true,
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "textFormat": {
+                        "fontFamily": "igx-ui-tabular",
+                        "fontSize": 120,
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "stroke": "#000000",
+                        "strokeThickness": 5,
+                        "align": "center",
+                        "letterSpacing": 5
+                    }
+                }
+            ]
+        }
+    ]
+}
+

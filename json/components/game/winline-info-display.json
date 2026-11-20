@@ -1,0 +1,15 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "winlineContainerComp",
+            "class": "WinlineContainer",
+            "assetDisplayDefinition": {
+                "assetClass": "BitmapObject",
+                "assetPrefix": "symbolComponent",
+                "assetScaleRelativeToTextHeight": 1.3,
+                "assetWidthExtra": -5
+            }
+        }
+    ]
+}

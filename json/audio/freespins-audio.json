@@ -1,0 +1,104 @@
+{
+    "group": "default",
+    "audioPath": "./assets/audio/freespins/",
+    "audio": [
+        {
+            "id": "Fs_Shake_Rumble_Before_Gold_Chests_Open_03_02_26",
+            "src": "Fs_Shake_Rumble_Before_Gold_Chests_Open_03_02_26.ogg"
+        },
+        {
+            "id": "Rebuild_Gold_Frame",
+            "src": "Rebuild_Gold_Frame.ogg"
+        },
+        {
+            "id": "Gold_Chests_White_Values_Disappear_After_Big_Win",
+            "src": "Gold_Chests_White_Values_Disappear_After_Big_Win.ogg"
+        },
+        {
+            "id": "Fs_Chest_Spin_Individual_Count",
+            "src": "Fs_Chest_Spin_Individual_Count.ogg"
+        },
+        {
+            "id": "Fs_Spin_Win_Amount_Pop_Up",
+            "src": "Fs_Spin_Win_Amount_Pop_Up.ogg"
+        },
+        {
+            "id": "Fs_Reels_Border_Outline_2",
+            "src": "Fs_Reels_Border_Outline_2.ogg"
+        },
+        {
+            "id": "Fs_Reels_Border_Outline_4",
+            "src": "Fs_Reels_Border_Outline_4.ogg"
+        },
+        {
+            "id": "Fs_Golden_Reel_Border_Anticipation_09_02_26",
+            "src": "Fs_Golden_Reel_Border_Anticipation_09_02_26.ogg"
+        },
+        {
+            "id": "Fs_Opening_Chests_Message",
+            "src": "Fs_Opening_Chests_Message.ogg"
+        },
+        
+        {
+            "id": "Fs_Chest_Opening_Brown",
+            "src": "Fs_Chest_Opening_Brown.ogg"
+        },
+        {
+            "id": "Fs_Chest_Opening_Silver",
+            "src": "Fs_Chest_Opening_Silver.ogg"
+        },
+        {
+            "id": "Fs_Chest_Opening_Gold",
+            "src": "Fs_Chest_Opening_Gold.ogg"
+        },
+        {
+            "id": "Coin_Flurry",
+            "src": "Coin_Flurry.ogg"
+        }, 
+        {
+            "id": "Fs_Big_Reel_Landing",
+            "src": "Fs_Big_Reel_Landing.ogg"
+        }, 
+        {
+            "id": "Fs_Regular_Chest_Landing",
+            "src": "Fs_Regular_Chest_Landing.ogg"
+        }, 
+        
+        {
+            "id": "Fs_Spin_Counter",
+            "src": "Fs_Spin_Counter.ogg"
+        },
+        {
+            "id": "Fs_Big_Box_Explosion",
+            "src": "Fs_Big_Box_Explosion.ogg"
+        },
+        {
+            "id": "Fs_Kraken_Appear_Over_Reels",
+            "src": "Fs_Kraken_Appear_Over_Reels.ogg"
+        },
+        {
+            "id": "Fs_Kraken_Over_Reels_Entry_Music_Hit_26_01_26",
+            "src": "Fs_Kraken_Over_Reels_Entry_Music_Hit_26_01_26.ogg"
+        },        
+        {
+            "id": "Lightning_Strike_Distant_1",
+            "src": "Lightning_Strike_Distant_1.ogg"
+        },
+        {
+            "id": "Lightning_Strike_Distant_2",
+            "src": "Lightning_Strike_Distant_2.ogg"
+        },
+        {
+            "id": "Lightning_Strike_Distant_3",
+            "src": "Lightning_Strike_Distant_3.ogg"
+        },
+        {
+            "id": "Lightning_Strike_Distant_4",
+            "src": "Lightning_Strike_Distant_4.ogg"
+        },
+        {
+            "id": "Lightning_Strike_Distant_5",
+            "src": "Lightning_Strike_Distant_5.ogg"
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+{
+    "dependencies": {},
+    "components": [     
+        {
+            "name": "poolManagerComponent",
+            "poolsProperties": [
+                {
+                    "type": "symbolPool",
+                    "class": "SymbolPool",
+                    "component": "symbolPoolComponent"                
+                },
+                {
+                    "type": "symbolBackgroundPool",
+                    "class": "SymbolPool",
+                    "component": "symbolBackgroundPoolComponent"                
+                },
+                {
+                    "type": "giantSymbolPool",
+                    "class": "SymbolPool",
+                    "component": "giantSymbolPoolComponent"                
+                }
+            ]
+        },
+        {
+            "name": "symbolPoolComponent",
+            "symbolClass": "GAMESymbol",
+            "poolSize": 15
+        },
+        {
+            "name": "symbolBackgroundPoolComponent",
+            "symbolClass": "GAMESymbolBackground",
+            "poolSize": 15
+        },
+        {
+            "name": "giantSymbolPoolComponent",
+            "symbolClass": "GAMEGiantSymbol",
+            "poolSize": 15
+        }
+    ]
+}

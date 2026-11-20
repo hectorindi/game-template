@@ -1,0 +1,82 @@
+{
+    "stage" : {
+        "id" : "loadStage",
+        "index" : 5,
+        "children": [
+            {
+                "id": "loadingLogo",
+                "layouts": true,
+                "class": "BitmapObject",
+                "x": 0,
+                "y": 0,
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "image": {
+                    "id": "loading_logo",
+                    "group": "loadLogos"
+                }
+            },
+            {
+                "id": "loadDisplay",
+                "layouts": true,
+                "class": "DisplayObject",
+                "x": 480,
+                "y": 535,
+                "children": [
+                    {
+                        "id": "loadBarObj",
+                        "class": "LoadBarImages",
+                        "x": 0,
+                        "y": 0,
+                        "width": 960,
+                        "height": 10,
+                        "maxLength": 100,
+                        "alpha": 0,
+                        "movingPercentage": false,
+                        "children": [
+                            {
+                                "id": "loadBarBackground",
+                                "class": "GraphicsObject",
+                                "x": 0,
+                                "y": 0,
+                                "geometry": [
+                                    {
+                                        "fillColour": "0x373131",
+                                        "type": "rect",
+                                "x": 0,
+                                "y": 0,
+                                        "width": 960,
+                                        "height": 10
+
+                                }
+                                ]
+                            },
+                            {
+                                "id": "loadingBarImage",
+                                "class": "GraphicsObject",
+                                "x": 0,
+                                "y": 0,
+                                "geometry": [
+                                    {
+                                        "fillColour": "#FF0000",
+                                        "type": "rect",
+                                "x": 0,
+                                "y": 0,
+                                        "width": 960,
+                                        "height": 10
+                                    }
+                                ],
+                                "mask": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 1,
+                                    "height": 25
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

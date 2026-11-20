@@ -1,0 +1,64 @@
+{
+    "components": [
+        {
+            "name": "containerLayout",
+            "tags": ["portrait"],
+            "x": 540,
+            "y": 960
+        },
+        {
+            "name": "containerLayout",
+            "tags": ["landscape"],
+            "x": 960,
+            "y": 540
+        },
+        {
+            "name": "bigWinCoreManagerLayout",
+            "tags": ["portrait"],
+            "originalY": -160,
+            "krakenY": -160
+        },
+        {
+            "name": "bigWinCoreManagerLayout",
+            "tags": ["landscape"],
+            "originalY": -40,
+            "krakenY": -40
+        },
+        {
+            "name": "bigWinScreenDimLayout",
+            "tags": ["portrait"],
+            "x": -540,
+            "y": -797
+        },
+        {
+            "name": "bigWinScreenDimLayout",
+            "tags": ["landscape"],
+            "x": -960,
+            "y": -540
+        },
+        { 
+            "name": "bigWinAmountLayout", 
+            "tags": ["landscape"], 
+            "x": 0, 
+            "y": 15 
+        },
+        { 
+            "name": "bigWinAmountLayout", 
+            "tags": ["portrait"], 
+            "x": 0, 
+            "y": 65 
+        },
+        { 
+            "name": "bigWinObjLayout", 
+            "tags": ["landscape"], 
+            "x": 0,
+            "y": 19
+        },
+        { 
+            "name": "bigWinObjLayout", 
+            "tags": ["portrait"], 
+            "x": 0, 
+            "y": 69 
+        }       
+    ]
+}

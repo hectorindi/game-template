@@ -1,0 +1,28 @@
+{
+  "name": "if-000-template",
+  "version": "0.0.1",
+  "description": "if-000-template",
+  "main": "index.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://exp.com/company-igaming/if-000-template"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https:///exp.com/company-igaming/if-000-template"
+  },
+  "homepage": "https:///exp.com/company-igaming/if-000-template",
+  "files": [
+    "src/"
+  ],
+   "devDependencies": {
+    
+  },
+  "dependencies": {
+    "typescript": "^5.0.0",
+    "@pixi/devtools": "^2.0.1",
+    "game-core": "file:../../frontend-common/game-core",
+    "rimraf": "^6.0.1"
+  }
+}

@@ -1,0 +1,654 @@
+{
+    "components": [
+        {
+            "name": "transitionManagerLayout",
+            "tags": ["portrait"],            
+            "transitionEvents": [
+                {
+                    "listener": "showFreespins",
+                    "transitionList": [
+                        {
+                            "objects": ["backgroundStormPortrait", "bigBootyStormPortrait","boatAStormP"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "completeFreespins",
+                    "transitionList": [
+                        {
+                            "objects": ["backgroundStormPortrait", "bigBootyStormPortrait"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "wheelTransitionInView",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "transitionInViewComplete"
+                        },
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 0.6
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["reelsetFrame","reelsRoot"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },                
+                
+                {
+                    "listener": "scaleDownInnerWheel",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": null,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0.6,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "wheelHideTransition",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "scaleDownInnerWheel"
+                        },
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0.6,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["reelsetFrame","reelsRoot"],
+                            "properties": {
+                                
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "wheelHideComplete"
+                        }
+                    ]
+                },   
+                {
+                    "listener": "krakenWheelHideTransition",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0.6,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "scale": true,
+                            "properties": {
+                                "y": {
+                                    "start": 1.9,
+                                    "end": 1.9
+                                },
+                                "x": {
+                                    "start": 1.9,
+                                    "end": 1.9
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]                    
+                },
+                {
+                    "listener": "krakenTransitionInView",
+                    "transitionList": [
+                        {
+                            "objects": ["bigBootyStormPortrait"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "krakenPullDownReelsComplete"
+                        },
+                        {
+                            "objects": ["boatAStormP"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 50,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["reelsRoot"],
+                            "properties": {
+                                "alpha": {
+                                    "start": null,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "wheelHideComplete"
+                        },
+                        {
+                            "objects": ["reelsetFrame"],
+                            "properties": {
+                                "alpha": {
+                                    "start": null,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "scaleDownInnerWheel"
+                        }
+                    ]
+                },
+                {
+                    "listener": "krakenHideTransition",
+                    "transitionList": [      
+                        {
+                            "objects": ["bigBootyStormPortrait"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["reelsetFrame","reelsRoot"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 1500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0      ,
+                            "onComplete": "krakenHideTransitionComplete"                      
+
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "transitionManagerLayout",
+            "tags": ["landscape"],
+            "transitionEvents": [
+                {
+                    "listener": "showFreespins",
+                    "transitionList": [
+                        {
+                            "objects": ["backgroundStormLandscape", "bigBootyStormLandscape", "boatAStormL"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "completeFreespins",
+                    "transitionList": [
+                        {
+                            "objects": ["backgroundStormLandscape", "bigBootyStormLandscape"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "wheelTransitionInView",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 0.6
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "transitionInViewComplete"
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "scale": true,
+                            "properties": {
+                                "x": {
+                                    "start": 1,
+                                    "end": 1.5
+                                },
+                                "y": {
+                                    "start": 1,
+                                    "end": 1.5
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["reelsetFrame","reelsRoot"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "scaleDownInnerWheel",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0.6,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "wheelHideTransition",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0.6,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "scaleDownInnerWheel"
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "scale": true,
+                            "properties": {
+                                "x": {
+                                    "start": 1.5,
+                                    "end": 1
+                                },
+                                "y": {
+                                    "start": 1.5,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "wheelHideComplete"
+                        },
+                        {
+                            "objects": ["reelsetFrame","reelsRoot"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 1,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "krakenWheelHideTransition",
+                    "transitionList": [
+                        {
+                            "objects": ["wheelScreenDim"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0.6,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 1500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["wheelContainer"],
+                            "scale": true,
+                            "properties": {
+                                "x": {
+                                    "start": 1.5,
+                                    "end": 1
+                                },
+                                "y": {
+                                    "start": 1.5,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 1500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        }
+                    ]
+                },
+                {
+                    "listener": "krakenTransitionInView",
+                    "transitionList": [
+                        {
+                            "objects": ["bigBootyStormLandscape"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "krakenPullDownReelsComplete"
+                        },
+                        {
+                            "objects": ["boatAStormL"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 50,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["reelsRoot"],
+                            "properties": {
+                                "alpha": {
+                                    "start": null,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "wheelHideComplete"
+                        },
+                        {
+                            "objects": ["reelsetFrame"],
+                            "properties": {
+                                "alpha": {
+                                    "start": null,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeOutBack",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "scaleDownInnerWheel"
+                        }
+                    ]
+                },
+                {
+                    "listener": "krakenHideTransition",
+                    "transitionList": [
+                        {
+                            "objects": ["bigBootyStormLandscape"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 1,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0
+                        },
+                        {
+                            "objects": ["reelsetFrame","reelsRoot"],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0,
+                                    "end": 1
+                                }
+                            },
+                            "duration": 500,
+                            "easeFunction": "easeLinear",
+                            "yoyo": false,
+                            "startDelay": 0,
+                            "onComplete": "krakenHideTransitionComplete"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+

@@ -1,0 +1,195 @@
+{
+    "components": [
+        {
+            "name": "reelsetFrame",
+            "layouts": true,
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"test",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "reelsetFrame",
+                "group": "baseGame"
+            }
+        },    
+        {
+            "name": "reelsetFrame2",
+            "layouts": true,
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"FS_reels_front",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "reelsetFrame",
+                "group": "baseGame"
+            }
+        },    
+        {
+            "name": "reelSet",
+            "children": [
+                {
+                    "id": "reelsRoot",
+                    "class": "DisplayObject",
+                    "layouts": true,
+                    "children": [
+                        {
+                            "id": "reelsetBG",
+                            "class": "BitmapObject",
+                            "x": 0,
+                            "alpha": 0.93,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "reelsetBG",
+                                "group": "baseGame"
+                            }
+                        },
+                        {
+                            "id": "symbolStage_Background",
+                            "class": "SymbolStage",
+                            "y": 0,
+                            "mask": {
+                                "x": -630,
+                                "y": -392,
+                                "width": 1300,
+                                "height": 784
+                            }
+                        },
+                        {
+                            "id": "ChestsBGOverlay",
+                            "class": "ChestsBGOverlay",
+                            "layouts": true,
+                            "component": "chestsBGOverlayComponent"
+                        },                        
+                        
+                        {
+                            "id": "symbolStage_ChestBG",
+                            "class": "SymbolStage",
+                            "mask": {
+                                "x": -630,
+                                "y": -392,
+                                "width": 1300,
+                                "height": 784
+                            }
+                        },
+                        {
+                            "id": "reelManager",
+                            "class": "GAMEReelManager",
+                            "component": "reelManager"
+                        },
+                        {
+                            "id": "popupGrid",
+                            "class": "SymbolPopupGrid",
+                            "endResponseEvent": "endResponsePopupGrid"
+                        },
+                        {
+                            "id": "symbolStage_Main",
+                            "class": "SymbolStage",
+                            "mask": {
+                                "x": -630,
+                                "y": -392,
+                                "width": 1300,
+                                "height": 784
+                            }
+                        },                                            
+                        {
+                            "id": "symbolStage_Scatter",
+                            "class": "SymbolStage",
+                            "mask": {
+                                "x": -630,
+                                "y": -392,
+                                "width": 1300,
+                                "height": 784
+                            }
+                        },
+                        {
+                            "id": "symbolStage_Giant",
+                            "class": "SymbolStage",
+                            "visible": false,
+                            "mask": {
+                                "x": -630,
+                                "y": -392,
+                                "width": 1300,
+                                "height": 784
+                            }
+                        },
+                        {
+                            "id": "symbolScatterLandStage",
+                            "class": "SymbolStage"
+                        },
+
+                        {
+                            "id": "reelsDimmedBackground",
+                            "class": "GraphicsObject",
+                            "visible": false,
+                            "component": "reelsDimmedBackground"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "reelsDimmedBackground",
+            "x": -616,
+            "y": -392,
+            "alpha": 0.9,
+            "geometry": [
+                {
+                    "fillColour": "0x000000",
+                    "type": "rect",
+                    "x": 0,
+                    "y": 0,
+                    "width": 1250,
+                    "height": 759
+                }
+            ]
+        },
+        {
+            "name": "lanternsSet",
+            "children": [
+                {
+                    "id": "lanternsSetRoot",
+                    "class": "DisplayObject",
+                    "layouts": true,
+                    "children": [
+                        {
+                            "id": "ACashAward",
+                            "class": "WildCashAward",
+                            "layouts": true,
+                            "component": "wildCashAwardComponent"
+                        },
+                        {
+                            "id": "BLargeChests",
+                            "class": "ChestsOverlay",
+                            "layouts": true,
+                            "component": "squaresComponent"
+                        },
+                        {
+                            "id": "symbolStage_Win",
+                            "class": "SymbolStage"
+                        },
+                        {
+                            "id": "introAnimFS",
+                            "class": "SpineObject",
+                            "alpha": 0,
+                            "animationMixes": [
+                            ],
+                            "startingAnimation":{
+                                "id" :"animation",
+                                "loop" : false
+                            },
+                            "spine" : {
+                                "id": "introAnim_FS",
+                                "group": "freeSpins"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

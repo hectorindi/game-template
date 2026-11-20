@@ -1,0 +1,288 @@
+{
+    "definitions": [
+        {
+            "eventIds": ["rebuildGoldFrame"],
+            "playSounds": [
+                {
+                    "soundId": "Rebuild_Gold_Frame",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["finishEarlyChestWinCount"],
+            "playSounds": [
+                {
+                    "soundId": "Gold_Chests_White_Values_Disappear_After_Big_Win",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["playFSWinPopUp"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Spin_Win_Amount_Pop_Up",
+                    "loop": false,
+                    "type": "music",
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["rumbleFS"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Shake_Rumble_Before_Gold_Chests_Open_03_02_26",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }               
+            ]
+        },
+        {
+            "eventIds": ["firstLastGoldChestFrameHighlightAudio"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Golden_Reel_Border_Anticipation_09_02_26",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["chestOpening"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Opening_Chests_Message",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["oneGoldChestFrameHighlightAudio"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Chest_Spin_Individual_Count",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "maxNumberOfInstances": 1,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["goldChestFrameHighlightAudio"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Chest_Spin_Individual_Count",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["chestSpin"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Reels_Border_Outline_4",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["chestSpin2"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Reels_Border_Outline_2",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["chestLand"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Regular_Chest_Landing",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["fsCounterUpdate"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Spin_Counter",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["chestOpen"],
+            "eventCondition" : {
+                "eventVariable" : "colour",
+                "eventVariableValue" : "Bronze"
+                
+            },
+            "playSounds": [
+                {
+                    "soundId": "Fs_Chest_Opening_Brown",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["chestOpen"],
+            "eventCondition" : {
+                "eventVariable" : "colour",
+                "eventVariableValue" : "Silver"
+                
+            },
+            "playSounds": [
+                {
+                    "soundId": "Fs_Chest_Opening_Silver",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["chestOpenGold"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Chest_Opening_Gold",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["giantChestLanded"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Big_Reel_Landing",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },        
+        {
+            "eventIds": ["playExplosion"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Big_Box_Explosion",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["krakenAppear"],
+            "playSounds": [
+                {
+                    "soundId": "Fs_Kraken_Appear_Over_Reels",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "delay": 800
+                },
+                {
+                    "soundId": "Fs_Kraken_Over_Reels_Entry_Music_Hit_26_01_26",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "delay": 800
+                }
+            ]
+        },
+        {
+            "eventIds": ["lightningAudio"],
+            "playSounds": [
+                {
+                    "sounds":{
+                        "random": true,
+                        "soundIds": ["Lightning_Strike_Distant_1", "Lightning_Strike_Distant_2","Lightning_Strike_Distant_3","Lightning_Strike_Distant_4","Lightning_Strike_Distant_5"]
+                    },
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.1
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["coinFlurry"],
+            "playSounds": [
+                {
+                    "soundId": "Coin_Flurry",
+                    "loop": true,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "stopCoinFlurry"
+            ],
+            "stopSounds": [
+                {
+                    "soundId": "Coin_Flurry",
+                    "fade": {
+                        "duration": 200,
+                        "start": 0.7,
+                        "end": 0
+                    }
+                }
+            ]
+        }
+
+        
+    ]
+}

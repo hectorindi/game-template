@@ -1,0 +1,591 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "baseReel",
+            "width": 0,
+            "height": 0,
+            "y": -258,
+            "toggleMask": false,
+            "symbolCount": 9,
+            "symbolSpacing": 150,
+            "symbolInViewCount": 3,
+            "initialSpinSpeed": 40,
+            "quickPlaySpinSpeed": 40,
+            "quickSpinSymbolLength": 1,
+            "tintSymbolIds": [0, 1, 2, 3, 4, 5, 6, 7],
+            "baseSymbolWeights": [
+                { "weight": 3},
+                { "weight": 3},
+                { "weight": 3},
+                { "weight": 3},
+                { "weight": 3},
+                { "weight": 3},
+                { "weight": 3},
+                { "weight": 3},
+                { "weight": 1}
+            ],
+            "freespinsSymbolWeights": [
+                { "weight": 1},
+                { "weight": 1},
+                { "weight": 1},
+                { "weight": 1},
+                { "weight": 1},
+                { "weight": 1},
+                { "weight": 1},
+                { "weight": 1}
+            ],
+            "endSpinTweenOptions" : {
+                "func": "easeOutBackSoft",
+                "duration": 600,
+                "overshoot": null,
+                "amplitude": null,
+                "period": null
+            },
+            "turboEndSpinTweenOptions" : {
+                "func": "easeOutBack",
+                "duration": 400,
+                "overshoot": null,
+                "amplitude": null,
+                "period": null
+            }
+        },
+        {
+            "name": "giantSymbolReelBase",
+            "width": 0,
+            "height": 0,
+            "y": -608,
+            "toggleMask": false,
+            "symbolSpacing": 150,
+            "symbolInViewCount": 3,
+            "initialSpinSpeed": 200,
+            "quickPlaySpinSpeed": 200,
+            "quickSpinSymbolLength": 1,
+            "spacing": 1,
+            "endSpinTweenOptions" : {
+                "func": "easeLinear",
+                "duration": 1800,
+                "overshoot": null,
+                "amplitude": null,
+                "period": null
+            },
+            "endTurboSpinTweenOptions": {
+                "func": "easeLinear",
+                "duration": 100,
+                "overshoot": null,
+                "amplitude": null,
+                "period": null
+            },
+            "spinSymbolLength" : [15],
+            "giantEndingSpinSymbolLength" : 18,
+            "endOfSpinningDelay": 100
+        },
+        {
+            "name": "reel",
+            "inherit": "baseReel",
+            "includeSymbolsPopup" : [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "hasSymbolBackgrounds": [9],
+            "symbolBackgroundClass": "GAMESymbolBackground",
+            "symbolBackgroundlSpineIds": [
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 0
+                },
+                {
+                    "layerPriority": 1
+                },
+                {
+                    "layerPriority": 0,
+                    "static": "BBS_1x1_static_Neutral",
+                    "blur": "BBS_1x1_static_Neutral_blur",
+                    "off": "BBS_1x1_static_Neutral"
+                }
+            ],
+            "symbolsSpineIds": [
+                {
+                    "layerPriority": 0,
+                    "land": "s_Jack_static",
+                    "static": "s_Jack_static",
+                    "blur": "s_Jack_blur",
+                    "off": "s_Jack_static",
+                    "win": "s_Jack_win",                    
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "s_Queen_static",
+                    "static": "s_Queen_static",
+                    "blur": "s_Queen_blur",
+                    "off": "s_Queen_static",
+                    "win": "s_Queen_win",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "s_King_static",
+                    "static": "s_King_static",
+                    "blur": "s_King_blur",
+                    "off": "s_King_static",
+                    "win": "s_King_win",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "s_Ace_static",
+                    "static": "s_Ace_static",
+                    "blur": "s_Ace_blur",
+                    "off": "s_Ace_static",
+                    "win": "s_Ace_win",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "Rum_land",
+                    "static": "Rum_static",
+                    "blur": "Rum_blur",
+                    "off": "Rum_static",
+                    "win": "Rum_win",
+                    "winShine": "bronze",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "Ship_land",
+                    "static": "Ship_static",
+                    "blur": "Ship_blur",
+                    "off": "Ship_static",
+                    "win": "Ship_win",
+                    "winShine": "silver",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "Pirate_land",
+                    "static": "Pirate_static",
+                    "blur": "Pirate_blur",
+                    "off": "Pirate_static",
+                    "win": "Pirate_win",
+                    "winShine": "gold",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "Wild_land",
+                    "static": "Wild_static",
+                    "blur": "Wild_blur",
+                    "off": "Wild_static",
+                    "win": "Wild_win",
+                    "winShine": "teal",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 1,
+                    "land": "Scatter_land",
+                    "static": "Scatter_static",
+                    "staticSmall": "Scatter_staticSmall",
+                    "blur": "Scatter_blur",
+                    "off": "Scatter_static",
+                    "win": "Scatter_win",
+                    "loop": "loop",
+                    "winShine": "gold",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                },
+                {
+                    "layerPriority": 0,
+                    "land": "s_chest1x1_land",
+                    "specialLand": "s_chest1x1_landUpgrade",
+                    "static": "s_chest1x1_static",
+                    "blur": "s_chest1x1_blur",
+                    "off": "test",
+                    "win": "s_chest1x1_land",
+                    "winStatic": "s_chest1x1_static",
+                    "close": "s_chest1x1_close",
+                    "blurBG": "BBS_1x1_static_Neutral",
+                    "scaleUp": { "value" :1.1, "duration": 500, "easing": "easeLinear"},
+                    "scaleDown": { "value" :1, "duration": 200, "easing": "easeLinear"}
+                }
+            ]
+        },
+        {
+            "name": "giantSymbolReel",
+            "inherit": "giantSymbolReelBase",
+            "poolType": "giantSymbolPool",
+            "blankSymbolId" : 0,
+            "symbolsAboveCount": 3,
+            "symbolInViewCount": 3,
+            "symbolsBelowCount": 3,
+            "numberOfReels": 5,
+            "xPositions": [-490,-242, 8, 258, 507],
+            "setSpinOptions": true,
+            "giantSymbolSpinResults": [
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[2,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,2,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[2,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,2,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,0,0],[2,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,0,0],[0,2,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,0,0],[0,0,0],[2,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,0,0],[0,0,0],[0,2,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[2,0,0],[0,0,0],[0,2,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[2,0,0],[0,0,0],[0,0,0],[2,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[2,0,0],[0,0,0],[0,0,0],[0,2,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[0,2,0],[0,0,0],[0,0,0],[2,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[0,2,0],[0,0,0],[0,0,0],[0,2,0],[0,0,0]]
+                },          
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[0,0,0],[2,0,0],[0,0,0],[0,2,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[0,0,0],[0,2,0],[0,0,0],[2,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[4,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,4,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[0,4,0],[0,0,0],[0,0,0],[2,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[4,0,0],[0,0,0],[0,0,0],[0,2,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[4,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,4,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,0,0],[4,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[0,0,0],[0,4,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[0,2,0],[0,0,0],[4,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[2,0,0],[0,0,0],[0,4,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[0,2,0],[0,0,0],[5,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[0,0,0],[5,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 5,
+                    "symbolIdsPerReel": [[5,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 2,
+                    "symbolIdsPerReel": [[6,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 2,
+                    "symbolIdsPerReel": [[0,0,0],[6,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                },
+                {
+                    "weight": 1,
+                    "symbolIdsPerReel": [[7,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]
+                }
+            ],
+            "giantSymbolDimensions" : [
+                {
+                    "symbolId" : 0,
+                    "weight" : 1,
+                    "height" : 1,
+                    "width" : 1
+                },
+                {
+                    "symbolId" : 1,
+                    "weight" : 0,
+                    "height" : 1,
+                    "width" : 1
+                },
+                {
+                    "symbolId" : 2,
+                    "weight" : 1,
+                    "height" : 2,
+                    "width" : 2
+                },
+                {
+                    "symbolId" : 3,
+                    "weight" : 100,
+                    "height" : 3,
+                    "width" : 2
+                },
+                {
+                    "symbolId" : 4,
+                    "weight" : 100,
+                    "height" : 2,
+                    "width" : 3
+                },
+                {
+                    "symbolId" : 5,
+                    "weight" : 100,
+                    "height" : 3,
+                    "width" : 3
+                },
+                {
+                    "symbolId" : 6,
+                    "weight" : 100,
+                    "height" : 3,
+                    "width" : 4
+                },
+                {
+                    "symbolId" : 7,
+                    "weight" : 100,
+                    "height" : 3,
+                    "width" : 5
+                }
+            ],
+            "symbolsSpineIds": [
+                {
+                    "land": "s_chest_land",
+                    "static": "s_chest_static",
+                    "blur": "s_chest_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_1x1_static_Neutral"
+                },
+                {
+                    "land": "s_chest_land",
+                    "static": "s_chest_static",
+                    "blur": "s_chest_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_1x1_static_Neutral"
+                },
+                {
+                    "land": "s_chest2x2_land",
+                    "static": "s_chest2x2_static",
+                    "blur": "s_chest2x2_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_2x2_static_Neutral"
+                },
+                {
+                    "land": "s_chest3x2_land",
+                    "static": "s_chest3x2_static",
+                    "blur": "s_chest3x2_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_2x3_static_Neutral"
+                },
+                {
+                    "land": "s_chest2x3_land",
+                    "static": "s_chest2x3_static",
+                    "blur": "s_chest2x3_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_2x3_static_Neutral"
+                },
+                {
+                    "land": "s_chest3x3_land",
+                    "static": "s_chest3x3_static",
+                    "blur": "s_chest3x3_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_3x3_static_Neutral"
+                },
+                {
+                    "land": "s_chest3x4_land",
+                    "static": "s_chest3x4_static",
+                    "blur": "s_chest3x4_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_3x4_static_Neutral"
+                },
+                {
+                    "land": "s_chest3x5_land",
+                    "static": "s_chest3x5_static",
+                    "blur": "s_chest3x5_static",
+                    "off": "test",
+                    "win": "s_chest_Wild_in",
+                    "blurBG": "BBS_3x5_static_Neutral"
+                }
+            ]
+        },
+        {
+            "name": "reelManager",
+            "symbolsBetweenStop": 6,
+            "quickPlaySymbolsBetweenStop": 0,
+            "indexesInView": [
+                1,
+                2,
+                3
+            ],
+            "mask": {
+                "x": -560,
+                "y": -420,
+                "width": 1217,
+                "height": 870
+            },
+            "specialReelSymbols": [],
+            "stagger": 0,
+            "anticipationOffsets": {
+                "x": -10,
+                "y": -7
+            },
+            "children": [
+                {
+                    "id": "reel1",
+                    "class": "GAMEBaseReel",
+                    "group": "reels",
+                    "component": "reel",
+                    "x": -490
+                },
+                {
+                    "id": "reel2",
+                    "class": "GAMEBaseReel",
+                    "group": "reels",
+                    "component": "reel",
+                    "x": -242
+                },
+                {
+                    "id": "reel3",
+                    "class": "GAMEBaseReel",
+                    "group": "reels",
+                    "component": "reel",
+                    "x": 8,
+                    "anticipationSymbolLength": 35
+                },
+                {
+                    "id": "reel4",
+                    "class": "GAMEBaseReel",
+                    "group": "reels",
+                    "component": "reel",
+                    "x": 258,
+                    "anticipationSymbolLength": 34
+                },
+                {
+                    "id": "reel5",
+                    "class": "GAMEBaseReel",
+                    "group": "reels",
+                    "component": "reel",
+                    "x": 507,
+                    "anticipationSymbolLength": 33
+                },                
+                {
+                    "id": "reel6",
+                    "class": "GAMEGiantReel",
+                    "group": "giantSymbolReels",
+                    "component": "giantSymbolReel",
+                    "x": 0,
+                    "anticipationSymbolLength": 33
+                },
+                {
+                    "id": "anticipation",
+                    "class": "SpineObject",
+                    "group": "anticipation",
+                    "animationMixes": [
+                    ],
+                    "visible": false,
+                    "startingAnimation":{
+                        "id" :"test",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "anticipationSequence",
+                        "group": "anticipation"
+                    }
+                }                
+            ]
+        }
+    ]
+}

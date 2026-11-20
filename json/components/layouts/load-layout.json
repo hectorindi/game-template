@@ -1,0 +1,36 @@
+{
+    "components": [
+        {
+            "name": "loadingLogoLayout",
+            "tags": ["landscape"],
+            "x": 960,
+            "y": 450
+        },
+        {
+            "name": "loadingLogoLayout",
+            "tags": ["portrait"],
+            "x": 540,
+            "y": 600
+        },
+        {
+            "name": "loadDisplayLayout",
+            "tags": ["landscape"],
+            "x": 480,
+            "y": 850,
+            "scale": {
+                "x": 1,
+                "y": 1
+            }
+        },
+        {
+            "name": "loadDisplayLayout",
+            "tags": ["portrait"],
+            "x": 270,
+            "y": 1400,
+            "scale": {
+                "x": 0.56,
+                "y": 1
+            }
+        }
+    ]
+}

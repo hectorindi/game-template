@@ -1,0 +1,135 @@
+{
+    "components": [
+        {
+            "name": "logoLayout",
+            "tags": [
+                "landscape"
+            ],
+            "scale": {
+                "x": 0.7,
+                "y": 0.7
+            },
+            "x": 960,
+            "y": 130
+        },
+        {
+            "name": "logoLayout",
+            "tags": [
+                "portrait"
+            ],
+            "scale": {
+                "x": 0.8,
+                "y": 0.8
+            },
+            "x": 540,
+            "y": 150
+        },
+        {
+            "name": "introGraphicLandscapeLayout",
+            "tags": ["landscape"],
+            "visible": true
+        },
+        {
+            "name": "introGraphicLandscapeLayout",
+            "tags": ["portrait"],
+            "visible": false
+        },
+        {
+            "name": "introGraphicPortraitLayout",
+            "tags": ["landscape"],
+            "visible": false
+        },
+        {
+            "name": "introGraphicPortraitLayout",
+            "tags": ["portrait"],
+            "visible": true
+        },
+        
+        {
+            "name": "introTitleAnimLayout",
+            "tags": ["landscape"],
+            "x": 934,
+            "y": 565
+        },
+        {
+            "name": "introTitleAnimLayout",
+            "tags": ["portrait"],
+            "x": 525,
+            "y": 934
+        },
+
+        {
+            "name": "introGraphicBackgroundLayout",
+            "tags": ["landscape"],
+            "x": 960,
+            "y": 540,
+            "width": 2419.2,
+            "height": 2419.2
+        },
+        {
+            "name": "introGraphicBackgroundLayout",
+            "tags": ["portrait"],
+            "x": 540,
+            "y": 960,
+            "width": 2419.2,
+            "height": 2419.2
+        },
+        {
+            "name": "introGraphicInfoPanel01Layout",
+            "tags": ["landscape"],
+            "x": 450,
+            "y": 500,
+            "visible": true,
+            "scale": {"x": 0.8, "y": 0.8}
+        },
+        {
+            "name": "introGraphicInfoPanel01Layout",
+            "tags": ["portrait"],
+            "x": 540,
+            "y": 850,
+            "scale": {"x": 1.2, "y": 1.2}
+        },
+        {
+            "name": "introGraphicInfoPanel02Layout",
+            "tags": ["landscape"],
+            "x": 960,
+            "y": 500,
+            "visible": true,
+            "scale": {"x": 0.8, "y": 0.8}
+        },
+        {
+            "name": "introGraphicInfoPanel02Layout",
+            "tags": ["portrait"],
+            "x": 960,
+            "y": 850,
+            "scale": {"x": 1.2, "y": 1.2},
+            "visible": true
+        },
+        {
+            "name": "introGraphicInfoPanel03Layout",
+            "tags": ["landscape"],
+            "x": 1470,
+            "y": 500,
+            "visible": true,
+            "scale": {"x": 0.8, "y": 0.8}
+        },
+        {
+            "name": "introGraphicInfoPanel03Layout",
+            "tags": ["portrait"],
+            "x": 1340,
+            "y": 850,
+            "scale": {"x": 1.2, "y": 1.2},
+            "visible": true
+        },
+        {
+            "name": "introGraphicInfoPanelContainerLayout",
+            "tags": ["landscape"],
+            "visible": false
+        },
+        {
+            "name": "introGraphicInfoPanelContainerLayout",
+            "tags": ["portrait"],
+            "visible": true
+        }
+    ]
+}

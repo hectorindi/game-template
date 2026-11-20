@@ -1,0 +1,67 @@
+{
+	"group": "symbols",
+	"assets": [
+        {
+            "id": "s_BGs",
+            "type": "spine",
+            "src": "./assets/symbols/spineSymbols/s_BGs.png$(ver)",
+            "atlas": "./assets/symbols/spineSymbols/s_BGs.atlas$(ver)",
+            "animations": "./assets/symbols/spineSymbols/s_BGs.json$(ver)"
+        },
+        {
+            "id": "s_Royals",
+            "type": "spine",
+            "src": "./assets/symbols/spineSymbols/s_Royals.png$(ver)",
+            "atlas": "./assets/symbols/spineSymbols/s_Royals.atlas$(ver)",
+            "animations": "./assets/symbols/spineSymbols/s_Royals.json$(ver)"
+        },
+        {
+            "id": "s_Circles",
+            "type": "spine",
+            "src": "./assets/symbols/spineSymbols/s_Circles.png$(ver)",
+            "atlas": "./assets/symbols/spineSymbols/s_Circles.atlas$(ver)",
+            "animations": "./assets/symbols/spineSymbols/s_Circles.json$(ver)"
+        },
+
+        {
+            "id": "jack_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_jack.png$(ver)"
+        },
+        {
+            "id": "queen_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_queen.png$(ver)"
+        },
+        {
+            "id": "king_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_king.png$(ver)"
+        },
+        {
+            "id": "ace_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_ace.png$(ver)"
+        },
+        {
+            "id": "rum_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_rum.png$(ver)"
+        },
+        {
+            "id": "ship_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_ship.png$(ver)"
+        },
+        {
+            "id": "pirate_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_pirate.png$(ver)"
+        },
+        {
+            "id": "wild_symbol",
+            "type": "image",
+            "src": "./assets/paytable-images/s_wild.png$(ver)"
+        }
+    ]
+}

@@ -1,0 +1,243 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "gameIntroManager",
+            "showEventName": "dismissGameIntro",
+            "showOnClick": false,
+            "mouseEnabled": false,
+            "enabled": false,
+            "startDelay": 0,
+            "moveLogo": false,
+            "introManagerId": {
+                "landscape": "introPanelManager",
+                "portrait": "introPanelManager"
+            },
+            "children": [
+                {
+                    "id": "introTransitionManager",
+                    "class": "IntroTransitionManager",
+                    "visible": false,
+                    "fadeProperties": {
+                        "duration": 500,
+                        "easingfunc": "easeLinear",
+                        "yoyo": false,
+                        "delay": 0,
+                        "overshoot": null,
+                        "amplitude": null,
+                        "period": null
+                    },
+                    "displayTweens": [
+                        {
+                            "targets": [
+                                "introBackground",
+                                "introPanelManager"
+                            ],
+                            "properties": {
+                                "alpha": {
+                                    "start": 0.7,
+                                    "end": 0
+                                }
+                            },
+                            "duration": 500,
+                            "easingfunc": "easeOutSine",
+                            "delay": 250
+                        }
+                    ],
+                    "children": [
+                        {
+                            "id": "introBackground",
+                            "class": "ScreenDimmer",
+                            "x": 0,
+                            "y": 0,
+                            "alpha": 0.8,
+                            "geometry": [
+                                {
+                                    "fillColour": "0x000000",
+                                    "type": "rect",
+                                    "width": 3120,
+                                    "height": 3280
+                                }
+                            ]
+                        },
+                        {
+                            "id": "introPanelManager",
+                            "class": "IntroPanelManager",
+                            "visible": false,
+                            "fadeTween": {
+                                "duration": 500,
+                                "easingfunc": "easeInSine",
+                                "yoyo": false,
+                                "delay": 0,
+                                "overshoot": null,
+                                "amplitude": null,
+                                "period": null
+                            },
+                            "showTween": {
+                                "properties": {
+                                    "alpha": {
+                                        "start": 0,
+                                        "end": 1
+                                    }
+                                },
+                                "duration": 500,
+                                "easingfunc": "easeOutSine",
+                                "yoyo": false,
+                                "delay": 0,
+                                "overshoot": null,
+                                "amplitude": null,
+                                "period": null
+                            },
+                            "children": [
+                                {
+                                    "id": "guiIntroClick",
+                                    "class": "GuiClick",
+                                    "x": 0,
+                                    "y": 0,
+                                    "activationEvent": "initIntroClickToContinue",
+                                    "cancelEvent": "cancelIntroClickToContinue",
+                                    "width": 2920,
+                                    "height": 2920,
+                                    "mouseEnabled": false,
+                                    "cursor": "pointer"
+                                },
+                                {
+                                    "id": "imageChanger",
+                                    "class": "ImageChanger",
+                                    "delay": 10000,
+                                    "isPlaying": true,
+                                    "endEvent": "introPanelHiding",
+                                    "showTween": {
+                                        "duration": 500,
+                                        "easingfunc": "easeOutBack",
+                                        "yoyo": false,
+                                        "delay": 0,
+                                        "overshoot": null,
+                                        "amplitude": null,
+                                        "period": null
+                                    },
+                                    "hideTween": {
+                                        "duration": 500,
+                                        "easingfunc": "easeOutBack",
+                                        "yoyo": false,
+                                        "delay": 0,
+                                        "overshoot": null,
+                                        "amplitude": null,
+                                        "period": null
+                                    },
+                                    "children": [
+                                        {
+                                            "id": "introGraphic",
+                                            "class": "DisplayObject",
+                                            "children": [
+                                                {
+                                                    "id": "introGraphicLandscape",
+                                                    "class": "DisplayObject",
+                                                    "component": "introGraphicLandscapeComponent"
+                                                },
+                                                {
+                                                    "id": "introGraphicPortrait",
+                                                    "class": "DisplayObject",
+                                                    "component": "introGraphicPortraitComponent"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "introPanelControls",
+                                    "class": "ScreenAnchoredContainer",
+                                    "component": "introControlsContainer"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "introGraphicLandscapeComponent",
+            "layouts": true,
+            "class": "DisplayObject",
+            "children": [
+                {
+                    "id": "introGraphicInfoPanel01",
+                    "class": "BitmapObject",
+                    "component": "introGraphicInfoPanel01Component"
+                },
+                {
+                    "id": "introGraphicInfoPanel02",
+                    "class": "BitmapObject",
+                    "component": "introGraphicInfoPanel02Component"
+                },
+                {
+                    "id": "introGraphicInfoPanel03",
+                    "class": "BitmapObject",
+                    "component": "introGraphicInfoPanel03Component"
+                }
+            ]
+        },
+        {
+            "name": "introGraphicPortraitComponent",
+            "layouts": true,
+            "class": "DisplayObject",
+            "children": [
+                {
+                    "id": "introGraphicInfoPanelContainer",
+                    "class": "IntroPanelCarousel",
+                    "infoPanelTweenStartDelayDuration": 7000,
+                    "infoPanelTweenDuration": 750,
+                    "touchDragButtonID": "carouselDragArea",
+                    "carouselIndicatorContainerID": "carouselIndicatorContainer",
+                    "moveLeft": false,
+                    "introGraphicInfoPanelPrefix": "introGraphicInfoPanel0",
+                    "showEventName": "dismissGameIntro",
+                    "children": [
+                        {
+                            "id": "carouselDragArea",
+                            "class": "GameButton",
+                            "mouseEnabled": true,
+                            "animate": false,
+                            "buttonSound": false
+                        }
+                    ]
+                },
+                {
+                    "id": "carouselIndicatorContainer",
+                    "class": "ScreenAnchoredContainer",
+                    "component": "introPanelCarouselIndicator"
+                }
+            ]
+        },
+        {
+            "name": "introGraphicInfoPanel01Component",
+            "layouts": true,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "gameIntro_infoPanel_01",
+                "group": "intro"
+            }
+        },
+        {
+            "name": "introGraphicInfoPanel02Component",
+            "layouts": true,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "gameIntro_infoPanel_02",
+                "group": "intro"
+            }
+        },
+        {
+            "name": "introGraphicInfoPanel03Component",
+            "layouts": true,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "gameIntro_infoPanel_03",
+                "group": "intro"
+            }
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "group": "buyBonus",
+    "assets": [        
+        {
+            "id": "UI_BuyBonusImage1",
+            "type": "image",
+            "src": "./assets/features/BuyBonus_Normal.png$(ver)"
+        },
+        {
+            "id": "UI_BuyBonusImage2",
+            "type": "image",
+            "src": "./assets/features/BuyBonus_Super.png$(ver)"
+        },
+        {
+            "id": "UI_BuyBonusImage3",
+            "type": "image",
+            "src": "./assets/features/BuyBonus_Mega.png$(ver)"
+        }
+    ]
+}

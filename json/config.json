@@ -1,0 +1,180 @@
+{
+    "portraitViewportWidth": 1080,
+    "portraitViewportHeight": 1920,
+    "landscapeViewportWidth": 1920,
+    "landscapeViewportHeight": 1080,
+    "viewportWidth": 1080,
+    "viewportHeight": 1920,
+    "clearColour": "rgba(0,0,0,0)",
+    "fillWindow": true,
+    "fullscreen": false,
+    "mobileFullScreen": true,
+    "fullscreenMode": "auto-prefer-height",
+    "centered": true,
+    "developer": false,
+    "contentVersion": "1.0.3",
+    "defaultLoad": "preload",
+    "orientationSettings": {
+        "mode": "dynamic",
+        "orientation": "portrait"
+    },
+    "renderOptions": {
+        "mobile": {
+            "antialias": false,
+            "transparent": true,
+            "backgroundAlpha": 0
+        },
+        "web": {
+            "antialias": true,
+            "transparent": true,
+            "backgroundAlpha": 0
+        }
+    },
+    "preload": {
+        "fonts": [
+            "./json/fonts.json$(ver)"
+        ],
+        "assets": {
+            "mode": "synchronous",
+            "urls": [
+                "./json/assets/load/load-logos.json$(ver)",
+                "../sgl-client-common/common/json/lang.json$(ver)"
+            ]
+        },
+        "components": {
+            "mode": "synchronous",
+            "urls": [
+                "./json/components/layouts/load-layout.json$(ver)"
+            ]
+        },
+        "stages": {
+            "mode": "synchronous",
+            "urls": ["./json/stages/load/load.json$(ver)"]
+        }
+    },
+    "mainload": {
+        "dom": {
+            "mode": "synchronous",
+            "html": [],
+            "css": [],
+            "js": []
+        },
+        "audio": {
+            "mode": "synchronous",
+            "type": "standard",
+            "alternateExtensions": ["mp3"],
+            "urls": [
+                "./json/audio/audio.json$(ver)", 
+                "./json/audio/symbols-audio.json$(ver)",
+                "./json/audio/wheel-audio.json$(ver)",
+                "./json/audio/freespins-audio.json$(ver)",
+                "./json/audio/kraken-audio.json$(ver)"
+            ],
+            "definitions": [
+                "./json/audio/common-definitions.json$(ver)",
+                "./json/audio/game-definitions.json$(ver)",
+                "./json/audio/symbols-definitions.json$(ver)",
+                "./json/audio/wheel-definitions.json$(ver)",
+                "./json/audio/freespins-definitions.json$(ver)",
+                "./json/audio/kraken-definitions.json$(ver)"
+            ]
+        },
+        "assets": {
+            "mode": "synchronous",
+            "urls": [
+                "./json/assets/game/symbols/spine-symbol.json$(ver)",                
+                "./json/assets/game/base-game.json$(ver)",
+                "./json/assets/game/big-wins.json$(ver)",
+                "./json/assets/game/anticipation/anticipation.json$(ver)",
+                "./json/assets/game/lang.json$(ver)",
+                "./json/assets/game/game-intro.json$(ver)",
+                "./json/assets/game/features/free-spins.json$(ver)",
+                "./json/assets/game/features/wheel.json$(ver)",
+                "./json/assets/game/features/chests.json$(ver)",
+                "./json/assets/game/features/kraken.json$(ver)",
+                "./json/assets/game/features/buy-bonus.json$(ver)",
+                "./json/assets/game/features/lang.json$(ver)",
+                "../sgl-client-common/common/json/lang.json$(ver)"
+            ]
+        },
+        "components": {
+            "mode": "synchronous",
+            "urls": [
+                "./json/components/game/background.json$(ver)",
+                "./json/components/game/symbol-popup.json$(ver)",
+                "./json/components/game/spine-symbols-backgrounds.json$(ver)",
+                "./json/components/game/spine-symbols.json$(ver)",
+                "./json/components/game/reel-manager.json$(ver)",
+                "./json/components/game/reelset.json$(ver)",
+                "./json/components/game/logos.json$(ver)",
+                "./json/components/game/gateways.json$(ver)",
+                "./json/components/game/big-win-core.json$(ver)",
+                "./json/components/game/particles.json$(ver)",
+                "./json/components/game/emitters.json$(ver)",
+                "./json/components/game/wheel.json$(ver)",
+                "./json/components/game/kraken.json$(ver)",
+                "./json/components/game/wild-cash-award.json$(ver)",
+                "./json/components/game/wild-cash.json$(ver)",
+                "./json/components/game/messageBox.json$(ver)",
+                "./json/components/game/pool-manager.json$(ver)",
+
+                "../sgl-client-common/common/json/components/game/intro-panel.json$(ver)",
+                "../sgl-client-common/common/json/components/layouts/intro-panel-layout.json$(ver)",
+                "../sgl-client-common/common/json/components/game/symbol-popup-button.json$(ver)",
+
+                "./json/components/gui/intro-manager.json$(ver)",
+                "./json/components/layouts/background-layout.json$(ver)",
+                "./json/components/layouts/intro-manager-layout.json$(ver)",
+                "./json/components/layouts/reelset-layout.json$(ver)",
+                "./json/components/layouts/gateways-layout.json$(ver)",
+                "./json/components/layouts/big-wins-layout.json$(ver)",
+                "./json/components/layouts/wheel-layout.json$(ver)",
+                "./json/components/layouts/transition-layout.json$(ver)",
+                "./json/components/layouts/kraken-layout.json$(ver)",
+                "./json/components/layouts/wild-cash-award-layout.json$(ver)",
+
+                "../sgl-client-gui/innov8/json/buy-bonus/buy-bonus-layout.json$(ver)",
+                "../sgl-client-gui/innov8/json/buy-bonus/buy-bonus.json$(ver)"
+                
+            ]
+        },
+        "ui": {
+            "mode": "synchronous",
+            "urls": [
+                "../sgl-client-gui/innov8/json/ui-config-no-freespin.json$(ver)"
+            ]
+        },
+        "overrides": {
+            "mode": "synchronous",
+            "urls": [
+                "./json/components/game/winline-info-display.json$(ver)"
+            ]
+        },
+        "stages": {
+            "mode": "synchronous",
+            "urls": [
+                "./json/stages/game/stage.json$(ver)"
+            ]
+        }
+    },
+    "properties": {
+        "wsURL": "wss://rgs.innov8gaming.dev/rgs/endpoint",
+        "timeOut": 900000,
+        "gameId": "i_001_kbb_94",
+        "supportedLanguages": ["en", "en-SO", "pt-BR"],
+        "rules": "../sgl-client-common/common/vendor/rules/$(vendor).json"
+    },
+    "logging": {
+        "method": "console",
+        "log": {
+            "error": true,
+            "warning": true,
+            "generic": true,
+            "message": true
+        }
+    },
+    "debugSpeeds": {
+        "fast": 200,
+        "slow": 0.1
+    }
+}

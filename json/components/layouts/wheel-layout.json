@@ -1,0 +1,43 @@
+{
+    "components": [
+        {
+            "name": "wheelContainerLayout",
+            "tags": ["portrait"],            
+            "x": 543,
+            "y": 900,
+            "scale": {
+                "x": 1.9,
+                "y": 1.9
+            }
+        },
+        {
+            "name": "wheelContainerLayout",
+            "tags": ["landscape"],
+            "x": 960,
+            "y": 479,
+            "scale": {
+                "x": 1,
+                "y": 1
+            }
+        },
+        {
+            "name": "wheelLayout",
+            "tags": ["portrait"],            
+            "congratsPosition": {
+                "x": 560,
+                "y": 650
+            },
+            "explosionPositions": [{"x": 300, "y": 300}, {"x": 770, "y": 300}, {"x": 878, "y": 620}, {"x": 222, "y": 825}, {"x": 413, "y": 95}, {"x": 165, "y": 1292}, {"x": 779, "y": 1180}]
+        },
+        {
+            "name": "wheelLayout",
+            "tags": ["landscape"],
+            "congratsPosition": {
+                "x": 960,
+                "y": 488
+            },
+            "explosionPositions": [{"x": 300, "y": 300}, {"x": 1070, "y": 300}, {"x": 1178, "y": 620}, {"x": 1422, "y": 625}, {"x": 413, "y": 95}, {"x": 165, "y": 792}, {"x": 1579, "y": 580}]
+        }
+        
+    ]
+}

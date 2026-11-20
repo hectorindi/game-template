@@ -1,0 +1,82 @@
+{
+    "components": [
+        {
+            "name": "containerLayout",
+            "tags": ["landscape"],
+            "x": 972,
+            "y": 412
+        },
+        {
+            "name": "containerLayout",
+            "tags": ["portrait"],
+            "x": 540,
+            "y": 725
+        },
+        {
+            "name": "gatewayParticlesLayout",
+            "tags": ["portrait"],
+            "x": 0,
+            "y": -960
+        },
+        {
+            "name": "gatewayParticlesLayout",
+            "tags": ["landscape"],
+            "x": 0,
+            "y": -540
+        },
+        {
+            "name": "gatewayIntro_FSLayout",
+            "tags": ["portrait"],
+            "y": -96            
+        },
+        {
+            "name": "gatewayIntro_FSLayout",
+            "tags": ["landscape"],
+            "y": 0
+        },
+        {
+            "name": "gatewayInfo_FSLayout",
+            "tags": ["portrait"],
+            "y": 120
+        },
+        {
+            "name": "gatewayInfo_FSLayout",
+            "tags": ["landscape"],
+            "y": 200
+        },
+        
+        {
+            "name": "messageIntro_FSLayout",
+            "tags": ["portrait"],
+            "y": -326
+        },
+        {
+            "name": "messageIntro_FSLayout",
+            "tags": ["landscape"],
+            "y": -214
+        },
+        {
+            "name": "messageFadeFSLayout",
+            "tags": ["portrait"],
+            "y": -326
+        },
+        {
+            "name": "messageFadeFSLayout",
+            "tags": ["landscape"],
+            "y": -214
+        },
+        
+        {
+            "name": "outro_pressIntro_FSLayout",
+            "tags": ["portrait"],
+            "y": 220
+        },
+        {
+            "name": "outro_pressIntro_FSLayout",
+            "tags": ["landscape"],
+            "y": 300
+        }
+
+        
+    ]
+}

@@ -1,0 +1,667 @@
+{
+    "definitions": [
+        {
+            "eventIds": ["winValuePopupShort"],
+            "playSounds": [
+                {
+                    "soundId": "Win_Value_Pop_Up_Short",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["winValuePopupLong"],
+            "playSounds": [
+                {
+                    "soundId": "Win_Value_Pop_Up_Long",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["revealPopupAudio"],
+            "playSounds": [
+                {
+                    "soundId": "Symbol_Select_Show",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }               
+            ]
+        },
+        {
+            "eventIds": ["rumbleBW"],
+            "playSounds": [
+                {
+                    "soundId": "Big_Win_Impact_Layer_03_02_26",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }               
+            ]
+        },
+        {
+            "eventIds": ["hidePopupAudio"],
+            "playSounds": [
+                {
+                    "soundId": "Symbol_Deselect_Hide",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }               
+            ]
+        },
+        {
+            "eventIds": ["bigWinStage"],
+            "playSounds": [
+                {
+                    "soundId": "Big_Win_Winstages",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }               
+            ]
+        },
+        {
+            "eventIds": ["bigWinMessagePopup"],
+            "playSounds": [
+                {
+                    "soundId": "Big_Win_Initial_Popup",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                },
+                {
+                    "soundId": "Big_Win_Music_Loop",
+                    "loop": true,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }                
+            ]
+        },
+        {
+            "eventIds": ["endOfBigWinMusic"],
+            "playSounds": [
+                {
+                    "soundId": "Big_Win_End_Music_Hit",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }               
+            ]
+        },
+        
+
+        {
+            "eventIds": ["playWinCountUp"],
+            "playSounds": [
+                {
+                    "soundId": "Counter_Tick",
+                    "loop": true,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }               
+            ]
+        },
+        {
+            "eventIds": ["playBaseWinPopUp"],
+            "playSounds": [
+                {
+                    "soundId": "Mr_Spin_Win_Amount_Popup",
+                    "loop": false,
+                    "type": "music",
+                    "fade": {"duration": 200, "start": 0, "end": 1},
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["bigWinCoins"],
+            "playSounds": [
+                {
+                    "soundId": "Big_Win_Coins",
+                    "loop": true,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+                
+            ]
+        },
+        {
+            "eventIds": [
+                "fadeOutBigWinMusic"
+            ],
+            "stopSounds": [
+                {
+                    "soundId": "Counter_Tick"
+                },
+                {
+                    "soundId": "Big_Win_Music_Loop",
+                    "fade": {
+                        "duration": 1000,
+                        "start": null,
+                        "end": 0
+                    }
+                },
+                {
+                    "soundId": "Big_Win_Coins",
+                    "fade": {
+                        "duration": 1000,
+                        "start": null,
+                        "end": 0
+                    }
+                }
+                
+            ]
+        },
+        {
+            "eventIds": [
+                "fadeOutBigWinCoins"
+            ],
+            "stopSounds": [
+                {
+                    "soundId": "Counter_Tick"
+                },
+                {
+                    "soundId": "Big_Win_Coins",
+                    "fade": {
+                        "duration": 200,
+                        "start": null,
+                        "end": 0
+                    }
+                }
+                
+            ]
+        },        
+        {
+            "eventIds": ["stopWinCountUp"],
+            "stopSounds": [
+                {
+                    "soundId": "Counter_Tick",
+                    "fade": {"duration": 200, "start": 0.7, "end": 0}
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["bannerAppear"],
+            "playSounds": [
+                {
+                    "soundId": "You_Won_Banner_Appear",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["bannerDismiss"],
+            "playSounds": [
+                {
+                    "soundId": "You_Won_Banner_Dismiss",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "fade": {"duration": 200, "start": 0, "end": 1}
+                }
+            ]
+        },
+        {
+            "eventIds": ["anyWinMusic"],
+            "playSounds": [
+                {
+                    "soundId": "Any_Win_Music",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["bigWinBell"],
+            "playSounds": [
+                {
+                    "soundId": "Big_Win_Bell_Medium",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+
+        {
+            "eventIds": ["playWinline"],
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "sounds": {
+                        "count": -1,
+                        "soundIds": [
+                            "Winline_1",
+                            "Winline_2",
+                            "Winline_3",
+                            "Winline_4"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "eventIds": ["playWinlineHighSymbols"],
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 1,
+                    "sounds": {
+                        "count": -1,
+                        "soundIds": [
+                            "Winline_1",
+                            "Winline_2",
+                            "Winline_3",
+                            "Winline_4"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "stopWheelMusic"
+            ],
+            "stopSounds": [
+                {
+                    "soundId": "Free_Spins_Music",
+                    "fade": {
+                        "duration": 200,
+                        "start": null,
+                        "end": 0
+                    }
+                },
+                {
+                    "soundId": "Wheel_Feature_Music",
+                    "fade": {
+                        "duration": 200,
+                        "start": null,
+                        "end": 0
+                    }
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "initialized",
+                "completeFreespins",
+                "playBaseGameMusic"
+            ],
+            "stopSounds": [
+                {
+                    "soundId": "Free_Spins_Music",
+                    "fade": {
+                        "duration": 200,
+                        "start": null,
+                        "end": 0
+                    }
+                },
+                {
+                    "soundId": "Wheel_Feature_Music",
+                    "fade": {
+                        "duration": 200,
+                        "start": null,
+                        "end": 0
+                    }
+                }
+            ],
+            "playSounds": [
+                {
+                    "soundId": "Main_Reels_Music_Less_Tense_Full",
+                    "loop": true,
+                    "type": "music",
+                    "volume": 0.3,
+                    "maxNumberOfInstances": 1,
+                    "ducking": {
+                        "duckOnSounds": [
+                            "Winline_1",
+                            "Winline_2",
+                            "Winline_3",
+                            "Winline_4",
+                            "Any_Win_Music",
+                            "Rum_Symbol",
+                            "Boat_Symbol",
+                            "Pirate_Symbol",
+                            "Wild_Symbol",
+                            "Coin_Symbol_Laughing_Final",
+                            "Big_Win_Music_Loop"
+                        ],
+                        "duckedVolume": 0.1,
+                        "normalVolume": 0.3
+                    }
+                }
+
+                
+            ]
+        },
+        {
+            "eventIds": [
+                "showFreespins",
+                "playKrakenMusic"
+            ],
+            "stopSounds": [
+                {
+                    "soundId": "Main_Reels_Music_Less_Tense_Full",
+                    "fade": {
+                        "duration": 200,
+                        "start": 0.7,
+                        "end": 0
+                    }
+                }
+                
+            ],
+            "playSounds": [
+                {
+                    "soundId": "Free_Spins_Music",
+                    "loop": true,
+                    "type": "music",
+                    "volume": 0.7,
+                    "ducking": {
+                        "duckOnSounds": [
+                            "Winline_1",
+                            "Winline_2",
+                            "Winline_3",
+                            "Winline_4",
+                            "Any_Win_Music",
+                            "Rum_Symbol",
+                            "Boat_Symbol",
+                            "Pirate_Symbol",
+                            "Wild_Symbol",
+                            "Coin_Symbol_Laughing_Final",
+                            "Big_Win_Music_Loop"
+                        ],
+                        "duckedVolume": 0.1,
+                        "normalVolume": 0.7
+                    }
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "buttonInteraction",
+                "click",
+                "toggleButtonInteraction"
+            ],
+            "eventCondition" : {
+                "eventVariable" : "buttonId",
+                "eventVariableValueNOT" : "symbolPopupButton,buyBonusOptions,promoActivateButton,startButton,quickPlayButton,promoStartButton,onScreenAudioButton"                
+            },
+            "playSounds": [
+                {
+                    "soundId": "Generic_Toggle_Panel_Button",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.9
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "buttonInteraction",
+                "click",
+                "toggleButtonInteraction"
+            ],
+            "eventCondition" : {
+                "eventVariable" : "buttonId",
+                "eventVariableValue" : "promoActivateButton"
+                
+            },
+            "playSounds": [
+                {
+                    "soundId": "Spin_Button",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "buttonInteraction",
+                "click",
+                "toggleButtonInteraction"
+            ],
+            "eventCondition" : {
+                "eventVariable" : "buttonId",
+                "eventVariableValue" : "startButton"
+                
+            },
+            "playSounds": [
+                {
+                    "soundId": "Spin_Button",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "buttonInteraction",
+                "click",
+                "toggleButtonInteraction"
+            ],
+            "eventCondition" : {
+                "eventVariable" : "buttonId",
+                "eventVariableValue" : "quickPlayButton"
+                
+            },
+            "playSounds": [
+                {
+                    "soundId": "Spin_Button",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }
+            ]
+        },
+        {
+            "eventIds": [
+                "buttonInteraction",
+                "click",
+                "toggleButtonInteraction"
+            ],
+            "eventCondition" : {
+                "eventVariable" : "buttonId",
+                "eventVariableValue" : "promoStartButton"
+                
+            },
+            "playSounds": [
+                {
+                    "soundId": "Spin_Button",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5
+                }
+            ]
+        },
+        
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 1
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_1",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 2
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_2",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 3
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_3",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 4
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_4",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 5
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_5",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 6
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_6",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 7
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_7",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["randomReelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "randomNumber",
+                "eventVariableValue" : 8
+            },
+            "playSounds": [
+                {
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "soundId": "Stop_8",
+                    "delay": 210
+                }
+            ]
+        },
+        {
+            "eventIds": ["reelStopSound"],
+            "eventCondition" : {
+                "eventVariable" : "isQuickStop",
+                "eventVariableValue" : true
+            },
+            "playSounds": [
+                {
+                    "soundId": "Spin_Reel_Force_Spin",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        },
+        {
+            "eventIds": ["reelLandSound"],
+            "eventCondition" : {
+                "eventVariable" : "isQuickStop",
+                "eventVariableValue" : true
+            },
+            "playSounds": [
+                {
+                    "soundId": "Spin_Reel_Force_Land",
+                    "loop": false,
+                    "type": "soundEffect",
+                    "volume": 0.5,
+                    "maxNumberOfInstances": 1
+                }
+            ]
+        }
+
+        
+    ]
+}

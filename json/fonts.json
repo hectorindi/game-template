@@ -1,0 +1,29 @@
+{
+    "fonts": [
+        {
+            "id": "C800",
+            "type": "font",
+            "src": "url('assets/fonts/C800.ttf') format('truetype')",
+            "fontFamily": "C800"
+        },
+        {
+            "id": "CarnevaleeFreakshow",
+            "type": "font",
+            "src": "url('assets/fonts/Carnevalee Freakshow.ttf') format('truetype')",
+            "fontFamily": "Carnevalee Freakshow"
+        },
+        {
+            "id": "PiecesOfEight",
+            "type": "font",
+            "src": "url('assets/fonts/Pieces of Eight.ttf') format('truetype')",
+            "fontFamily": "Pieces of Eight"
+        },
+        {
+            "id": "ariblk",
+            "type": "font",
+            "src": "url('assets/fonts/ariblk.ttf') format('truetype')",
+            "fontFamily": "ariblk"
+        }
+        
+    ]
+}

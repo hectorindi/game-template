@@ -1,0 +1,247 @@
+{
+    "dependencies": {},
+    "components": [     
+        {
+            "name": "gameMessageBoxComp",
+            "messageEvents": [
+                {
+                    "listener": "startFreespins",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message1"
+                    }
+                },
+                {
+                    "listener": "hideMessageBox",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message1"
+                    }
+                },                
+                {
+                    "listener": "displayOnPanel",
+                    "messageProperties": {
+                        "params": [
+                            {
+                                "paramCheck": "GREATER",
+                                "param": "totalWin",
+                                "value": 0
+                            }
+                        ],
+                        "paramsAllTrue": true,
+                        "reset": true,
+                        "object": "message1"
+                    }
+                },
+                {
+                    "listener": "idleMessage",
+                    "messageProperties": {
+                        "object": "message1",
+                        "randomMessages": [
+                            {
+                                "textProperties": {
+                                    "id"      : "text",
+                                    "group"   : "lang",
+                                    "stringId": "game_idle"
+                                }
+                            },
+                            {
+                                "textProperties": {
+                                    "id"      : "text",
+                                    "group"   : "lang",
+                                    "stringId": "game_idle2"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "listener": "introAnimationComplete",
+                    "messageProperties": {
+                        "object": "message1",
+                        "textProperties": {
+                            "id"      : "text",
+                            "group"   : "lang",
+                            "stringId": "game_idle"
+                        }
+                    }
+                },
+                {
+                    "listener": "displaySpinMessage",
+                    "messageProperties": {
+                        "object": "message1",  
+                        "timerDuration": 3000,                      
+                        "randomMessages":[
+                            {
+                                "textProperties": {
+                                    "id": "text",
+                                    "group": "lang",
+                                    "stringId": "game_good_luck"
+                                }
+                            },
+                            {
+                                "textProperties": {
+                                    "id": "text",
+                                    "group": "lang",
+                                    "stringId": "game_spinning"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "listener": "DisplayWheelMessage",
+                    "messageProperties": {
+                        "object": "message1",
+                        "textProperties": {
+                            "id": "text",
+                            "group": "lang",
+                            "stringId": "game_spin_outer_wheel"
+                        }
+                    }
+                },
+                {
+                    "listener": "wheelGoodLuckMessage",
+                    "messageProperties":{
+                        "object": "message1",
+                        "textProperties": {
+                            "id": "text",
+                            "group": "lang",
+                            "stringId": "game_good_luck"
+                        }
+                    }
+                },
+                {
+                    "listener": "spinInnerWheelMessage",
+                    "messageProperties":{
+                        "object": "message1",
+                        "textProperties": {
+                            "id": "text",
+                            "group": "lang",
+                            "stringId": "game_spin_inner_wheel"
+                        }
+                    }
+                },
+                {
+                    "listener": "congratulationsMessage",
+                    "messageProperties":{
+                        "object": "message1",
+                        "textProperties": {
+                            "id": "text",
+                            "group": "lang",
+                            "stringId": "game_congratulations"
+                        }
+                    }
+                },
+                {
+                    "listener": "featureCompleteMessage",
+                    "messageProperties":{
+                        "reset": true,
+                        "object": "message1"
+                    }
+                },                
+                {
+                    "listener": "freespinsCompleteMessage",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message1"
+                    }
+                },
+                {
+                    "listener": "resetMessageBox",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message1"
+                    }
+                },                
+                {
+                    "listener": "bigBootyMessage",
+                    "messageProperties":{
+                        "object": "message1",
+                        "textProperties": {
+                            "id": "text",
+                            "group": "lang",
+                            "stringId": "game_big_booty_win"
+                        }
+                    }
+                },
+                {
+                    "listener": "showAllWinLines",
+                    "messageProperties": {
+                        "object": "message1",
+                        "paramsAllTrue": true,
+                        "params": [
+                            {
+                                "value": [true],
+                                "paramCheck": "NOT_EQUAL",
+                                "param": "inFreespins"
+                            }
+                        ],
+                        "textProperties": {
+                            "id"      : "text",
+                            "group"   : "lang",
+                            "stringId": "game_win"
+                        }
+                    }
+                }
+                
+            ]
+        },
+        {
+            "name": "gameMessageBoxComp2",
+            "messageEvents": [
+                {
+                    "listener": "hideMessageBox2",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message2"
+                    }
+                },
+                {
+                    "listener": "playTransitionToBlack",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message2"
+                    }
+                },
+                {
+                    "listener": "playTransitionToFromWheel",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message2"
+                    }
+                },
+                {
+                    "listener": "displaySpinMessage",
+                    "messageProperties": {
+                        "reset": true,
+                        "object": "message2"
+                    }
+                },
+                {
+                    "listener": "featureCompleteMessage",
+                    "messageProperties":{
+                        "object": "message2",
+                        "textProperties": {
+                            "id": "text",
+                            "group": "lang",
+                            "stringId": "game_feature_complete"
+                        }
+                    }
+                },                
+                {
+                    "listener": "freespinsCompleteMessage",
+                    "messageProperties": {
+                        "object": "message2",
+                        "textProperties": {
+                            "id"      : "text",
+                            "group"   : "lang",
+                            "stringId": "game_freespins_complete"
+                        }
+                    }
+                }
+                
+            ]
+        } 
+    ]
+}

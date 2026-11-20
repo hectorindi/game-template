@@ -1,0 +1,24 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "dimmedBackgroundContainer",
+            "x": 0,
+            "y": 0,
+            "alpha": 0.8,
+            "offset": 50,
+            "geometry": [
+                {
+                    "fillColour": "0x000000",
+                    "type": "rect",
+                    "x": 0,
+                    "y": 0,
+                    "width": 3120,
+                    "height": 3280
+                }
+            ]
+                
+            
+        }
+    ]
+}

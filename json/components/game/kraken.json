@@ -1,0 +1,1336 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "lightningCloud",
+            "image": {
+                "id": "lightningCloud",
+                "group": "kraken"
+            }
+        },
+        {
+            "name": "lightningActivatorComponent",
+            "layouts": true         
+        },     
+        {
+            "name": "lightningComponent",
+            "opts" : {
+                "recursion": 5,
+                "amplitude": 50,
+                "branchAmplitude": 60,
+                "roughness": 0.5,
+                "branchGenerations": 2,
+                "branchRecursion": 5,
+                "branchProbability": 0.2,
+                "branchDecay": 0.5,
+                "branchMax": 2,
+                "branchAlphaDecay": 0.6,
+                "colour": "0xFFFFFF",
+                "duration": 300,
+                "fade": true,
+                "drawSpeed": 5,
+                "glow": {
+                    "distance": 15,
+                    "outerStrength": 4,
+                    "innerStrength": 0,
+                    "colour": "0x00ffff",
+                    "quality": 0.5
+                }
+            }
+        },
+        {
+            "name": "krakenExplosionEmittersComponent1",
+            "particleEmitterTween": {"duration": 1,"pathFunction": "bezier", "easing": "easeLinear"},
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "krakenExplosionEmitterContainer1"
+        },
+        {
+            "name": "krakenExplosionEmitterContainer1",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "krakenExplosionEmitter1"
+                }
+            ]
+        },
+        {
+            "name": "krakenExplosionEmittersComponent2",
+            "particleEmitterTween": {"duration": 1,"pathFunction": "bezier", "easing": "easeLinear"},
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "krakenExplosionEmitterContainer2"
+        },
+        {
+            "name": "krakenExplosionEmitterContainer2",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "krakenExplosionEmitter2"
+                }
+            ]
+        },
+        {
+            "name": "krakenExplosionEmittersComponent3",
+            "particleEmitterTween": {"duration": 1,"pathFunction": "bezier", "easing": "easeLinear"},
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "krakenExplosionEmitterContainer3"
+        },
+        {
+            "name": "krakenExplosionEmitterContainer3",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "krakenExplosionEmitter3"
+                }
+            ]
+        },
+        {
+            "name": "krakenExplosionEmittersComponent4",
+            "particleEmitterTween": {"duration": 1,"pathFunction": "bezier", "easing": "easeLinear"},
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "krakenExplosionEmitterContainer4"
+        },
+        {
+            "name": "krakenExplosionEmitterContainer4",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "component": "krakenExplosionEmitter4"
+                }
+            ]
+        },
+        {
+            "name": "krakenWinshine",
+            "alpha": 0,
+            "animationMixes": [
+            ],
+            "spine" : {
+                "id": "s_winShine",
+                "group": "baseGame"
+            }
+        },
+        {
+            "name": "krakenTotal",
+            "layouts": true,
+            "children": [
+                {
+                    "id": "krakenTotalSpine",
+                    "class": "SpineObject",
+                    "scale":{
+                        "x": 0.6,
+                        "y": 0.6
+                    },
+                    "animationMixes": [
+                    ],
+                    "spine" : {
+                        "id": "BigWins",
+                        "group": "big-wins"
+                    }
+                },
+                {
+                    "id": "krakenTotalValue",
+                    "class": "TextObject",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "text": "",
+                    "textFormat": {
+                        "fontFamily": "igx-ui",
+                        "fontSize": 50,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "stroke": "#6b2600",
+                        "strokeThickness": 5,
+                        "dropShadow": false,
+                        "wordWrap": true,
+                        "align": "left",
+                        "wordWrapWidth": 390
+                    }
+                }
+            ]
+        },
+        {
+            "name": "levelCongrats",
+            "layouts": true,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "scale": {
+                "x": 0,
+                "y": 0
+            },
+            "text": {
+                "id": "text",
+                "group": "lang",
+                "string": "game_levelUp"
+            },
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 50,
+                "fontWeight": "bold",
+                "fill": [
+                    "#ffffff"
+                ],
+                "stroke": "#6b2600",
+                "strokeThickness": 5,
+                "dropShadow": false,
+                "wordWrap": true,
+                "align": "left",
+                "wordWrapWidth": 390
+            }
+        },
+        {
+            "name": "krakenValue",
+            "imageGroup": "kraken",
+            "spriteSheetId" :"BB_text",
+            "spritePrefix" : "f_BB2_",
+            "textHeight": 90
+        },   
+        {
+            "name": "krakenStopValue",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image":{
+                "id": "BB_collect",
+                "group": "featureLang"
+            }
+        },
+        {
+            "name": "krakenMaxWin",
+            "anchorX": 0.5,
+            "scale": {
+                "x": 0.5,
+                "y": 0.5
+            },
+            "image":{
+                "id": "BB_maxWin",
+                "group": "featureLang"
+            }
+        },        
+        {
+            "name": "theKraken",
+            "layouts": true,
+            "children": [
+                {
+                    "id": "krakenTentacle0",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },
+                    "mask": {
+                        "x": -483,
+                        "y": -1113,
+                        "width": 930,
+                        "height": 1160
+                    },
+                    "children": [
+                        {
+                            "id": "krakenBtn0",
+                            "class": "GameButton",                            
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                
+                {
+                    "id": "krakenTentacle9",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },
+                    "mask": {
+                        "x": -483,
+                        "y": -1113,
+                        "width": 930,
+                        "height": 1160
+                    },
+                    "children": [
+                        {
+                            "id": "krakenBtn9",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "krakenBody",
+                    "class": "SpineObject",
+                    "x": -17,
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"L_Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_body",
+                        "group": "kraken"
+                    },
+                    "mask": {
+                        "x": -353,
+                        "y": -400,
+                        "width": 600,
+                        "height": 610
+                    }
+                },
+                {
+                    "id": "backSplash",
+                    "class": "SpineObject",
+                    "y": 30,
+                    "layouts": true,
+                    "alpha": 0,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Tentacle_In",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "splashes",
+                        "group": "kraken"
+                    }                    
+                },
+                {
+                    "id": "splashPortraitBodyCover",
+                    "class": "BitmapObject",
+                    "x": -646,
+                    "y": 168,
+                    "layouts": true,
+                    "image": {
+                        "id": "scene_BB_cover1",
+                        "group": "kraken"
+                    }
+                },
+                {
+                    "id": "krakenTentacle1",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },                    
+                    "children": [
+                        {
+                            "id": "krakenBtn1",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },                
+                
+                {
+                    "id": "krakenTentacle8",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },                    
+                    "children": [
+                        {
+                            "id": "krakenBtn8",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "tentacle1Splash",
+                    "class": "SpineObject",
+                    "alpha": 0,
+                    "animationMixes": [
+                    ],
+                    "layouts": true,
+                    "startingAnimation":{
+                        "id" :"Tentacles_In",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "splashes",
+                        "group": "kraken"
+                    },
+                    "mask": {
+                        "x": -1800,
+                        "y": 520,
+                        "width": 3700,
+                        "height": 400
+                    }
+                },
+                {
+                    "id": "splashCover1",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "image": {
+                        "id": "scene_BB_cover1",
+                        "group": "kraken"
+                    }
+                },
+                {
+                    "id": "krakenTentacle2",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },
+                    "mask": {
+                        "x": -483,
+                        "y": -1113,
+                        "width": 930,
+                        "height": 1160
+                    },
+                    "children": [
+                        {
+                            "id": "krakenBtn2",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "krakenTentacle7",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },                    
+                    "children": [
+                        {
+                            "id": "krakenBtn7",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "tentacle2SplashContainer",
+                    "class": "DisplayObject",
+                    "layouts": true,
+                    
+                    "children":[{
+                        "id": "tentacle2Splash",
+                        "class": "SpineObject",
+                        "alpha": 0,
+                        "x": 334,
+                        "y": 91,
+                        "scale": {
+                            "x": 0.3,
+                            "y": 0.3
+                        },
+                        "animationMixes": [
+                        ],
+                        "startingAnimation":{
+                            "id" :"Tentacle_In",
+                            "loop" : true
+                        },
+                        "spine" : {
+                            "id": "splashes",
+                            "group": "kraken"
+                        }                        
+                    }]                    
+                },
+                {
+                    "id": "tentacle3SplashContainer",
+                    "class": "DisplayObject",
+                    "layouts": true,                    
+                    "children":[{
+                        "id": "tentacle3Splash",
+                        "class": "SpineObject",
+                        "alpha": 0,
+                        "x": 334,
+                        "y": 91,
+                        "scale": {
+                            "x": 0.3,
+                            "y": 0.3
+                        },
+                        "animationMixes": [
+                        ],
+                        "startingAnimation":{
+                            "id" :"Tentacle_In",
+                            "loop" : true
+                        },
+                        "spine" : {
+                            "id": "splashes",
+                            "group": "kraken"
+                        }                        
+                    }]                    
+                },
+                {
+                    "id": "tentacleLandscapeLeftSplash",
+                    "class": "DisplayObject",
+                    "layouts": true,                    
+                    "children":[{
+                        "id": "tentacleLeftSplash",
+                        "class": "SpineObject",
+                        "alpha": 0,
+                        "x": 334,
+                        "y": 91,
+                        "scale": {
+                            "x": 0.3,
+                            "y": 0.3
+                        },
+                        "animationMixes": [
+                        ],
+                        "startingAnimation":{
+                            "id" :"Tentacle_In",
+                            "loop" : true
+                        },
+                        "spine" : {
+                            "id": "splashes",
+                            "group": "kraken"
+                        }                        
+                    }]                    
+                },
+                {
+                    "id": "tentacleLandscapeRightSplash",
+                    "class": "DisplayObject",
+                    "layouts": true,                    
+                    "children":[{
+                        "id": "tentacleRightSplash",
+                        "class": "SpineObject",
+                        "alpha": 0,
+                        "x": 334,
+                        "y": 91,
+                        "scale": {
+                            "x": 0.3,
+                            "y": 0.3
+                        },
+                        "animationMixes": [
+                        ],
+                        "startingAnimation":{
+                            "id" :"Tentacle_In",
+                            "loop" : true
+                        },
+                        "spine" : {
+                            "id": "splashes",
+                            "group": "kraken"
+                        }                        
+                    }]                    
+                },
+                {
+                    "id": "splashCover2",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "image": {
+                        "id": "scene_BB_cover2",
+                        "group": "kraken"
+                    }
+                },
+                
+                {
+                    "id": "krakenTentacle6",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },
+                    "mask": {
+                        "x": -483,
+                        "y": -1493,
+                        "width": 930,
+                        "height": 1160 
+                    },
+                    "children": [
+                        {
+                            "id": "krakenBtn6",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "krakenTentacle4",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },
+                    "mask": {
+                        "x": -483,
+                        "y": -1493,
+                        "width": 930,
+                        "height": 1160 
+                    },
+                    "children": [
+                        {
+                            "id": "krakenBtn4",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "tentaclePortraitSplash",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "layouts": true,
+                    "alpha": 0,
+                    "startingAnimation":{
+                        "id" :"Tentacles_In",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "splashes",
+                        "group": "kraken"
+                    },
+                    "mask": {
+                        "x": -1700,
+                        "y": 520,
+                        "width": 2500,
+                        "height": 400
+                    }
+                },
+                {
+                    "id": "splashCoverPortraitOnly",
+                    "class": "BitmapObject",
+                    "layouts": true,                    
+                    "image": {
+                        "id": "scene_BB_cover2",
+                        "group": "kraken"
+                    }
+                },
+                {
+                    "id": "krakenTentacle3",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },
+                    "mask": {
+                        "x": -483,
+                        "y": -1493,
+                        "width": 930,
+                        "height": 1160 
+                    },
+                    "children": [
+                        {
+                            "id": "krakenBtn3",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "krakenTentacle5",
+                    "class": "Tentacles",
+                    "tentacleBone": "chest",
+                    "layouts": true,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"Loop",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "Kraken_tentacle",
+                        "group": "kraken"
+
+                    },
+                    "mask": {
+                        "x": -483,
+                        "y": -1493,
+                        "width": 930,
+                        "height": 1160 
+                    },
+                    "children": [
+                        {
+                            "id": "krakenBtn5",
+                            "class": "GameButton",
+                            "cursor": "pointer",
+                            "hideOnLock": true,
+                            "mouseEnabled": false,
+                            "animate": false,
+                            "deactivate": true,
+                            "lockGui": false,
+                            "lockSettings": false,
+                            "associateButton": true,
+                            "spineAnims": {
+                                "up": {"spineChest": {"animation": "Closed_BRONZE", "loop": true}},
+                                "over": {"spineChest": {"animation": "ClosedFlash_BRONZE", "loop": true}}
+                            },
+                            "children": [
+                                {                            
+                                    "id": "spineChest",
+                                    "class": "SpineObject",
+                                    "tentacleBone": "chest",
+                                    "animationMixes": [
+                                    ],
+                                    "startingAnimation":{
+                                        "id" :"Closed_BRONZE",
+                                        "loop" : true
+                                    },
+                                    "spine" : {
+                                        "id": "Kraken_chest",
+                                        "group": "kraken"
+
+                                    },
+                                    "children": []                            
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "tentacle4Splash",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "layouts": true,
+                    "alpha": 0,
+                    "startingAnimation":{
+                        "id" :"Tentacles_In",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "splashes",
+                        "group": "kraken"
+                    },
+                    "mask": {
+                        "x": -1700,
+                        "y": 520,
+                        "width": 2500,
+                        "height": 400
+                    }
+                },
+                {
+                    "id": "splashCover3",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "image": {
+                        "id": "scene_BB_cover3",
+                        "group": "kraken"
+                    }
+                },
+                {
+                    "id": "frontSplash",
+                    "class": "SpineObject",
+                    "alpha": 0,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"front_Static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "splashes",
+                        "group": "kraken"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ReleaseTheKrakenComponent",
+            "layouts": true,
+            "autoplayTime": 10000,
+            "tentacleAnims": {
+                "chestOpening": "Opening",
+                "chestOpen": "Open",
+                "chestOpenLit": "OpenFlash",
+                "chestClosing": "Closing",
+                "chestClosed": "Closed",
+                "chestClosedLit": "ClosedFlash",
+                "shuffle": "Shuffle",
+                "celebrate": "Celebrate"
+            },
+            "alpha": 0,
+            
+            "children": [ 
+                {
+                    "id": "gameTrail",
+                    "class": "GAMEKrakenTrail",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "forceHidden": true,
+                    "layouts": true,
+                    "children": [
+                        {
+                            "id": "gameTrailBackground",
+                            "class": "BitmapObject",
+                            "layouts": true,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "scale": {
+                                "x": 1.1,
+                                "y": 1
+                            },
+                            "image": {
+                                "id": "BB_trailBox",
+                                "group": "kraken"
+                            }
+                        },
+                        {
+                            "id": "lightUpHolder",
+                            "class": "DisplayObject"
+                        },
+                        {
+                            "id": "offTrailHolder",
+                            "class": "DisplayObject"
+                        },
+                        {
+                            "id": "offLevelTrailHolder",
+                            "class": "DisplayObject"
+                        },
+                        {
+                            "id": "onTrailHolder",
+                            "class": "DisplayObject"
+                        },
+                        {
+                            "id": "onLevelTrailHolder",
+                            "class": "DisplayObject"
+                        }
+                    ]
+                },
+                {
+                    "id": "minMaxDisplay",
+                    "class": "DisplayObject",
+                    "layouts": true,
+                    "children": [
+                        {
+                            "id": "minMaxBackground",
+                            "class": "BitmapObject",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "BB_minMax_BRONZE",
+                                "group": "kraken"
+                            }
+                        },
+                        {
+                            "id": "minText",
+                            "class": "TextObject",
+                            "x": 15,
+                            "y": -20,
+                            "anchorX": 1,
+                            "anchorY": 0.5,
+                            "text": {
+                                "id": "text",
+                                "group": "lang",
+                                "string": "game_kraken_min"
+                            },
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 22,
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#000000",
+                                "strokeThickness": 5,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "minValue",
+                            "class": "TextObject",
+                            "x": 15,
+                            "y": -20,
+                            "anchorX": 0,
+                            "anchorY": 0.5,
+                            "scaleToFit": true,
+                            "maxWidth": 100,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 22,
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#000000",
+                                "strokeThickness": 5,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "maxText",
+                            "class": "TextObject",
+                            "x": 15,
+                            "y": 20,
+                            "anchorX": 1,
+                            "anchorY": 0.5,
+                            "text": {
+                                "id": "text",
+                                "group": "lang",
+                                "string": "game_kraken_max"
+                            },
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 22,
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#000000",
+                                "strokeThickness": 5,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "maxValue",
+                            "class": "TextObject",
+                            "x": 15,
+                            "y": 20,
+                            "anchorX": 0,
+                            "anchorY": 0.5,
+                            "scaleToFit": true,
+                            "maxWidth": 100,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 22,
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#000000",
+                                "strokeThickness": 5,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "krakenTotalWinComponent",
+            "layouts": true,
+            "openEvent": "showKrakenTotal",
+            "closeEvent": "closeKrakenTotal",
+            "visible": false,
+            "children":[               
+                {
+                    "id": "krakenTotalValue",
+                    "class": "CurrencyGameMeter",
+                    "mask": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 0,
+                        "height": 300
+                    },
+                    "abbreviate": false,
+                    "x": 0,
+                    "y": 10,
+                    "anchorX": 0.5,
+                    "anchorY": 0.6,
+                    "scaleToFit": true,
+                    "maxWidth": 375,
+                    "duration": 3500,
+                    "showMajor": true,
+                    "showDecimalPlaces": true,
+                    "showThousands": false,
+                    "textFormat": {
+                        "fontFamily": "igx-ui-tabular",
+                        "fontSize": 80,
+                        "fontWeight": "bold",
+                        "fill": [
+                            "#ffffff"
+                        ],
+                        "stroke": "#6b2600",
+                        "strokeThickness": 9,
+                        "align": "center",
+                        "letterSpacing": 5
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "krakenTrailObject",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "BB_trail_bronze",
+                "group": "kraken"
+            }
+        },
+        {
+            "name": "krakenLevelUpObject",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "BB_lvlUp1_BigA",
+                "group": "featureLang"
+            }
+        },        
+        {
+            "name": "transitionSilhouette",
+            "layouts": true,
+            "scale": {
+                "x": 1.5,
+                "y": 1.5
+            },
+            "animationMixes": [
+            ],
+            "alpha": 0,
+            "spine" : {
+                "id": "transitionSilhouette",
+                "group": "kraken"
+            }
+        },
+        {
+            "name": "introBB2Component",
+            "layouts": true,
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "alpha": 0,
+            "image": {
+                "id": "intro_BB2",
+                "group": "featureLang"
+            }
+        }
+    ]
+}
+

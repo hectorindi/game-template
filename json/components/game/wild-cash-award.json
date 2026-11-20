@@ -1,0 +1,275 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "chestsBGOverlayComponent",
+            "chestBGProperties": [
+                {
+                    "colours": ["Bronze"],
+                    "class": "SpineObject",
+                    "component": "chestBGComponent",
+                    "spineAnims": 
+                    {
+                        "static": "1x1_Yellow",
+                        "levelTo": "lvlUp1"
+                    }
+                    
+                },
+                {
+                    "colours": ["Silver"],
+                    "class": "SpineObject",
+                    "component": "chestBGComponent",
+                    "spineAnims": 
+                    {
+                        "static": "1x1_Green",
+                        "levelTo": "lvlUp2"
+                    }
+                },
+                {
+                    "colours": ["Gold"],
+                    "class": "SpineObject",
+                    "component": "chestBGComponent",
+                    "spineAnims":                     
+                    {
+                        "static": "1x1_Red",
+                        "levelTo": "lvlUp3"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "wildCashEmittersComponent",    
+            "layouts": true,            
+            "particleEmitterClass": "DisplayObject",
+            "particleEmitterComponent": "wildCashEmitterContainer",
+            "eventListener": "createParticleEmitter"
+        },
+        {
+            "name": "wildCashEmitterContainer",
+            "children": [
+                {
+                    "id": "emitter",
+                    "class": "Emitter",
+                    "particleContainer": "wildCashParticleContainer",
+                    "stageIndex": 1,
+                    "rotation": 90,
+                    "component": "wildCashAwardCoinEmitter"
+                }
+            ]
+        },
+        {
+            "name": "squaresComponent",
+            "symbolOffset": 0,
+            "symbolOverlayProperties": [
+                {
+                    "colours": ["Bronze"], 
+                    "symbolOverlayContainer": "SymbolOverlayContainer",
+                    "symbolOverlayComponent": "symbolOverlayComponent",
+                    "symbolOverlayClass": "DisplayObject",
+                    "spineAnims": {
+                        "static": "1x1_Bronze",
+                        "levelTo": "lvlUp1",
+                        "explode": "1x1_BronzeExplode"
+                    }
+                },
+                {
+                    "colours": ["Silver"],
+                    "symbolOverlayContainer": "SymbolOverlayContainer",
+                    "symbolOverlayComponent": "symbolOverlayComponent",
+                    "symbolOverlayClass": "DisplayObject",
+                    "spineAnims": {
+                        "static": "1x1_Silver",
+                        "levelTo": "lvlUp2",
+                        "explode": "1x1_SilverExplode"
+                    }
+                    
+                },
+                {
+                    "colours": ["Gold"],
+                    "symbolOverlayContainer": "SymbolOverlayContainer",
+                    "symbolOverlayComponent": "symbolOverlayComponent",
+                    "symbolOverlayClass": "DisplayObject",
+                    "spineAnims": {
+                        "static": "1x1_Gold",
+                        "levelTo": "lvlUp3",
+                        "explode": "1x1_GoldExplode"
+                    }
+                    
+                }
+            ],
+            "children": [
+                {
+                    "id": "explosionContainer",
+                    "class": "DisplayObject",
+                    "layouts": true
+                }
+            ]
+        },
+        {
+            "name": "wildCashAwardComponent",
+            "symbolOffset": 0,
+            "chestProperties": [
+                {
+                    "colour": "Bronze",
+                    "properties": {
+                        "chestClass": "SpineObject",
+                        "chestComponent": "chestComponent_2",
+                        "spineAnims": {
+                            "closeStatic": "s_chest1x1_Bronze_static",
+                            "open": "s_chest1x1_Bronze_open",
+                            "close": "s_chest1x1_Bronze_close",
+                            "openStatic": "s_chest1x1_Bronze_open_loop"
+                        }
+                    }
+                },
+                {
+                    "colour": "Silver",
+                    "properties": {
+                        "chestClass": "SpineObject",
+                        "chestComponent": "chestComponent_3",
+                        "spineAnims": {
+                            "closeStatic": "s_chest1x1_Silver_static",
+                            "open": "s_chest1x1_Silver_open",
+                            "close": "s_chest1x1_Silver_close",
+                            "openStatic": "s_chest1x1_Silver_open_loop"
+                        }
+                    }
+                },
+                {
+                    "colour": "Gold",
+                    "properties": {
+                        "chestClass": "SpineObject",
+                        "chestComponent": "chestComponent_4",
+                        "spineAnims": {
+                            "closeStatic": "s_chest1x1_Gold_static",
+                            "open": "s_chest1x1_Gold_open",
+                            "close": "s_chest1x1_Gold_close",
+                            "openStatic": "s_chest1x1_Gold_open_loop"
+                        }
+                    }
+                }                
+            ],
+            "valueComponent": "chestValueComponent",
+            "valueClass": "TextObject"
+        },
+        {
+            "name": "chestValueComponent",
+            "anchorX": 0.5,
+            "anchorY": 0.6,
+            "scaleToFit": true,
+            "maxWidth": 180,
+            "duration": 3500,         
+            "textFormat": {
+                "fontFamily": "igx-ui",
+                "fontSize": 70,
+                "fill": [
+                    "#ffffff"
+                ],
+                "stroke": "#6B2600",
+                "strokeThickness": 8,
+                "align": "center",
+                "letterSpacing": 5
+            }
+        },
+        {
+            "name": "symbolOverlayComponent",
+            "children" : [
+                {
+                    "id": "anticipationFrame",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "visible": false,
+                    "startingAnimation":{
+                        "id" :"1x1_Anticipation",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"1x1",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "chestBGComponent",
+            "animationMixes": [
+            ],
+            "visible": false,
+            "startingAnimation":{
+                "id" :"BBS_1x1_static_Neutral",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_BGs",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "chestComponent_1",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_chest1x1_static",
+                "loop" : false
+            },
+            "spine" : {
+                "id": "s_Chest",
+                "group": "chests"
+            }
+        },
+        {
+            "name": "chestComponent_2",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_chest1x1_Bronze_static",
+                "loop" : false
+            },
+            "spine" : {
+                "id": "s_Chest",
+                "group": "chests"
+            }
+        },
+        {
+            "name": "chestComponent_3",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_chest1x1_Silver_static",
+                "loop" : false
+            },
+            "spine" : {
+                "id": "s_Chest",
+                "group": "chests"
+            }
+        },
+        {
+            "name": "chestComponent_4",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_chest1x1_Gold_static",
+                "loop" : false
+            },
+            "spine" : {
+                "id": "s_Chest",
+                "group": "chests"
+            }
+        }
+    ]
+}

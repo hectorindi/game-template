@@ -1,0 +1,207 @@
+{
+    "group": "kraken",
+    "assets": [
+		{
+			"id": "BB_minMax_BRONZE",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_minMax_Bronze.png$(ver)"
+		},
+		{
+			"id": "BB_minMax_SILVER",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_minMax_Silver.png$(ver)"
+		},
+		{
+			"id": "BB_minMax_GOLD",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_minMax_Gold.png$(ver)"
+		},
+		{
+			"id": "BB_minMax_RED",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_minMax_Red.png$(ver)"
+		},
+
+        {
+			"id": "BB_trailMask",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trailMask.png$(ver)"
+		},
+        {
+			"id": "BB_trailBox",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trailBox.png$(ver)"
+		},
+		{
+			"id": "BB_trail_glow",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trail_glow.png$(ver)"
+		},
+		{
+            "id": "lightningCloud",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/lightningCloud.png$(ver)"
+        },
+		{
+            "id": "scene_BB_cover1",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/scene_BB_cover1.png$(ver)"
+        },
+		{
+            "id": "scene_BB_cover2",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/scene_BB_cover2.png$(ver)"
+        },
+		{
+            "id": "scene_BB_cover3",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/scene_BB_cover3.png$(ver)"
+        },		
+		{
+            "id": "BB_trail_Off",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trail_Off.png$(ver)"
+        },
+		{
+            "id": "BB_trail_bronze",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trail_bronze.png$(ver)"
+        },
+		{
+            "id": "BB_trail_silver",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trail_silver.png$(ver)"
+        },
+		{
+            "id": "BB_trail_gold",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trail_gold.png$(ver)"
+        },
+		{
+            "id": "BB_trail_red",
+            "type": "image",
+            "src": "./assets/features/krakens-big-booty/BB_trail_red.png$(ver)"
+        },				
+		{
+			"id": "BB_text",
+			"type": "atlas",
+			"src": "./assets/features/krakens-big-booty/f_BB.png$(ver)",
+			"images": [
+				{
+					"id": "f_BB2_2",
+					"x": 0,
+					"y": 0,
+					"width": 91,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_1",
+					"x": 92,
+					"y": 0,
+					"width": 66,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_0",
+					"x": 159,
+					"y": 0,
+					"width": 89,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_6",
+					"x": 249,
+					"y": 0,
+					"width": 90,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_3",
+					"x": 0,
+					"y": 159,
+					"width": 90,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_5",
+					"x": 91,
+					"y": 159,
+					"width": 91,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_7",
+					"x": 183,
+					"y": 159,
+					"width": 89,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_4",
+					"x": 273,
+					"y": 159,
+					"width": 96,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_8",
+					"x": 0,
+					"y": 318,
+					"width": 90,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_x",
+					"x": 91,
+					"y": 318,
+					"width": 100,
+					"height": 158
+				},
+				{
+					"id": "f_BB2_9",
+					"x": 192,
+					"y": 318,
+					"width": 91,
+					"height": 158
+				}
+			]
+		},   
+		{  
+            "id": "transitionSilhouette",
+            "type": "spine",
+            "src": "./assets/features/Transition.png$(ver)",
+            "atlas": "./assets/features/Transition.atlas$(ver)",
+            "animations": "./assets/features/Transition.json$(ver)"
+        },
+		
+		{            
+            "id": "Kraken_body",
+            "type": "spine",
+            "src": "./assets/features/krakens-big-booty/Kraken_body.png$(ver)",
+            "atlas": "./assets/features/krakens-big-booty/Kraken_body.atlas$(ver)",
+            "animations": "./assets/features/krakens-big-booty/Kraken_body.json$(ver)"
+        },
+		{            
+            "id": "Kraken_tentacle",
+            "type": "spine",
+            "src": "./assets/features/krakens-big-booty/Kraken_tentacle.png$(ver)",
+            "atlas": "./assets/features/krakens-big-booty/Kraken_tentacle.atlas$(ver)",
+            "animations": "./assets/features/krakens-big-booty/Kraken_tentacle.json$(ver)"
+        },
+		
+		{            
+            "id": "Kraken_chest",
+            "type": "spine",
+            "src": "./assets/features/krakens-big-booty/Kraken_chest.png$(ver)",
+            "atlas": "./assets/features/krakens-big-booty/Kraken_chest.atlas$(ver)",
+            "animations": "./assets/features/krakens-big-booty/Kraken_chest.json$(ver)"
+        },
+		{            
+            "id": "splashes",
+            "type": "spine",
+            "src": "./assets/features/krakens-big-booty/splashes.png$(ver)",
+            "atlas": "./assets/features/krakens-big-booty/splashes.atlas$(ver)",
+            "animations": "./assets/features/krakens-big-booty/splashes.json$(ver)"
+        }     
+    ]
+}

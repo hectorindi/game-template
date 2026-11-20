@@ -1,0 +1,31 @@
+{
+    "group": "intro",
+    "assets": [
+        {
+            "id"  : "gameIntro_checked",
+            "type": "image",
+            "src" : "./assets/game-intro/AllSounds_On.png$(ver)"
+        },
+        {
+            "id"  : "gameIntro_unchecked",
+            "type": "image",
+            "src" : "./assets/game-intro/AllSounds_Off.png$(ver)"
+        },
+        {
+            "id": "gameIntro_infoPanel_01",
+            "type": "image",
+            "src": "./assets/game-intro/lang/$(lang)/welcome_wheel.png$(ver)"
+        },
+        {
+            "id": "gameIntro_infoPanel_02",
+            "type": "image",
+            "src": "./assets/game-intro/lang/$(lang)/welcome_FS.png$(ver)"
+        },        
+        {
+            "id": "gameIntro_infoPanel_03",
+            "type": "image",
+            "src": "./assets/game-intro/lang/$(lang)/welcome_BB.png$(ver)"
+        }
+        
+    ]
+}

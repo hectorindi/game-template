@@ -1,0 +1,27 @@
+{
+	"group": "big-wins",
+	"assets": [
+        {
+            "id": "coinSpin",
+            "type": "spine",
+            "src": "./assets/big-wins/coinSpin.png$(ver)",
+            "atlas": "./assets/big-wins/coinSpin.atlas$(ver)",
+            "animations": "./assets/big-wins/coinSpin.json$(ver)"
+        },
+        {
+            "id": "coinSpinScatter",
+            "type": "spine",
+            "src": "./assets/big-wins/coinSpinScatter.png$(ver)",
+            "atlas": "./assets/big-wins/coinSpinScatter.atlas$(ver)",
+            "animations": "./assets/big-wins/coinSpinScatter.json$(ver)"
+        },        
+        {
+            "id": "BigWins",
+            "type": "spine",
+            "src": "./assets/big-wins/lang/$(lang)/BigWins.png$(ver)",
+            "atlas": "./assets/big-wins/lang/$(lang)/BigWins.atlas$(ver)",
+            "animations": "./assets/big-wins/lang/$(lang)/BigWins.json$(ver)"
+        }
+        
+	]
+}

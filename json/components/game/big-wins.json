@@ -1,0 +1,99 @@
+{
+    "components": [        
+        {
+            "name": "waterfallCoinParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -100,
+                        100
+                    ],
+                    "y": [
+                        150,
+                        300
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        1200,
+                        1200
+                    ]
+                },
+                "lifeRange": [
+                    2000,
+                    2500
+                ],
+                "scaleXRange": [
+                    0.1,
+                    0.8
+                ],
+                "scaleYRange": [
+                    0.1,
+                    0.8
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -840,
+                    840
+                ],
+                "deltaYRange": [
+                    4500,
+                    5500
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.6,
+                    0.8
+                ],
+                "deltaScaleYRange": [
+                    0.6,
+                    0.8
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"animation",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpin",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        }
+        
+    ]
+}

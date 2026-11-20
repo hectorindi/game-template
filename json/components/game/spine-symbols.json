@@ -1,0 +1,715 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "symbolComponent-0",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "jack_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-1",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "queen_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-2",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "king_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-3",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "ace_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-4",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "rum_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-5",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "ship_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-6",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "pirate_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-7",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "wild_symbol",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolComponent-9",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "image": {
+                "id": "wild_symbol",
+                "group": "symbols"
+            }
+        },
+
+        {
+            "name": "symbolSpineComponent-0",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_Jack_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Royals",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-1",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_Queen_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Royals",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-2",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_King_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Royals",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-3",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_Ace_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Royals",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-4",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"Rum_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Circles",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-5",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"Ship_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Circles",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-6",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"Pirate_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Circles",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-7",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"Wild_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Circles",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-8",
+            "id": "spineSymbol",
+            "class": "SpineObject",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"Scatter_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Circles",
+                "group": "symbols"
+            }
+        },
+        {
+            "name": "symbolSpineComponent-9",
+            "class": "SpineObject",                    
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"s_chest1x1_static",
+                "loop" : true
+            },
+            "spine" : {
+                "id": "s_Chest",
+                "group": "chests"
+            },
+            "children": [
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 0,
+                    "y": 0,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"1x1",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                }
+            ]        
+            
+        },
+        {
+            "name": "symbolGiantSpineComponent-0",
+            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"1x1",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 0,
+                    "y": 0,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"1x1",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 0,
+                    "y": 0,
+                    "scale": {
+                        "x": 0.3,
+                        "y": 0.3
+                    },
+                    "alpha": 0,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolGiantSpineComponent-1",
+            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"1x1",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 0,
+                    "y": 0,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"1x1",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 0,
+                    "y": 0,
+                    "scale": {
+                        "x": 0.3,
+                        "y": 0.3
+                    },
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolGiantSpineComponent-2",
+            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "x": 126,
+                    "y": 86,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"2x2",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 126,
+                    "y": 86,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"2x2",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 126,
+                    "y": 86,
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest2x2_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolGiantSpineComponent-3",
+            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "x": 126,
+                    "y": 211,
+                    "rotation": 90,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"2x3",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 126,
+                    "y": 211,
+                    "rotation": 90,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"2x3",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {            
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 126,
+                    "y": 211,
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest3x2_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolGiantSpineComponent-4",
+            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "x": 252,
+                    "y": 86,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"2x3",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 252,
+                    "y": 86,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"2x3",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {            
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 252,
+                    "y": 86,
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest2x3_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolGiantSpineComponent-5",            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "x": 251,
+                    "y": 211,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"3x3",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 251,
+                    "y": 211,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"3x3",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {         
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 251,
+                    "y": 211,
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest3x3_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolGiantSpineComponent-6",            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "x": 377,
+                    "y": 211,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"3x4",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 377,
+                    "y": 211,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"3x4",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {         
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 377,
+                    "y": 211,
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest3x4_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "symbolGiantSpineComponent-7",            
+            "children": [
+                {
+                    "id": "symbolBG",
+                    "class": "SpineObject",
+                    "x": 501,
+                    "y": 211,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"3x5",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_BGs",
+                        "group": "symbols"
+                    }
+                },
+                {
+                    "id": "frame",
+                    "class": "SpineObject",
+                    "x": 501,
+                    "y": 211,
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"3x5",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Frames",
+                        "group": "chests"
+                    }
+                },
+                {         
+                    "id": "spineSymbol",
+                    "class": "SpineObject",
+                    "x": 501,
+                    "y": 211,
+                    "scale": {
+                        "x": 1,
+                        "y": 1
+                    },
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"s_chest3x5_static",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "s_Chest",
+                        "group": "chests"
+                    }
+                }
+            ]
+        }
+    ]
+}

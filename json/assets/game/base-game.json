@@ -1,0 +1,80 @@
+{
+    "group": "baseGame",
+    "assets": [
+        {
+            "id": "bg_boatA",
+            "type": "spine",
+            "src": "./assets/base-game/bg_boatA.png$(ver)",
+            "atlas": "./assets/base-game/bg_boatA.atlas$(ver)",
+            "animations": "./assets/base-game/bg_boatA.json$(ver)"
+        },
+        {
+            "id": "clouds",
+            "type": "spine",
+            "src": "./assets/base-game/clouds.png$(ver)",
+            "atlas": "./assets/base-game/clouds.atlas$(ver)",
+            "animations": "./assets/base-game/clouds.json$(ver)"
+        },
+        {
+            "id": "reelsetFrame",
+            "type": "spine",
+            "src": "./assets/base-game/reels_front.png$(ver)",
+            "atlas": "./assets/base-game/reels_front.atlas$(ver)",
+            "animations": "./assets/base-game/reels_front.json$(ver)"
+        },
+        {
+            "id": "s_winShine",
+            "type": "spine",
+            "src": "./assets/base-game/s_winShine.png$(ver)",
+            "atlas": "./assets/base-game/s_winShine.atlas$(ver)",
+            "animations": "./assets/base-game/s_winShine.json$(ver)"
+        },
+        {
+            "id": "symbol_popUp",
+            "type": "image",
+            "src": "./assets/base-game/symbol_popUp.png$(ver)"
+        },
+        {
+            "id": "reelsetBG",
+            "type": "image",
+            "src": "./assets/base-game/reels_back.png$(ver)"
+        },
+        {
+            "id": "drip",
+            "type": "image",
+            "src": "./assets/base-game/drip.png$(ver)"
+        },
+        {
+            "id": "baseGameLogo",
+            "type": "spine",
+            "src": "./assets/base-game/title.png$(ver)",
+            "atlas": "./assets/base-game/title.atlas$(ver)",
+            "animations": "./assets/base-game/title.json$(ver)"
+        },
+        {
+            "id": "particle1",
+            "type": "image",
+            "src": "./assets/base-game/particle1.png$(ver)"
+        },
+        {
+            "id": "scene_MainShipL",
+            "type": "image",
+            "src": "./assets/base-game/scene_MainShipL.png$(ver)"
+        },
+        {
+            "id": "scene_MainShipP",
+            "type": "image",
+            "src": "./assets/base-game/scene_MainShipP.png$(ver)"
+        },
+        {
+            "id": "scene_MainSea",
+            "type": "image",
+            "src": "./assets/base-game/scene_MainSea.png$(ver)"
+        },
+        {
+            "id": "scene_MainSky",
+            "type": "image",
+            "src": "./assets/base-game/scene_MainSkyClear.png$(ver)"
+        }
+    ]
+}

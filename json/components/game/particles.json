@@ -1,0 +1,1868 @@
+{
+    "components": [
+    {
+            "name": "rainParticles",
+            "width": 5,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        3000,
+                        3000
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    810,
+                    810
+                ],
+                "scaleXRange": [
+                    0.2,
+                    0.2
+                ],
+                "scaleYRange": [
+                    1,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    0,
+                    0
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    0,
+                    0
+                ],
+                "deltaYRange": [
+                    3000,
+                    3000
+                ],
+                "uniformScale": false,
+                "deltaScaleXRange": [
+                    0.2,
+                    0.2
+                ],
+                "deltaScaleYRange": [
+                    1,
+                    1
+                ],
+                "deltaRotationRange": [
+                    0,
+                    0
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "image" : {
+                        "id": "drip",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        },
+        
+        {
+            "name": "wheelExplosionBlueParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -100,
+                        100
+                    ],
+                    "y": [
+                        -100,
+                        100
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    500,
+                    1000
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -100,
+                    100
+                ],
+                "deltaYRange": [
+                    -100,
+                    -100
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "tint": "#0000FF",
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "wheelExplosionWhiteParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -100,
+                        100
+                    ],
+                    "y": [
+                        -100,
+                        100
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    500,
+                    1000
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -100,
+                    100
+                ],
+                "deltaYRange": [
+                    -100,
+                    -100
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "wheelExplosionOrangeParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -100,
+                        100
+                    ],
+                    "y": [
+                        -100,
+                        100
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    500,
+                    1000
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -100,
+                    100
+                ],
+                "deltaYRange": [
+                    -100,
+                    -100
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "tint": "#FFA500",
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "wheelExplosionGoldParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -100,
+                        100
+                    ],
+                    "y": [
+                        -100,
+                        100
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    500,
+                    1000
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -100,
+                    100
+                ],
+                "deltaYRange": [
+                    -100,
+                    -100
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "tint": "#FFE44D",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    },
+                    "children": [
+                        {
+                            "id": "innerP",
+                            "class": "BitmapObject",
+                            "tint": "#FFFFFF",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "scale": {
+                                "x": 0.5,
+                                "y": 0.5
+                            },
+                            "image" : {
+                                "id": "particle1",
+                                "group": "baseGame"
+                            }
+                        }
+                    ]
+                }                
+            ]
+        },
+        {
+            "name": "wheelExplosionCashParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [-800, 800],
+                    "y": [-800, 800]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [2000, 2500],
+                "scaleXRange": [
+                    0.5,
+                    0.7
+                ],
+                "scaleYRange": [
+                    0.5,
+                    0.7
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.01,
+                "fadeOut": 0.3
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    1
+                ],
+                "deltaXRange": [-500, 500],
+                "deltaYRange": [-500, 500],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"animation",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpin",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        
+        {
+            "name": "wheelCoinParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -150,
+                        150
+                    ],
+                    "y": [
+                        -150,
+                        -150
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    1000,
+                    1500
+                ],
+                "scaleXRange": [
+                    0.1,
+                    0.5
+                ],
+                "scaleYRange": [
+                    0.1,
+                    0.5
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -640,
+                    640
+                ],
+                "deltaYRange": [
+                    -500,
+                    -300
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.3,
+                    0.5
+                ],
+                "deltaScaleYRange": [
+                    0.3,
+                    0.5
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"animation",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpin",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "coinBounceParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        -700, 
+                        -600
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    3000, 
+                    3500
+                ],
+                "scaleXRange": [
+                    0.1,
+                    0.2
+                ],
+                "scaleYRange": [
+                    0.1,
+                    0.2
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    0,
+                    0
+                ],
+                "deltaYRange": [
+                    0,
+                    0
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.1,
+                    0.2
+                ],
+                "deltaScaleYRange": [
+                    0.1,
+                    0.2
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "coinBounceFullScreenParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        -1000, 
+                        -500
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    4000, 
+                    4500
+                ],
+                "scaleXRange": [
+                    0.3,
+                    0.4
+                ],
+                "scaleYRange": [
+                    0.3,
+                    0.4
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    0,
+                    0
+                ],
+                "deltaYRange": [
+                    0,
+                    0
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaScaleYRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bigWinCoinWaterfallParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [0, 0],
+                    "y": [300, 400]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    2000,
+                    2500
+                ],
+                "scaleXRange": [
+                    0.3,
+                    0.4
+                ],
+                "scaleYRange": [
+                    0.3,
+                    0.4
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -840,
+                    840
+                ],
+                "deltaYRange": [
+                    0,
+                    0
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaScaleYRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bigWinCoinWaterfallMediumParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [0, 0],
+                    "y": [300, 400]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    2000,
+                    2500
+                ],
+                "scaleXRange": [
+                    0.5,
+                    0.6
+                ],
+                "scaleYRange": [
+                    0.5,
+                    0.6
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -840,
+                    840
+                ],
+                "deltaYRange": [
+                    0,
+                    0
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.5,
+                    0.6
+                ],
+                "deltaScaleYRange": [
+                    0.5,
+                    0.6
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bigWinCoinWaterfallLargeParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [0, 0],
+                    "y": [500, 600]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    2000,
+                    2500
+                ],
+                "scaleXRange": [
+                    0.9,
+                    1
+                ],
+                "scaleYRange": [
+                    0.9,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -840,
+                    840
+                ],
+                "deltaYRange": [
+                    0,
+                    0
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.9,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.9,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bigWinCoinFountainParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [-1050, 1050],
+                    "y": [-900, -1000]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    1000, 
+                    1500
+                ],
+                "scaleXRange": [
+                    0.1,
+                    0.2
+                ],
+                "scaleYRange": [
+                    0.1,
+                    0.2
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    0,
+                    0
+                ],
+                "deltaYRange": [
+                    0,
+                    0
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.1,
+                    0.2
+                ],
+                "deltaScaleYRange": [
+                    0.1,
+                    0.2
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bigWinCoinJackpotExplosionParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [-800, 800],
+                    "y": [-800, 800]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [2000, 2500],
+                "scaleXRange": [
+                    0.5,
+                    0.7
+                ],
+                "scaleYRange": [
+                    0.5,
+                    0.7
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.01,
+                "fadeOut": 0.3
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    1
+                ],
+                "deltaXRange": [-500, 500],
+                "deltaYRange": [-500, 500],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bigWinCoinExplosionParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [-800, 800],
+                    "y": [-800, 800]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [2000, 2500],
+                "scaleXRange": [
+                    0.2,
+                    0.3
+                ],
+                "scaleYRange": [
+                    0.2,
+                    0.3
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.01,
+                "fadeOut": 0.3
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    1
+                ],
+                "deltaXRange": [-500, 500],
+                "deltaYRange": [-500, 500],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.2,
+                    0.3
+                ],
+                "deltaScaleYRange": [
+                    0.2,
+                    0.3
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bigWinCoinExplosionMediumParticles",
+            "width": 5,
+            "height": 5,
+            "initSettings": {
+                "velocity": {
+                    "x": [-800, 800],
+                    "y": [-800, 800]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [2000, 2500],
+                "scaleXRange": [
+                    0.3,
+                    0.4
+                ],
+                "scaleYRange": [
+                    0.3,
+                    0.4
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.01,
+                "fadeOut": 0.3
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    1
+                ],
+                "deltaXRange": [-500, 500],
+                "deltaYRange": [-500, 500],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaScaleYRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"spinForward_rotateC",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpinScatter",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "wildCashAwardCoinParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -150,
+                        150
+                    ],
+                    "y": [
+                        -200,
+                        -200
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        50,
+                       100
+                    ]
+                },
+                "lifeRange": [
+                    1500,
+                    1000
+                ],
+                "scaleXRange": [
+                    0.1,
+                    0.5
+                ],
+                "scaleYRange": [
+                    0.1,
+                    0.5
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -10,
+                    10
+                ],
+                "deltaYRange": [
+                    -20,
+                    -20
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaScaleYRange": [
+                    0.3,
+                    0.4
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "SpineObject",
+                    "animationMixes": [
+                    ],
+                    "startingAnimation":{
+                        "id" :"animation",
+                        "loop" : true
+                    },
+                    "spine" : {
+                        "id": "coinSpin",
+                        "group": "big-wins"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "krakenExplosionBronzeParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -800,
+                        800
+                    ],
+                    "y": [
+                        -800,
+                        800
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    250,
+                    500
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -200,
+                    200
+                ],
+                "deltaYRange": [
+                    -200,
+                    -200
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "tint": "#CD7F32",
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        },        
+        {
+            "name": "krakenExplosionGoldParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -800,
+                        800
+                    ],
+                    "y": [
+                        -800,
+                        800
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    250,
+                    500
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -200,
+                    200
+                ],
+                "deltaYRange": [
+                    -200,
+                    -200
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "tint": "#FFD700",
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "krakenExplosionWhiteParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -800,
+                        800
+                    ],
+                    "y": [
+                        -800,
+                        800
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    250,
+                    500
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -200,
+                    200
+                ],
+                "deltaYRange": [
+                    -200,
+                    -200
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "tint": "#FFFFFF",
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "krakenExplosionRedParticles",
+            "width": 25,
+            "height": 25,
+            "initSettings": {
+                "velocity": {
+                    "x": [
+                        -800,
+                        800
+                    ],
+                    "y": [
+                        -800,
+                        800
+                    ]
+                },
+                "acceleration": {
+                    "x": [
+                        0,
+                        0
+                    ],
+                    "y": [
+                        0,
+                       0
+                    ]
+                },
+                "lifeRange": [
+                    250,
+                    500
+                ],
+                "scaleXRange": [
+                    0.8,
+                    1
+                ],
+                "scaleYRange": [
+                    0.8,
+                    1
+                ],
+                "uniformScale": true,
+                "rotationRange": [
+                    -1.570796,
+                    1.570796
+                ],
+                "alphaRange": [
+                    0,
+                    0
+                ],
+                "fadeIn": 0.1,
+                "fadeOut": 0.25
+            },
+            "deltaSettings": {
+                "deltaAlpha": [
+                    0,
+                    0
+                ],
+                "deltaXRange": [
+                    -200,
+                    200
+                ],
+                "deltaYRange": [
+                    -200,
+                    -200
+                ],
+                "uniformScale": true,
+                "deltaScaleXRange": [
+                    0.8,
+                    1
+                ],
+                "deltaScaleYRange": [
+                    0.8,
+                    1
+                ],
+                "deltaRotationRange": [
+                    -0.02,
+                    0.02
+                ]
+            },
+            "deathSettings": {},
+            "children": [
+                {
+                    "id": "particle",
+                    "class": "BitmapObject",
+                    "tint": "#FF0000",
+                    "image" : {
+                        "id": "particle1",
+                        "group": "baseGame"
+                    }
+                }
+            ]
+        }
+    ]
+}

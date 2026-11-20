@@ -1,0 +1,12 @@
+{
+	"group": "anticipation",
+	"assets": [
+		{
+            "id": "anticipationSequence",
+            "type": "spine",
+            "src": "./assets/base-game/reels_Anticipation.png$(ver)",
+            "atlas": "./assets/base-game/reels_Anticipation.atlas$(ver)",
+            "animations": "./assets/base-game/reels_Anticipation.json$(ver)"
+        }
+	]
+}

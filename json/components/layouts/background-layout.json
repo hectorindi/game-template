@@ -1,0 +1,100 @@
+{
+    "components": [
+        {
+            "name": "backgroundPortraitLayout",
+            "tags": [
+                "portrait"
+            ],
+            "visible": true
+        },  
+        {
+            "name": "backgroundPortraitLayout",
+            "tags": [
+                "landscape"
+            ],
+            "visible": false
+        }, 
+        {
+            "name": "backgroundLandscapeLayout",
+            "tags": [
+                "portrait"
+            ],
+            "visible": false
+        },  
+        {
+            "name": "backgroundLandscapeLayout",
+            "tags": [
+                "landscape"
+            ],
+            "visible": true
+        },
+        {
+            "name": "backgroundStormLandscapeLayout",
+            "tags": [
+                "portrait"
+            ],
+            "visible": false
+        },  
+        {
+            "name": "backgroundStormLandscapeLayout",
+            "tags": [
+                "landscape"
+            ],
+            "visible": true
+        }, 
+        {
+            "name": "backgroundStormPortraitLayout",
+            "tags": [
+                "portrait"
+            ],
+            "visible": true
+        },  
+        {
+            "name": "backgroundStormPortraitLayout",
+            "tags": [
+                "landscape"
+            ],
+            "visible": false
+        }, 
+        {
+            "name": "bigBootyStormLandscapeLayout",
+            "tags": [
+                "portrait"
+            ],
+            "visible": false
+        },  
+        {
+            "name": "bigBootyStormLandscapeLayout",
+            "tags": [
+                "landscape"
+            ],
+            "visible": true
+        }, 
+        {
+            "name": "bigBootyStormPortraitLayout",
+            "tags": [
+                "portrait"
+            ],
+            "visible": true
+        },  
+        {
+            "name": "bigBootyStormPortraitLayout",
+            "tags": [
+                "landscape"
+            ],
+            "visible": false
+        },        
+        {
+            "name": "middleGroundBehindReelsLayout",
+            "tags": ["portrait"],
+            "x": 540,
+            "y": 1300
+        },
+        {
+            "name": "middleGroundBehindReelsLayout",
+            "tags": ["landscape"],
+            "x": 951,
+            "y": 670
+        }        
+    ]
+}

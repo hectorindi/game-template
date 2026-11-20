@@ -1,0 +1,301 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "HTMLManager",
+            "x": 0,
+            "y": 0,
+            "leftId": "leftArrow",
+            "rightId": "rightArrow",
+            "children": [
+                {
+                    "id": "leftArrow",
+                    "class": "GameButton",
+                    "layouts": true,
+                    "x": 263,
+                    "y": 448,
+                    "animate": false,
+                    "mouseEnabled": true,
+                    "scaleX": -1,
+                    "children": [
+                        {
+                            "id": "up",
+                            "class": "BitmapObject",
+                            "group": "states",
+                            "asset": {
+                                "id": "intro",
+                                "group": "intro",
+                                "sprite": "intro_arrow"
+                            }
+                        },
+                        {
+                            "id": "over",
+                            "class": "BitmapObject",
+                            "group": "states",
+                            "asset": {
+                                "id": "intro",
+                                "group": "intro",
+                                "sprite": "intro_arrow_over"
+                            }
+                        },
+                        {
+                            "id": "down",
+                            "class": "BitmapObject",
+                            "group": "states",
+                            "asset": {
+                                "id": "intro",
+                                "group": "intro",
+                                "sprite": "intro_arrow_over"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "rightArrow",
+                    "class": "GameButton",
+                    "layouts": true,
+                    "x": 1662,
+                    "y": 448,
+                    "animate": false,
+                    "mouseEnabled": true,
+                    "children": [
+                        {
+                            "id": "up",
+                            "class": "BitmapObject",
+                            "group": "states",
+                            "asset": {
+                                "id": "intro",
+                                "group": "intro",
+                                "sprite": "intro_arrow"
+                            }
+                        },
+                        {
+                            "id": "over",
+                            "class": "BitmapObject",
+                            "group": "states",
+                            "asset": {
+                                "id": "intro",
+                                "group": "intro",
+                                "sprite": "intro_arrow_over"
+                            }
+                        },
+                        {
+                            "id": "down",
+                            "class": "BitmapObject",
+                            "group": "states",
+                            "asset": {
+                                "id": "intro",
+                                "group": "intro",
+                                "sprite": "intro_arrow_over"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "slide-0",
+                    "class": "ToggleButton",
+                    "group": "toggleButtons",
+                    "layouts": true,
+                    "x": 864,
+                    "y": 800,
+                    "mouseEnabled": true,
+                    "selected": true,
+                    "cursor": "pointer",
+                    "animate": false,
+                    "children": [
+                        {
+                            "id": "up",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_inactive"
+                            }
+                        },
+                        {
+                            "id": "selected",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_active"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "slide-1",
+                    "class": "ToggleButton",
+                    "group": "toggleButtons",
+                    "layouts": true,
+                    "x": 894,
+                    "y": 800,
+                    "mouseEnabled": true,
+                    "selected": false,
+                    "cursor": "pointer",
+                    "animate": false,
+                    "children": [
+                        {
+                            "id": "up",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_inactive"
+                            }
+                        },
+                        {
+                            "id": "selected",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_active"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "slide-2",
+                    "class": "ToggleButton",
+                    "group": "toggleButtons",
+                    "layouts": true,
+                    "x": 924,
+                    "y": 800,
+                    "mouseEnabled": true,
+                    "selected": false,
+                    "cursor": "pointer",
+                    "animate": false,
+                    "children": [
+                        {
+                            "id": "up",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_inactive"
+                            }
+                        },
+                        {
+                            "id": "selected",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_active"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "slide-3",
+                    "class": "ToggleButton",
+                    "group": "toggleButtons",
+                    "layouts": true,
+                    "x": 954,
+                    "y": 800,
+                    "mouseEnabled": true,
+                    "selected": false,
+                    "cursor": "pointer",
+                    "animate": false,
+                    "children": [
+                        {
+                            "id": "up",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_inactive"
+                            }
+                        },
+                        {
+                            "id": "selected",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_active"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "slide-4",
+                    "class": "ToggleButton",
+                    "group": "toggleButtons",
+                    "layouts": true,
+                    "x": 984,
+                    "y": 800,
+                    "mouseEnabled": true,
+                    "selected": false,
+                    "cursor": "pointer",
+                    "animate": false,
+                    "children": [
+                        {
+                            "id": "up",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_inactive"
+                            }
+                        },
+                        {
+                            "id": "selected",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_active"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "slide-5",
+                    "class": "ToggleButton",
+                    "group": "toggleButtons",
+                    "layouts": true,
+                    "x": 1014,
+                    "y": 800,
+                    "mouseEnabled": true,
+                    "selected": false,
+                    "cursor": "pointer",
+                    "animate": false,
+                    "children": [
+                        {
+                            "id": "up",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_inactive"
+                            }
+                        },
+                        {
+                            "id": "selected",
+                            "group": "states",
+                            "class": "BitmapObject",
+                            "asset": {
+                                "id": "settings",
+                                "group": "gui",
+                                "sprite": "navigation_pip_active"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

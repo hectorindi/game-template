@@ -1,0 +1,10 @@
+{
+    "group": "lang",
+    "assets": [
+        {
+            "id": "text",
+            "type": "text",
+            "src": "./assets/lang/$(lang)/text.json$(ver)"
+        }
+    ]
+}

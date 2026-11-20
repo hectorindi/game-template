@@ -1,0 +1,565 @@
+{
+    "components": [
+        
+        {
+            "name": "gateway",
+            "children": [
+                {
+                    "id": "screenDim",
+                    "class": "ScreenDimmer",
+                    "x": 0,
+                    "y": 0,
+                    "alpha": 0.9,
+                    "offset": 50,
+                    "geometry": [
+                        {
+                            "fillColour": "0x000000",
+                            "type": "rect",
+                            "x": 0,
+                            "y": 0,
+                            "width": 3120,
+                            "height": 3280
+                        }
+                    ]                        
+                },
+                {
+                    "id": "container",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "children": [
+                        {
+                            "id": "message",
+                            "class": "TextObject",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "maxWidth": 600,
+                            "scaleToFit": true,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 80,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#6b2600",
+                                "strokeThickness": 9,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        }
+                    ]
+                }
+            ]
+        },      
+        {
+            "name": "fsOutroGateway",
+            "children": [
+                {
+                    "id": "screenDim",
+                    "class": "ScreenDimmer",
+                    "x": 0,
+                    "y": 0,
+                    "alpha": 0.9,
+                    "offset": 50,
+                    "geometry": [
+                        {
+                            "fillColour": "0x000000",
+                            "type": "rect",
+                            "x": 0,
+                            "y": 0,
+                            "width": 3120,
+                            "height": 3280
+                        }
+                    ]                        
+                },
+                {
+                    "id": "container",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "children": [
+                        {
+                            "id": "gatewayAsset",
+                            "class": "BitmapObject",
+                            "y": -120,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "outro_youWon",
+                                "group": "featureLang"
+                            }
+                        },
+                        {
+                            "id": "gatewayMaxWinAsset",
+                            "class": "BitmapObject",
+                            "y": -120,
+                            "visible": false,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "bw_8MaxWin",
+                                "group": "featureLang"
+                            }
+                        },
+                        {
+                            "id": "message",
+                            "class": "TextObject",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "maxWidth": 600,
+                            "scaleToFit": true,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 80,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#6b2600",
+                                "strokeThickness": 9,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "message2",
+                            "class": "TextObject",
+                            "y": 100,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "maxWidth": 600,
+                            "scaleToFit": true,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 80,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#6b2600",
+                                "strokeThickness": 9,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "gatewayAssetLose",
+                            "class": "BitmapObject",
+                            "y": 0,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "outro_lose",
+                                "group": "featureLang"
+                            }
+                        }
+                        
+                    ]
+                }
+            ]
+        },        
+        {
+            "name": "wcGateway",
+            "children": [                
+                {
+                    "id": "screenDim",
+                    "class": "ScreenDimmer",
+                    "x": 0,
+                    "y": 0,
+                    "alpha": 0.9,
+                    "offset": 50,
+                    "geometry": [
+                        {
+                            "fillColour": "0x000000",
+                            "type": "rect",
+                            "x": 0,
+                            "y": 0,
+                            "width": 3120,
+                            "height": 3280
+                        }
+                    ]                        
+                },
+                {
+                    "id": "container",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "children": [
+                        {
+                            "id": "wheelCashExplosion",
+                            "class": "ParticleEmitters",
+                            "particleEmitterClass": "DisplayObject",
+                            "eventListener": "createCashExplosionParticleEmitter"
+                        },
+                        {
+                            "id": "gatewayAsset",
+                            "class": "BitmapObject",
+                            "alpha": 0,
+                            "y": -420,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "outro_youWon",
+                                "group": "featureLang"
+                            }
+                        },
+                        {
+                            "id": "gatewayMaxWinAsset",
+                            "class": "BitmapObject",
+                            "y": -420,
+                            "visible": false,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "bw_8MaxWin",
+                                "group": "featureLang"
+                            }
+                        },   
+                        {
+                            "id": "messageFade",
+                            "class": "BitmapObject",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "win_glow",
+                                "group": "wheel"
+                            }
+                        },
+                        {
+                            "id": "message",
+                            "class": "TextObject",
+                            "alpha": 0,
+                            "scale": {
+                                "x": 0,
+                                "y": 0
+                            },
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "maxWidth": 800,
+                            "scaleToFit": true,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 150,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#6b2600",
+                                "strokeThickness": 9,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "outro_press",
+                            "class": "BitmapObject",
+                            "alpha": 0,
+                            "y": 400,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "outro_press",
+                                "group": "featureLang"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },        
+        {
+            "name": "fsIntroGateway",
+            "children": [
+                {
+                    "id": "screenDim",
+                    "class": "ScreenDimmer",
+                    "alpha": 0.9,
+                    "offset": 50,
+                    "geometry": [
+                        {
+                            "fillColour": "0x000000",
+                            "type": "rect",
+                            "x": 0,
+                            "y": 0,
+                            "width": 3120,
+                            "height": 3280
+                        }
+                    ]                        
+                },
+                {
+                    "id": "container",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "children": [
+                        {
+                            "id": "wheelFSExplosion",
+                            "class": "ParticleEmitters",
+                            "particleEmitterClass": "DisplayObject",
+                            "eventListener": "createFSExplosionParticleEmitter"
+                        },
+                        {
+                            "id": "gatewayIntro_FS",
+                            "class": "BitmapObject",
+                            "alpha": 0,
+                            "layouts": true,
+                            "scale": {
+                                "x": 0.9,
+                                "y": 0.9
+                            },
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "intro_FS_title",
+                                "group": "featureLang"
+                            }
+                        },
+                        {
+                            "id": "gatewayInfo_FS",
+                            "class": "BitmapObject",
+                            "alpha": 0,
+                            "layouts": true,   
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "intro_FS_info",
+                                "group": "featureLang"
+                            }
+                        },
+                        {
+                            "id": "messageFadeFS",
+                            "class": "BitmapObject",
+                            "layouts": true,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "win_glow",
+                                "group": "wheel"
+                            }
+                        },
+                        {
+                            "id": "messageIntro_FS",
+                            "class": "TextObject",
+                            "layouts": true,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "maxWidth": 800,
+                            "scaleToFit": true,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 150,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#6b2600",
+                                "strokeThickness": 9,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "outro_pressIntro_FS",
+                            "class": "BitmapObject",
+                            "alpha": 0,
+                            "layouts": true,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "outro_press",
+                                "group": "featureLang"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "rtkOutroGateway",
+            "children": [
+                {
+                    "id": "screenDim",
+                    "class": "ScreenDimmer",
+                    "x": 0,
+                    "y": 0,
+                    "alpha": 0.9,
+                    "offset": 50,
+                    "geometry": [
+                        {
+                            "fillColour": "0x000000",
+                            "type": "rect",
+                            "x": 0,
+                            "y": 0,
+                            "width": 3120,
+                            "height": 3280
+                        }
+                    ]
+                },
+                {
+                    "id": "container",
+                    "class": "ScreenAnchoredContainer",
+                    "displayYPosition": "center",
+                    "displayXPosition": "center",
+                    "children": [
+                        {
+                            "id": "gatewayAsset",
+                            "class": "BitmapObject",
+                            "y": -180,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "outro_youWon",
+                                "group": "featureLang"
+                            }
+                        },
+                        {
+                            "id": "gatewayMaxWinAsset",
+                            "class": "BitmapObject",
+                            "y": -180,
+                            "visible": false,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "bw_8MaxWin",
+                                "group": "featureLang"
+                            }
+                        },
+                        {
+                            "id": "message",
+                            "class": "TextObject",
+                            "y": -60,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "maxWidth": 600,
+                            "scaleToFit": true,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 80,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#6b2600",
+                                "strokeThickness": 9,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "message2",
+                            "class": "TextObject",
+                            "y": 60,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "maxWidth": 600,
+                            "scaleToFit": true,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 80,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#6b2600",
+                                "strokeThickness": 9,
+                                "align": "center",
+                                "letterSpacing": 5
+                            }
+                        },
+                        {
+                            "id": "outro_press",
+                            "class": "BitmapObject",
+                            "y": 180,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "outro_press",
+                                "group": "featureLang"
+                            }
+                        }
+                        
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "introGateways",
+            "children": [
+                {
+                    "id": "freespinIntroContents",
+                    "class": "GAMEGatewayContents",
+                    "group": "contents",
+                    "visible": false,
+                    "messageText": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_just_value"
+                    }
+                }
+            ]
+        },        
+        {
+            "name": "freespinComplete",
+            "children": [
+                {
+                    "id": "wheelcashCompleteContents",
+                    "class": "GAMEGatewayContents",
+                    "group": "contents",
+                    "component": "wcGateway",
+                    "multiplierThreshold":15,
+                    "messageText": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_just_value"
+                    }
+                },
+                {
+                    "id": "wheelFreespinCompleteContents",
+                    "class": "GAMEGatewayContents",
+                    "group": "contents",
+                    "component": "fsIntroGateway",
+                    "multiplierThreshold":15,
+                    "messageText": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_just_value"
+                    }
+                },                
+                {
+                    "id": "freespinCompleteContents",
+                    "class": "GAMEGatewayContents",
+                    "group": "contents",
+                    "component": "fsOutroGateway",
+                    "multiplierThreshold":15,
+                    "messageText": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_just_value"
+                    },
+                    "messageText2": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_freespins_outro"
+                    }
+                },
+                {
+                    "id": "krakenCompleteContents",
+                    "class": "GAMEGatewayContents",
+                    "group": "contents",
+                    "component": "rtkOutroGateway",
+                    "multiplierThreshold":15,
+                    "messageText": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_just_value"
+                    },
+                    "messageText2": {
+                        "id": "text",
+                        "group": "lang",
+                        "string": "game_bb_outro"
+                    }
+                }
+            ]
+        }
+    ]
+}

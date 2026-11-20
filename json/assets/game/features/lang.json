@@ -1,0 +1,112 @@
+
+{
+    "group": "featureLang",
+    "assets": [
+        {
+            "id": "info_OpeningChestsA",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/info_OpeningChestsA.png$(ver)"
+        },
+        {
+            "id": "intro_FS_title",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/intro_FS_title.png$(ver)"
+        },
+        {
+            "id": "intro_FS_info",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/intro_FS_info.png$(ver)"
+        },
+        {
+            "id": "outro_FS",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/outro_FS.png$(ver)"
+        },
+        {
+            "id": "outro_BB",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/outro_BB.png$(ver)"
+        },
+        {
+            "id": "outro_youWon",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/outro_youWon.png$(ver)"
+        },
+        {
+            "id": "outro_press",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/outro_press.png$(ver)"
+        },
+        {
+            "id": "outro_lose",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/outro_lose.png$(ver)"
+        },
+		{
+            "id": "BB_collect",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_collect.png$(ver)"
+        },
+        {
+            "id": "BB_lvlUp1_BigA",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_lvlUp1_BigA.png$(ver)"
+        },
+		{
+            "id": "BB_lvlUp1_BigB",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_lvlUp1_BigB.png$(ver)"
+        },
+		{
+            "id": "BB_lvlUp2_BigA",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_lvlUp2_BigA.png$(ver)"
+        },
+		{
+            "id": "BB_lvlUp2_BigB",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_lvlUp2_BigB.png$(ver)"
+        },
+		{
+            "id": "BB_lvlUp3_BigA",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_lvlUp3_BigA.png$(ver)"
+        },
+		{
+            "id": "BB_lvlUp3_BigB",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_lvlUp3_BigB.png$(ver)"
+        },	
+        {
+            "id": "BB_trail_lvlUp0",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_trail_lvlUp0.png$(ver)"
+        },
+        {
+            "id": "BB_trail_lvlUp4",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_trail_lvlUp4.png$(ver)"
+        },
+        {
+            "id": "wheel_lvl2_FS",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/wheel_lvl2_FS.png$(ver)"
+        },
+        {
+            "id": "bw_8MaxWin",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/bw_8MaxWin.png$(ver)"
+        },
+        {
+            "id": "BB_maxWin",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/BB_maxWin.png$(ver)"
+        },        
+        {
+            "id": "intro_BB2",
+            "type": "image",
+            "src": "./assets/features/lang/$(lang)/intro_BB2.png$(ver)"
+        }
+    ]
+}
+

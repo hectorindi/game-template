@@ -1,0 +1,144 @@
+{
+    "dependencies": {},
+    "components": [
+        {
+            "name": "explosion",
+            "animationMixes": [
+            ],
+            "startingAnimation":{
+                "id" :"animation",
+                "loop" : false
+            },
+            "spine" : {
+                "id": "explosion",
+                "group": "freeSpins"
+            }
+        },
+        {
+            "name": "wildCashComponent",
+            "children": [
+                {
+                    "id": "wildCashCounter",
+                    "class": "DisplayObject",
+                    "layouts": true,                    
+                    "children": [
+                        {
+                            "id": "FS_counter_FS",
+                            "class": "BitmapObject",
+                            "scale": {
+                                "x": 1.1,
+                                "y": 1.1
+                            },
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "FS_counter_panel",
+                                "group": "freeSpins"
+                            }
+                        },
+                        {
+                            "id": "counter",
+                            "class": "TextObject",
+                            "x": 3,
+                            "y": -10,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 65,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#7b3e00",
+                                "strokeThickness": 6,
+                                "align": "center",
+                                "letterSpacing": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "wildCashCounterL",
+                    "class": "DisplayObject",
+                    "layouts": true,                    
+                    "children": [
+                        {
+                            "id": "FS_counter_FS",
+                            "class": "BitmapObject",
+                            "scale": {
+                                "x": 0.8,
+                                "y": 0.8
+                            },
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "image": {
+                                "id": "FS_counter_panel_L",
+                                "group": "freeSpins"
+                            }
+                        },
+                        {
+                            "id": "justFreespin",
+                            "class": "TextObject",
+                            "x": -4,
+                            "y": -46,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 32,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#7b3e00",
+                                "strokeThickness": 4,
+                                "align": "center",
+                                "letterSpacing": 1,
+                                "wordWrap": true,
+                                "wordWrapWidth": 150
+                            }
+                        },
+                        {
+                            "id": "counter",
+                            "class": "TextObject",
+                            "x": -4,
+                            "y": 16,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "textFormat": {
+                                "fontFamily": "igx-ui",
+                                "fontSize": 45,
+                                "fontWeight": "bold",
+                                "fill": [
+                                    "#ffffff"
+                                ],
+                                "stroke": "#7b3e00",
+                                "strokeThickness": 4,
+                                "align": "center",
+                                "letterSpacing": 1
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "chestOpening",
+                    "class": "BitmapObject",
+                    "layouts": true,
+                    "visible": false,
+                    "scale": {
+                        "x": 0,
+                        "y": 0
+                    },
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "image": {
+                        "id": "info_OpeningChestsA",
+                        "group": "featureLang"
+                    }
+                }
+            ]
+        }
+    ]
+}
+
