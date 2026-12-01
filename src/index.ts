@@ -1,16 +1,9 @@
 import * as PIXI from "pixi.js";
 import GameCore, { Utils } from "game-core";
-import GameMain from "./GameMain";
+import { GameMain } from "./GameMain";
 
-// 1. Globals & logger setup before engine init
 (window as any).pixi = PIXI;
 Utils.Logger.configure({ method: "console" });
-
-// 2. Attach anything to GameCore / engine before initialization if needed
-const urlVariables = {};
-const classDefs: Record<string, any> = {
-  GameMain,
-};
 
 const configPaths = {
   web: "./json/config.json$(ver)",
@@ -19,14 +12,25 @@ const configPaths = {
   mobile: "./json/config.json$(ver)",
 };
 
-// 3. Initialize engine, then start the game once default content finishes loading
+const urlVariables: Record<string, any> = {};
+const classDefs: Record<string, any> = {};
+
+function setupBeforeGame(engine: any) {
+  // Attach or configure game-specific things on `engine` here
+  // right before `GameMain` is created and started.
+  // Example:
+  // engine.customService = ...;
+}
+
 GameCore.initializeEngine(
   configPaths,
   urlVariables,
   classDefs,
-  null, // or a canvas element if you have one ready
+  null,
   () => {
+    setupBeforeGame(GameCore.engine);
+
     const game = new GameMain();
-    game.startup(game.load, GameCore.engine?.content?.mainload, true);
+    //game.startup(game.load, GameCore.engine?.content?.mainload, true, null);
   }
 );
