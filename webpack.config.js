@@ -7,6 +7,7 @@ module.exports = (env, argv) => {
   return {
     mode: isDev ? "development" : "production",
     entry: "./src/index.ts",
+    devtool: isDev ? "source-map" : false,
     output: {
       filename: "bundle.js",
       path: path.resolve(__dirname, "dist"),
@@ -18,18 +19,27 @@ module.exports = (env, argv) => {
     module: {
       rules: [
         {
+          test: /\.js$/,
+          enforce: "pre",
+          use: ["source-map-loader"],
+        },
+        {
           test: /\.tsx?$/,
           use: "ts-loader",
           exclude: /node_modules/,
         },
       ],
     },
+    devServer: {
+      port: 8080,
+      open: true,
+    },
     plugins: [
       new CopyPlugin({
         patterns: [
           { from: "index.html", to: "index.html" },
           { from: "css/stylesheet.css", to: "css/stylesheet.css" },
-          // Optional: copy json/assets if your game loads them relative to dist/
+          // uncomment if the game loads these at runtime
           // { from: "json", to: "json", noErrorOnMissing: true },
           // { from: "assets", to: "assets", noErrorOnMissing: true },
         ],
