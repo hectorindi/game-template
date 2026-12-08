@@ -5,3 +5,5 @@ node_modules/
 dist/*/
 #macOS
 .DS_Store
+dist/bundle.js
+dist/bundle.js.map

@@ -30,7 +30,7 @@ GameCore.initializeEngine(
   () => {
     setupBeforeGame(GameCore.engine);
 
-    const game = new GameMain();
-    //game.startup(game.load, GameCore.engine?.content?.mainload, true, null);
+    const game: GameMain = new GameMain();
+    game.startup(game.load, GameCore.engine?.content?.mainload, true, null);
   }
 );
