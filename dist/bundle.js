@@ -52,6 +52,16 @@ class GameCommon extends game_core__WEBPACK_IMPORTED_MODULE_0__.PixiDisplayObjec
         // this.addInitializer(Hyperion.prototype.initialize);
         // this.addFormatter(Hyperion.prototype.format);
     }
+    /**
+    * @desc
+    * Loads object based on string.
+    * @param {Boolean} loadAudio
+    * @param {Object} object
+    * @param {Function} oncomplete
+    */
+    load(loadAudio, object, oncomplete) {
+        game_core__WEBPACK_IMPORTED_MODULE_0__.Engine.loadManager.loadFromJSONObject(object, oncomplete, loadAudio);
+    }
 }
 
 
@@ -68,11 +78,95 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Engine: () => (/* binding */ Engine)
 /* harmony export */ });
-/* harmony import */ var _event_EventDispatcher__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./event/EventDispatcher */ "../../frontend-common/game-core/dist/engine/event/EventDispatcher.js");
+/* harmony import */ var _asset_AssetManager__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./asset/AssetManager */ "../../frontend-common/game-core/dist/engine/asset/AssetManager.js");
+/* harmony import */ var _developer_Developer__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./developer/Developer */ "../../frontend-common/game-core/dist/engine/developer/Developer.js");
+/* harmony import */ var _display_pixi_StageFactory__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./display/pixi/StageFactory */ "../../frontend-common/game-core/dist/engine/display/pixi/StageFactory.js");
+/* harmony import */ var _display_pixi_StageManager__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./display/pixi/StageManager */ "../../frontend-common/game-core/dist/engine/display/pixi/StageManager.js");
+/* harmony import */ var _effect_FilterPool__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./effect/FilterPool */ "../../frontend-common/game-core/dist/engine/effect/FilterPool.js");
+/* harmony import */ var _event_EventDispatcher__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./event/EventDispatcher */ "../../frontend-common/game-core/dist/engine/event/EventDispatcher.js");
+/* harmony import */ var _utils_Content__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/Content */ "../../frontend-common/game-core/dist/engine/utils/Content.js");
+/* harmony import */ var stats_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! stats.js */ "../../frontend-common/game-core/node_modules/stats.js/build/stats.min.js");
+/* harmony import */ var stats_js__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(stats_js__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _video_pixi_PixiVideoDriver__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./video/pixi/PixiVideoDriver */ "../../frontend-common/game-core/dist/engine/video/pixi/PixiVideoDriver.js");
 
-class Engine extends _event_EventDispatcher__WEBPACK_IMPORTED_MODULE_0__.EventDispatcher {
+
+
+
+
+
+
+
+
+const DEFAULT_DEBUG_SPEEDS = Object.freeze({
+    normal: 1,
+    fast: 3,
+    slow: 0.25
+});
+class Engine extends _event_EventDispatcher__WEBPACK_IMPORTED_MODULE_5__.EventDispatcher {
+    static _instance;
+    useWindowDotLocation;
+    _paused;
+    minFPS;
+    contentVersion = '';
+    assetManager;
+    videoDriver;
+    stageFactory;
+    versionManager;
+    stageManager;
+    isDeveloper = false;
+    _eventFunctionCalls;
+    orientationHandler;
+    content = null;
+    audioStore = false;
+    gameInnerHeight;
+    gameInnerHeightCheck;
+    navVisible = false;
+    connectionManager = false;
+    htmlManager = false;
+    _objectCount;
+    _maxObjects;
+    static loadManager;
+    _stats;
+    objectsPanel;
+    eventsPanel;
+    developerContainer;
+    filterPool;
+    // #!if IS_DEV
+    _debugSpeedKeyHeld;
+    _debugSpeeds;
+    _debugFrameTimeMultiplier;
     constructor() {
         super();
+        this.useWindowDotLocation = false;
+        this._paused = false;
+        this.minFPS = 5;
+        this.contentVersion = "";
+        this.stageManager = null;
+        this.stageFactory = null;
+        this.audioStore = null;
+        this.gameInnerHeight = 300;
+        this.gameInnerHeightCheck = 0;
+        this.navVisible = false;
+        this.connectionManager = null;
+        this.htmlManager = null;
+        this._objectCount = 0;
+        this._maxObjects = 1200;
+        // #!if IS_DEV
+        this._debugSpeedKeyHeld = 0;
+        this._debugSpeeds = { ...DEFAULT_DEBUG_SPEEDS };
+        this._debugFrameTimeMultiplier = this._debugSpeeds.normal;
+    }
+    static getInstance() {
+        if (!this._instance) {
+            this._instance = new Engine();
+        }
+        return this._instance;
+    }
+    static loadFromJSONObject(JSONObject, onComplete) {
+        this.loadManager.loadFromJSONObject(JSONObject, onComplete);
+    }
+    static schedule(event) {
+        this.schedule(event);
     }
     /**
      * Initialize engine using properties set in the Config JSON and creates instanses for
@@ -87,68 +181,66 @@ class Engine extends _event_EventDispatcher__WEBPACK_IMPORTED_MODULE_0__.EventDi
      * @returns {Boolean} True if engine was successfully created
      */
     async initialize(config, classDefs, canvas, urlVariables, loadManager) {
-        //this.initializeContent(config, urlVariables);
-        // this.videoDriver = new Video.VideoDriver();
-        // var isWebGL = this.videoDriver.initialize(
-        //     this.content.landscapeViewportWidth,
-        //     this.content.landscapeViewportHeight,
-        //     this.content.clearColour,
-        //     this.content.renderOptions
-        // );
-        // if (this.content.isDeveloper()) {
-        //     new Developer();
-        //     this.isDeveloper = true;
-        //     this._stats = Stats();
-        //     this.objectsPanel = this._stats.addPanel(new Stats.Panel("Obj", "#0ff", "#002"));
-        //     this.eventsPanel = this._stats.addPanel(new Stats.Panel("Events", "#0f0", "#020"));
-        //     this._stats.showPanel(0);
-        //     document.body.appendChild(this._stats.dom);
-        //     this.developerContainer = document.createElement("div");
-        //     this.developerContainer.classList.add("developmentStats");
-        //     document.body.appendChild(this.developerContainer);
-        // }
-        // if (isWebGL === false) {
-        //     this.onWebGLAlert(urlVariables.lang);
-        //     return Promise.reject();
-        // }
-        // this.initializeEventListeners(this.videoDriver.canvas);
-        // this.assetManager = new AssetManager();
-        // this.filterPool = new FilterPool();
-        // this.loadManager = loadManager;
-        // this.stageManager = new StageManager();
-        // this.stageFactory = new StageFactory();
-        // this.stageFactory.initialize(this.stageManager);
-        // this.stageFactory.registerClasses(classDefs);
-        // this.versionManager = new VersionManager();
-        // this.versionManager.storeVersions(classDefs);
-        // this.audioStore = new AudioStore();
-        // this.connectionManager = new ConnectionManager();
-        // this.gameWrapper = new GameWrapper();
-        // await this.gameWrapper.initialize(urlVariables.wrapper ?? urlVariables.operator);
-        // if (this.content.isDeveloper()) {
-        //     this.videoDriver.startUpdateLoop(this.DeveloperUpdate.bind(this));
-        // } else {
-        //     this.videoDriver.startUpdateLoop(this.update.bind(this));
-        // }
-        // this.orientationHandler = new OrientationHandler();
-        // this.orientationHandler.initialize(
-        //     this.content.orientationSettings.mode,
-        //     this.content.orientationSettings.orientation
-        // );
-        // this.handleOrientationChangeEvent();
-        // this.addEventHandler("initialized", this);
-        // this.addEventListener("initialized", this.initializeInputListeners);
-        // // #!if IS_DEV
-        // if (config.debugSpeeds !== undefined) {
-        //     const SPEEDS = config.debugSpeeds;
-        //     if (SPEEDS.slow != null && typeof (SPEEDS.slow) === "number") {
-        //         this._debugSpeeds.slow = SPEEDS.slow;
-        //     }
-        //     if (SPEEDS.fast != null && typeof (SPEEDS.fast) === "number") {
-        //         this._debugSpeeds.fast = SPEEDS.fast;
-        //     }
-        // }
-        // #!endif
+        this.initializeContent(config, urlVariables);
+        this.videoDriver = new _video_pixi_PixiVideoDriver__WEBPACK_IMPORTED_MODULE_8__.PixiVideoDriver();
+        var isWebGL = this.videoDriver.initialize(this.content.landscapeViewportWidth, this.content.landscapeViewportHeight, (this.content.clearColour), this.content.renderOptions);
+        if (this.content.isDeveloper()) {
+            new _developer_Developer__WEBPACK_IMPORTED_MODULE_1__.Developer();
+            this.isDeveloper = true;
+            this._stats = stats_js__WEBPACK_IMPORTED_MODULE_7___default()();
+            this.objectsPanel = this._stats.addPanel(new (stats_js__WEBPACK_IMPORTED_MODULE_7___default().Panel)("Obj", "#0ff", "#002"));
+            this.eventsPanel = this._stats.addPanel(new (stats_js__WEBPACK_IMPORTED_MODULE_7___default().Panel)("Events", "#0f0", "#020"));
+            this._stats.showPanel(0);
+            document.body.appendChild(this._stats.dom);
+            this.developerContainer = document.createElement("div");
+            this.developerContainer.classList.add("developmentStats");
+            document.body.appendChild(this.developerContainer);
+        }
+        if (isWebGL === false) {
+            this.onWebGLAlert(urlVariables.lang);
+            return Promise.reject();
+        }
+        this.initializeEventListeners(this.videoDriver.canvas);
+        this.assetManager = new _asset_AssetManager__WEBPACK_IMPORTED_MODULE_0__.AssetManager();
+        this.filterPool = new _effect_FilterPool__WEBPACK_IMPORTED_MODULE_4__.FilterPool();
+        Engine.loadManager = loadManager;
+        this.stageManager = new _display_pixi_StageManager__WEBPACK_IMPORTED_MODULE_3__.StageManager();
+        this.stageFactory = new _display_pixi_StageFactory__WEBPACK_IMPORTED_MODULE_2__.StageFactory();
+        this.stageFactory.initialize(this.stageManager);
+        this.stageFactory.registerClasses(classDefs);
+    }
+    /**
+     * Creates an instance of [Content]{@link module.Titan.Content} to convert and store properties in the Config JSON
+     * @param {JSON} config Config JSON
+     */
+    initializeContent(config, urlVariables) {
+        this.content = new _utils_Content__WEBPACK_IMPORTED_MODULE_6__.Content();
+        this.content.parse(config);
+        this.content.setProperty("urlVariables", urlVariables);
+        // Override wsURL property using URL param if set.
+        const WS_OVERRIDE = urlVariables.rgs_url;
+        if (typeof WS_OVERRIDE === "string" && WS_OVERRIDE.length > 0) {
+            this.content.setProperty("wsURL", WS_OVERRIDE);
+        }
+    }
+    onWebGLAlert(lang) {
+        var URL = "../sgl-client-common/common/lang/" + lang + "/OopsWebGLMessage.jpg", image = document.createElement("IMG");
+        image.src = URL;
+        image.className = "webGLAlert";
+        document.body.appendChild(image);
+    }
+    /**
+     * Attach event listeneres
+     * @param {Object} canvas Canvas Element
+     */
+    initializeEventListeners(canvas) {
+    }
+    /**
+     * Handle hiding canvas and displaying rotatte to landscape image on mobile devises
+     * @param {Object} event browser Orientation Event
+     */
+    handleOrientationChangeEvent(event) {
+        //this.orientationHandler.handleOrientationChange(event);
     }
 }
 
@@ -177,6 +269,341 @@ class WebEngine extends _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine {
 
 /***/ },
 
+/***/ "../../frontend-common/game-core/dist/engine/asset/AssetManager.js"
+/*!*************************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/asset/AssetManager.js ***!
+  \*************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AssetManager: () => (/* binding */ AssetManager)
+/* harmony export */ });
+/*
+Copyright (C) 2024 S Gaming Ltd - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
+/**
+ * @classdesc Asset Manager
+ * @constructs AssetManager
+ * @memberOf module:Titan
+ */
+class AssetManager {
+    groups;
+    urlVariables;
+    constructor() {
+        this.groups = [];
+        this.urlVariables = {};
+    }
+    /**
+     * Each asset JSON file must define a group for which the individual assets are assigned this function returns a specified group for use in the game
+     * @param {String} groupName
+     * @param {Boolean} create
+     * @returns {Object} Containing group name and and array of assets
+     */
+    getAssetGroup(groupName, create = false) {
+        var i = 0, current = null, group = null;
+        if (create === undefined) {
+            create = false;
+        }
+        for (i = 0; i < this.groups.length; i = i + 1) {
+            current = this.groups[i];
+            if (current.name === groupName) {
+                return current;
+            }
+        }
+        if (create === false) {
+            return null;
+        }
+        else {
+            group = {
+                name: groupName,
+                assets: [],
+            };
+            this.groups.push(group);
+            return group;
+        }
+    }
+    /**
+     * returns number of assets in a group -1 if the group does not exist
+     * @param {String} groupName
+     * @returns {Number}
+     */
+    getAssetGroupSize(groupName) {
+        var group = this.getAssetGroup(groupName);
+        if (group !== null) {
+            return group.assets.length;
+        }
+        else {
+            return -1;
+        }
+    }
+    /**
+     * Removes the specified group from the group array and removes all assets within that group
+     * @param {String} groupName
+     */
+    discardAssetGroup(groupName) {
+        var i = 0, current = null;
+        for (i = 0; i < this.groups.length; i = i + 1) {
+            current = this.groups[i];
+            if (current.name === groupName) {
+                this.groups.splice(i, 1);
+                current.assets.length = 0; //Faster than shift
+                /*while(current.assets.length > 0) {
+                    current.assets.shift();
+                }*/
+                break;
+            }
+        }
+    }
+    /**
+     *
+     * @param {String} id
+     * @param {String} groupName
+     * @returns {Image | module:Titan.TextAsset | module:Titan.Atlas | module:Titan.FrameSequence | module:Titan.SpriteSheet | null}
+     */
+    getAsset(id, groupName) {
+        var group = null, asset = null, i = 0;
+        group = this.getAssetGroup(groupName);
+        if (group !== null) {
+            for (i = 0; i < group.assets.length; i = i + 1) {
+                asset = group.assets[i];
+                if (asset.id === id) {
+                    return asset;
+                }
+            }
+        }
+        return null;
+    }
+}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/dist/engine/developer/Developer.js"
+/*!**************************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/developer/Developer.js ***!
+  \**************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Developer: () => (/* binding */ Developer)
+/* harmony export */ });
+/* harmony import */ var _game_core_export__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../game-core-export */ "../../frontend-common/game-core/dist/game-core-export.js");
+/*
+Copyright (C) 2024 S Gaming Ltd - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
+/**
+ * @classdesc Developer
+ * @constructs Developer
+ * @memberOf module:Prime
+ */
+class Developer {
+    constructor() {
+        Window.Developer = this;
+    }
+    process(command) {
+        var components = this.preProcessCommand(command);
+        if (components.length === 0) {
+            return;
+        }
+        switch (components[0]) {
+            case "get":
+                this.processGetCommand(components);
+                break;
+            case "set":
+                this.processSetCommand(components);
+                break;
+            case "print":
+                this.processPrintCommand(components);
+                break;
+            default:
+                break;
+        }
+    }
+    /**
+     *
+     * @param {String} command
+     * @returns {String[]}
+     */
+    preProcessCommand(command) {
+        var components = command.split(" "), i = 0, current = null, next = null, processed = [], openChar = null, index = 0, sub = null;
+        while (components.length > 0) {
+            if (openChar === null) {
+                current = components.shift();
+                if (current.search("'") === 0) {
+                    openChar = "'";
+                    components.unshift(current.substring(1));
+                    current = openChar;
+                }
+                else if (current.search('"') === 0) {
+                    openChar = '"';
+                    components.unshift(current.substring(1));
+                    current = openChar;
+                }
+                else {
+                    processed.push(current);
+                }
+            }
+            else {
+                next = components.shift();
+                index = next.search(openChar);
+                if (index !== -1) {
+                    if (index !== next.length - 1) {
+                        sub = next.split(openChar, 2);
+                        next = sub[0] + openChar;
+                        components.unshift(sub[1]);
+                    }
+                    openChar = null;
+                    current += " ";
+                    current += next;
+                    processed.push(current);
+                }
+                else {
+                    current += " ";
+                    current += next;
+                }
+            }
+        }
+        return processed;
+    }
+    /**
+     *
+     * @param {Object} object
+     * @param {String} property
+     * @returns {@arr;evaluated|console_L6.Console.evaluateProperty.evaluated}
+     */
+    evaluateProperty(object, property) {
+        var components = property.split("."), evaluated = object, current = null;
+        while (components.length > 0) {
+            current = components.shift();
+            evaluated = evaluated[current];
+            if (evaluated === undefined) {
+                break;
+            }
+        }
+        return evaluated;
+    }
+    /**
+     *
+     * @param {Object} object
+     * @param {String} property
+     * @param {Number} value
+     * @returns {Boolean}
+     */
+    setProperty(object, property, value) {
+        var components = property.split("."), evaluated = object, current = null;
+        while (components.length > 1) {
+            current = components.shift();
+            evaluated = evaluated[current];
+            if (evaluated === undefined) {
+                break;
+            }
+        }
+        if (evaluated === undefined) {
+            return false;
+        }
+        else {
+            if (evaluated[components[0]] !== undefined) {
+                evaluated[components[0]] = value;
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+    }
+    /**
+     *
+     * @param {Array} command
+     */
+    processGetCommand(command) {
+        var object = null, property = null;
+        if (command.length < 3) {
+            _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("get syntax: get objectId property");
+        }
+        else {
+            object = _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().stageManager.getObjectById(command[1]);
+            if (object === null) {
+                _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("unable to locate object with id: " + command[1]);
+            }
+            else {
+                property = this.evaluateProperty(object, command[2]);
+                if (property === undefined) {
+                    _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("failed to evaluate property: " + command[2] + " on object with id: " + command[1]);
+                }
+                else {
+                    _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log(property);
+                }
+            }
+        }
+    }
+    /**
+     *
+     * @param {Array} command
+     */
+    processSetCommand(command) {
+        var object = null;
+        if (command.length < 4) {
+            _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("set syntax: set objectId property value");
+        }
+        else {
+            object = _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().stageManager.getObjectById(command[1]);
+            if (object === null) {
+                _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("unable to locate object with id: " + command[1]);
+            }
+            else {
+                if (this.setProperty(object, command[2], eval(command[3])) === false) {
+                    _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("failed to set property: " + command[2] + " on object with id: " + command[1]);
+                }
+                else {
+                    if (object.createImage !== undefined) {
+                        object.createImage();
+                    }
+                }
+            }
+        }
+    }
+    /**
+     *
+     * @param {Array} command
+     */
+    processPrintCommand(command) {
+        let object = null, index = 0, property = null;
+        if (command.length < 2) {
+            _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("print syntax: print objectId");
+        }
+        else {
+            object = _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().stageManager.getObjectById(command[1]);
+            if (object === null) {
+                _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("unable to locate object with id: " + command[1]);
+            }
+            else {
+                for (index in object) {
+                    property = object[index];
+                    if (typeof property !== "function") {
+                        _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log(index + " " + property);
+                    }
+                }
+            }
+        }
+    }
+    getCore() {
+        return _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine;
+    }
+}
+
+
+/***/ },
+
 /***/ "../../frontend-common/game-core/dist/engine/display/pixi/PixiDisplayObject.js"
 /*!*************************************************************************************!*\
   !*** ../../frontend-common/game-core/dist/engine/display/pixi/PixiDisplayObject.js ***!
@@ -189,12 +616,775 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   PixiDisplayObject: () => (/* binding */ PixiDisplayObject)
 /* harmony export */ });
 /* harmony import */ var pixi_projection__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! pixi-projection */ "../../frontend-common/game-core/node_modules/pixi-projection/lib/index.mjs");
+/* harmony import */ var _event_EventDispatcher__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../event/EventDispatcher */ "../../frontend-common/game-core/dist/engine/event/EventDispatcher.js");
+
 
 class PixiDisplayObject extends pixi_projection__WEBPACK_IMPORTED_MODULE_0__.Container2d {
     id;
+    events = new _event_EventDispatcher__WEBPACK_IMPORTED_MODULE_1__.EventDispatcher();
     constructor(id) {
         super();
         this.id = id;
+        this.construct(id);
+    }
+    addEventHandler(type, handler) {
+        this.events.addEventListener(type, handler);
+    }
+    removeEventHandler(type, handler) {
+        this.events.removeEventListener(type, handler);
+    }
+    construct(id) {
+        // initialization logic
+    }
+    dispose() {
+        this.events.dispose();
+    }
+}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/dist/engine/display/pixi/PixiStage.js"
+/*!*****************************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/display/pixi/PixiStage.js ***!
+  \*****************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PixiStage: () => (/* binding */ PixiStage)
+/* harmony export */ });
+/* harmony import */ var _PixiDisplayObject__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PixiDisplayObject */ "../../frontend-common/game-core/dist/engine/display/pixi/PixiDisplayObject.js");
+/* harmony import */ var _Engine__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Engine */ "../../frontend-common/game-core/dist/engine/Engine.js");
+/*
+Copyright (C) 2024 S Gaming Ltd - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
+
+/**
+ * @classdesc Stage
+ * @constructs Stage
+ * @extends module:Titan.DisplayObject
+ * @memberOf module:Titan
+ * @param {String} id
+ */
+class PixiStage extends _PixiDisplayObject__WEBPACK_IMPORTED_MODULE_0__.PixiDisplayObject {
+    index = 0;
+    view;
+    filepath;
+    constructor(id) {
+        super(id);
+        this.index = 0;
+    }
+    stageInitialize() {
+        this.width = _Engine__WEBPACK_IMPORTED_MODULE_1__.Engine.getInstance().content.viewportWidth;
+        this.height = _Engine__WEBPACK_IMPORTED_MODULE_1__.Engine.getInstance().content.viewportHeight;
+        _Engine__WEBPACK_IMPORTED_MODULE_1__.Engine.getInstance().addEventHandler("resize", this);
+        _Engine__WEBPACK_IMPORTED_MODULE_1__.Engine.getInstance().addEventHandler("update", this);
+        this.addEventListener("resize", this.onResize);
+        this.addEventListener("update", this.onUpdate);
+        _Engine__WEBPACK_IMPORTED_MODULE_1__.Engine.getInstance().addEventHandler("onPause", this);
+        this.addEventListener("onPause", this.onPause);
+        _Engine__WEBPACK_IMPORTED_MODULE_1__.Engine.getInstance().addEventHandler("onResume", this);
+        this.addEventListener("onResume", this.onResume);
+    }
+    /**
+     *
+     * @param {Object} object
+     */
+    stageFormat(object) {
+        if (object.view !== undefined) {
+            this.view = object.view;
+        }
+        if (object.index !== undefined) {
+            this.index = object.index;
+        }
+    }
+    debugObjectDisplay() { }
+    onPause() {
+        this.interactiveChildren = false;
+    }
+    onResume() {
+        this.interactiveChildren = true;
+    }
+    /**
+     *
+     * @param {Object} event
+     */
+    onResize(event) {
+        this.width = event.width;
+        this.height = event.height;
+    }
+    /**
+     *
+     * @param {type} event Not used
+
+     */
+    onUpdate(event) {
+        this.updateObjectIndices();
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    hasContent() {
+        var i = 0, child = null;
+        for (i = 0; i < this.children.length; i = i + 1) {
+            child = this.children[i];
+            if (child.visible === true) {
+                return true;
+            }
+        }
+        return false;
+    }
+    updateObjectIndices() {
+        var stack = [], i = 0, object = null, count = 0;
+        stack.push(this);
+        while (stack.length > 0) {
+            object = stack.shift();
+            object.objectIndex = count;
+            for (i = object.children.length - 1; i > -1; i -= 1) {
+                stack.unshift(object.children[i]);
+            }
+            count += 1;
+        }
+    }
+    dispose() {
+        _Engine__WEBPACK_IMPORTED_MODULE_1__.Engine.getInstance().removeEventHandler("update", this);
+        //this.addEventListener("resize", this.onResize);
+        this.removeEventListener("update", this.onUpdate);
+        super.dispose();
+    }
+}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/dist/engine/display/pixi/StageFactory.js"
+/*!********************************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/display/pixi/StageFactory.js ***!
+  \********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   StageFactory: () => (/* binding */ StageFactory)
+/* harmony export */ });
+/* harmony import */ var _game_core_export__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../game-core-export */ "../../frontend-common/game-core/dist/game-core-export.js");
+/* harmony import */ var _PixiStage__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PixiStage */ "../../frontend-common/game-core/dist/engine/display/pixi/PixiStage.js");
+/*
+Copyright (C) 2024 S Gaming Ltd - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
+
+/**
+ * @classdesc Stage Factory
+ * @constructs StageFactory
+ * @memberOf module:Titan
+ */
+class StageFactory {
+    stageManager;
+    components = {};
+    componentFiles;
+    dependencies;
+    classes;
+    constructor() {
+        // class variables
+        this.stageManager = null; // private StageManager
+        this.components = {}; // private Array<Object>
+        this.componentFiles = [];
+        this.dependencies = []; // private Array<Object>
+        this.classes = [];
+    }
+    /**
+     *
+     * @param {StageManager} stageManager
+     */
+    initialize(stageManager) {
+        this.stageManager = stageManager;
+    }
+    /**
+     *
+     * @param {Object} component A JSON object
+     * @param {String} filepath
+     */
+    addComponent(component, filepath) {
+        if (this.components[component.name] !== undefined) {
+            this.components[component.name].push(component);
+        }
+        else {
+            this.components[component.name] = [component];
+        }
+        this.componentFiles[component.name] = filepath;
+    }
+    /*
+          [
+              {
+                  classname:classname,
+                  classdef:class
+              }
+          ]
+      */
+    /**
+     * @param {Array} classes
+     */
+    registerClasses(classes) {
+        //this.classes
+        /*if(classes.length > 0) {
+                for(var i = 0; i < classes.length; i+=1) {
+                    if(this.classes[classes[i].classname] === undefined) {
+                        this.classes[classes[i].classname] = classes[i].classDef;
+                    }
+                }
+            }*/
+        if (classes.length > 0) {
+            for (var i = 0; i < classes.length; i += 1) {
+                const MODULE = classes[i];
+                _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.log("Registering classes from module: " + MODULE.name);
+                this.registerClass(MODULE);
+            }
+        }
+    }
+    registerClass(classes) {
+        var currentObject, prototest = Object.getPrototypeOf(new Object());
+        for (currentObject in classes) {
+            if (typeof classes[currentObject] !== "string") {
+                //console.log(classes[currentObject].toString());
+                if (typeof classes[currentObject] === "function") {
+                    //if (/^\s*class\s+/.test(classes[currentObject].toString()) === true) {
+                    if (this.classes[currentObject] !== undefined) {
+                        _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.warn("Register class \"" + classes[currentObject].name + "\" detected conflict with previously registered class - OVERWRITING");
+                    }
+                    this.classes[currentObject] = classes[currentObject];
+                    //}
+                }
+                else if (Object.getPrototypeOf(classes[currentObject]) === prototest) {
+                    this.registerClass(classes[currentObject]);
+                }
+            }
+        }
+    }
+    /**
+     * @param {String} classname
+     * @returns {class}
+     */
+    getClassDef(classname) {
+        var classDef = this.classes[classname];
+        return classDef !== undefined ? classDef : null;
+    }
+    getComponentFileByComponentName(componentName) {
+        let filefath = this.componentFiles[componentName];
+        return filefath !== undefined ? filefath : null;
+    }
+    /**
+     * Gets the matching component file from the components array with best matches from tags array
+     * @param {String} componentName
+     * @param {Array} tags
+     * @returns {Object | null} Returns the loaded component file (returns null if file not found)
+     */
+    getComponentByNameAndTags(componentName, tags) {
+        var i = 0, // Number (int)
+        x = 0, tag, searchtag, sortedArray = [], sortedObject, matched, current = this.components[componentName]; // Object; i++) {
+        if (current !== undefined) {
+            for (i = 0; i < current.length; i += 1) {
+                sortedObject = { component: current[i], matched: 0, noMatch: 0 };
+                for (tag in current[i].tags) {
+                    matched = false;
+                    for (searchtag in tags) {
+                        if (tags[searchtag] === current[i].tags[tag]) {
+                            sortedObject.matched += 1;
+                            matched = true;
+                        }
+                    }
+                    if (matched === false) {
+                        sortedObject.noMatch += 1;
+                    }
+                }
+                sortedArray.push(sortedObject);
+            }
+            sortedArray.sort(function (a, b) {
+                if (a.matched > b.matched) {
+                    return -1;
+                }
+                else if (a.matched < b.matched) {
+                    return 1;
+                }
+                else {
+                    if (a.noMatch < b.noMatch) {
+                        return -1;
+                    }
+                    else if (a.noMatch > b.noMatch) {
+                        return 1;
+                    }
+                    else {
+                        return 0;
+                    }
+                }
+            });
+            return sortedArray[0].component;
+        }
+        else {
+            return null;
+        }
+    }
+    /**
+     * Gets the matching component file from the components array
+     * @param {String} componentName
+     * @returns {Object | null} Returns the loaded component file (returns null if file not found)
+     */
+    getComponentByName(componentName) {
+        var current = this.components[componentName]; // Object; i++) {
+        if (current !== undefined) {
+            return current[0];
+        }
+        else {
+            return null;
+        }
+    }
+    /**
+     * Returns the correct layout component for an object.
+     * If useSpecifiedLayout is valid, this named component will be used. If not, the default id + "Layout" will be used.
+     * @param object The object that requires a layout component
+     * @param event Linked to event "layoutChange"
+     * @returns The component that matches the desired layout name
+    */
+    getComponentFromLayout(object, event) {
+        var layoutName = object.useSpecifiedLayout ?
+            object.useSpecifiedLayout :
+            object.id + "Layout";
+        var component = this.getComponentByNameAndTags(layoutName, [
+            event.orientation,
+            event.preference,
+            event.deviceType
+        ]);
+        if (component === null) {
+            _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.warn("Valid layout configuration not found for object: " + object.id);
+            return null;
+        }
+        return component;
+    }
+    /**
+     * Formats an object with a component, including all inherited components
+     * @param {module:Titan.DisplayObject} object The object to be formatted
+     * @param {String} componentName The name of the component to be applied to the object
+     * @returns {null} Returns null if component not found
+     */
+    formatComponent(object, componentName) {
+        var component = this.getComponentByName(componentName), // Object
+        current = null, // Object
+        inherited = [], // Array<Object>
+        inheritedComponent = null; // Object
+        if (component === null) {
+            return null;
+        }
+        if (component.inherit !== undefined) {
+            current = component;
+            while (current.inherit !== null) {
+                inheritedComponent = this.getComponentByName(current.inherit);
+                if (inheritedComponent === null) {
+                    break;
+                }
+                inherited.push(inheritedComponent);
+                current = inheritedComponent;
+                if (_game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().isDeveloper) {
+                    object._components.push(inheritedComponent);
+                }
+            }
+            while (inherited.length > 0) {
+                this.format(object, inherited.pop());
+            }
+        }
+        this.format(object, component);
+        if (_game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().isDeveloper) {
+            object._components.push(component);
+        }
+    }
+    /**
+     * Formats an object with a single component
+     * @param {module:Titan.DisplayObject} object
+     * @param {Object} desc
+     */
+    format(object, desc) {
+        var i = 0, // Number (int)
+        dependency = null, // Object
+        currentChild = null, // Object
+        child = null, layoutDesc; // instance of dependency type
+        if (desc.class) {
+            object.class = desc.class;
+        }
+        if (object.processFormatters !== undefined) {
+            object.processFormatters(desc);
+        }
+        else {
+            _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.warn("object: " + object + " has no format function");
+        }
+        if (desc.children !== undefined) {
+            for (i = 0; i < desc.children.length; i = i + 1) {
+                currentChild = desc.children[i];
+                if (currentChild.id === undefined) {
+                    _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.warn("object has no id property - skipping");
+                }
+                else if (currentChild.class === undefined) {
+                    _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.warn("object with id: " + currentChild.id + " has no class property - skipping");
+                }
+                else {
+                    dependency = this.getClassDef(currentChild.class);
+                    if (dependency === null) {
+                        _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.warn("dependency not loaded/registered: " + currentChild.class);
+                    }
+                    else {
+                        child = new dependency(currentChild.id);
+                        object.addChild(child);
+                        if (currentChild.group !== undefined) {
+                            object.addToGroup(currentChild.group, child);
+                        }
+                        this.format(child, currentChild);
+                        if (_game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().isDeveloper) {
+                            child._JSONFormatObject = currentChild;
+                        }
+                    }
+                }
+            }
+        }
+        if (desc.component !== undefined) {
+            this.formatComponent(object, desc.component);
+        }
+        if (desc.layouts !== undefined && desc.layouts === true) {
+            const LAYOUT_INFO = {
+                orientation: _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().orientationHandler.orientator.currentOrientation,
+                preference: _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().content.layoutPreference,
+                deviceType: _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().content.deviceType
+            };
+            layoutDesc = this.getComponentFromLayout(object, LAYOUT_INFO);
+            if (layoutDesc !== null) {
+                this.format(object, layoutDesc);
+            }
+            else {
+                _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Logger.warn("Layout configuration not found: " + object.id + "Layout");
+            }
+        }
+    }
+    /**
+     *
+     * @param {JSON} stageJSON
+     * @param {String} filepath
+     */
+    createStage(stageJSON, filepath) {
+        var stage = new _PixiStage__WEBPACK_IMPORTED_MODULE_1__.PixiStage(stageJSON.id); // Stage
+        stage.filepath = filepath;
+        this.stageManager.addStage(stage);
+        this.format(stage, stageJSON.stage);
+        this.stageManager.initializeObject(stage);
+        _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().handleOrientationChangeEvent();
+    }
+}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/dist/engine/display/pixi/StageManager.js"
+/*!********************************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/display/pixi/StageManager.js ***!
+  \********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   StageManager: () => (/* binding */ StageManager)
+/* harmony export */ });
+/*
+Copyright (C) 2024 S Gaming Ltd - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
+/**
+ * @classdesc Stage Manager
+ * @constructs StageManager
+ * @memberOf module:Titan
+ */
+class StageManager {
+    stages;
+    camera;
+    constructor() {
+        this.stages = [];
+    }
+    /**
+     * Adds a stage JSON to the array of current stages and sorts that array by id
+     * @param {JSON} stage
+     */
+    addStage(stage) {
+        var i = 0, j = 0;
+        this.stages.push(stage);
+        this.stages.sort(function (stageA, stageB) {
+            if (stageA.index < stageB.index) {
+                return -1;
+            }
+            else if (stageA.index > stageB.index) {
+                return 1;
+            }
+            else {
+                return 0;
+            }
+        });
+    }
+    /**
+     *
+     * @param {String} id
+     * @returns {JSON | null} Returns the stage JSON with matching id (returns null if stage not found)
+     */
+    getStageById(id) {
+        var i = 0, stage = null;
+        for (i = 0; i < this.stages.length; i = i + 1) {
+            stage = this.stages[i];
+            if (stage.id === id) {
+                return stage;
+            }
+        }
+        return null;
+    }
+    /**
+     *
+     * @param {JSON} stage
+     */
+    removeStage(stage) {
+        var i = 0, current = null;
+        for (i = 0; i < this.stages.length; i = i + 1) {
+            current = this.stages[i];
+            if (current === stage) {
+                this.stages.splice(i, 1);
+                i--;
+            }
+        }
+    }
+    /**
+     *
+     * @param {module:Titan.CanvasDriver} videoDriver
+     */
+    drawAllStages(videoDriver) {
+        var i = 0;
+        for (i = 0; i < this.stages.length; i += 1) {
+            videoDriver.render(this.stages[i]);
+        }
+    }
+    /**
+     *
+     * @param {module:Titan.CanvasDriver} videoDriver
+     * @param {JSON} stage
+     */
+    drawStage(videoDriver, stage) {
+        if (stage.hasContent() === false) {
+            return;
+        }
+        videoDriver.render(stage);
+    }
+    /**
+     * Gets an object from the given stage or the stage at the specified index in the stages array, which has a matching id
+     * @param {String} id The id of the object to find
+     * @param {Integer | JSON} start If 'start' is undefined or -1 then all stages are added to queue and checked. If 'start' is a positive Integer it will be used as an index to get the stage, from the stages array, to be checked. Alternatively, 'start' can be the stage JSON to check.
+     * @returns {Object | null}
+     */
+    getObjectById(id, start) {
+        if (!id) {
+            return null;
+        }
+        var queue = [], object = null, i = 0;
+        if (start === undefined) {
+            for (i = 0; i < this.stages.length; i = i + 1) {
+                queue.push(this.stages[i]);
+            }
+        }
+        else if (typeof start === "number") {
+            if (start > -1 && start < this.stages.length) {
+                queue.push(this.stages[start]);
+            }
+            else {
+                for (i = 0; i < this.stages.length; i = i + 1) {
+                    queue.push(this.stages[i]);
+                }
+            }
+        }
+        else {
+            queue.push(start);
+        }
+        while (queue.length > 0) {
+            object = queue.pop(); //Faster than shift
+            if (object.id === id) {
+                return object;
+            }
+            for (i = 0; i < object.children.length; i = i + 1) {
+                queue.push(object.children[i]);
+            }
+        }
+        return null;
+    }
+    /**
+     * Calls the initialize function for the object and all its children
+     * @param {Object} object
+     */
+    initializeObject(object) {
+        var stack = [], i = 0;
+        stack.push(object);
+        while (stack.length > 0) {
+            object = stack.pop();
+            if (object.id !== undefined) {
+                for (i = 0; i < object.children.length; i = i + 1) {
+                    stack.push(object.children[i]);
+                }
+                object.processInitializers();
+            }
+        }
+    }
+    /**
+     *
+     * @param {Number} index
+     * @returns {JSON | null} Returns stage JSON at specified index (returns null if stage at index not found)
+     */
+    getStageAtIndex(index) {
+        if (index > -1 && index < this.stages.length) {
+            return this.stages[index];
+        }
+        return null;
+    }
+    /**
+     *
+     * @returns {stage-manager_L6.DisplayObject}
+     */
+    getCamera() {
+        return this.camera;
+    }
+    forEachStage(func) {
+        if (func instanceof Function === false) {
+            return;
+        }
+        for (const STAGE of this.stages) {
+            func(STAGE);
+        }
+    }
+}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/dist/engine/effect/FilterPool.js"
+/*!************************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/effect/FilterPool.js ***!
+  \************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FilterPool: () => (/* binding */ FilterPool)
+/* harmony export */ });
+/* harmony import */ var pixi_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! pixi.js */ "../../frontend-common/game-core/node_modules/pixi.js/lib/index.mjs");
+/* harmony import */ var _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/filter-blur */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/index.mjs");
+/* harmony import */ var _pixi_filter_glow__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/filter-glow */ "../../frontend-common/game-core/node_modules/@pixi/filter-glow/dist/filter-glow.mjs");
+/* harmony import */ var _pixi_filter_noise__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @pixi/filter-noise */ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/index.mjs");
+/* harmony import */ var _pixi_filter_outline__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @pixi/filter-outline */ "../../frontend-common/game-core/node_modules/@pixi/filter-outline/dist/filter-outline.mjs");
+/* harmony import */ var _pixi_filter_color_gradient__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @pixi/filter-color-gradient */ "../../frontend-common/game-core/node_modules/@pixi/filter-color-gradient/dist/filter-color-gradient.mjs");
+
+
+
+
+
+
+const supportedFilters = {
+    "blur": _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_1__.BlurFilter,
+    "glow": _pixi_filter_glow__WEBPACK_IMPORTED_MODULE_2__.GlowFilter,
+    "gradient": _pixi_filter_color_gradient__WEBPACK_IMPORTED_MODULE_5__.ColorGradientFilter,
+    "noise": _pixi_filter_noise__WEBPACK_IMPORTED_MODULE_3__.NoiseFilter,
+    "outline": _pixi_filter_outline__WEBPACK_IMPORTED_MODULE_4__.OutlineFilter
+};
+class FilterPool {
+    allocated;
+    constructor() {
+        this.allocated = {};
+        pixi_js__WEBPACK_IMPORTED_MODULE_0__.Filter.defaultResolution = 2;
+    }
+    getFilter(name, options) {
+        const filterType = supportedFilters[name];
+        if (!filterType) {
+            throw new Error("Unsupported filter requested: " + name);
+        }
+        const existing = this.allocated[name];
+        if (existing) {
+            for (const assigned of existing) {
+                let match = true;
+                for (const option in options) {
+                    if (assigned.options[option] === undefined) {
+                        match = false;
+                        break;
+                    }
+                    if (assigned.options[option] !== options[option]) {
+                        match = false;
+                        break;
+                    }
+                }
+                if (match) {
+                    return assigned.filter;
+                }
+            }
+        }
+        else {
+            this.allocated[name] = [];
+        }
+        let newFilter;
+        switch (filterType) {
+            case _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_1__.BlurFilter:
+                const { strength, quality: blurQuality, resolution, kernelSize } = options;
+                newFilter = new filterType(strength, blurQuality, resolution, kernelSize);
+                break;
+            case _pixi_filter_noise__WEBPACK_IMPORTED_MODULE_3__.NoiseFilter:
+                const { noise, seed } = options;
+                newFilter = new filterType(noise, seed);
+                break;
+            case _pixi_filter_outline__WEBPACK_IMPORTED_MODULE_4__.OutlineFilter:
+                const { thickness, color, quality: outlineQuality, alpha, knockout } = options;
+                newFilter = new filterType(thickness, color, outlineQuality, alpha, knockout);
+                break;
+            case _pixi_filter_glow__WEBPACK_IMPORTED_MODULE_2__.GlowFilter:
+            case _pixi_filter_color_gradient__WEBPACK_IMPORTED_MODULE_5__.ColorGradientFilter:
+                newFilter = new filterType(options);
+                break;
+        }
+        this.allocated[name].push({
+            options: options,
+            filter: newFilter
+        });
+        return newFilter;
+    }
+}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/dist/engine/event/Event.js"
+/*!******************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/event/Event.js ***!
+  \******************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Event: () => (/* binding */ Event)
+/* harmony export */ });
+// engine/event/Event.ts
+class Event {
+    type;
+    data;
+    target = null;
+    constructor(type, data) {
+        this.type = type;
+        this.data = data;
     }
 }
 
@@ -215,8 +1405,38 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _EventHandler__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EventHandler */ "../../frontend-common/game-core/dist/engine/event/EventHandler.js");
 
 class EventDispatcher extends _EventHandler__WEBPACK_IMPORTED_MODULE_0__.EventHandler {
+    handlers = new Map();
     constructor() {
         super();
+    }
+    /**
+     *
+     * @param {String} on Event type
+     * @param {Object} handler Scope
+     */
+    addEventHandler(on, handler) {
+        let eventHandlers = this.handlers.get(on);
+        if (!eventHandlers) {
+            eventHandlers = new Set();
+            this.handlers.set(on, eventHandlers);
+        }
+        eventHandlers.add(handler);
+    }
+    /**
+     *
+     * @param {String} on Event type
+     * @param {Object} handler Scope
+     * @returns {Object[] | Object | null} Array of scopes (objects with the matching event handler). If handler not undefined, the scope that was removed will be returned (returns null if handler scope not found)
+     */
+    removeEventHandler(on, handler) {
+        if (!this.handlers.has(on)) {
+            return;
+        }
+        var handlerSet = this.handlers.get(on);
+        handlerSet.delete(handler);
+        if (handlerSet.size === 0) {
+            this.handlers.delete(on);
+        }
     }
 }
 
@@ -234,8 +1454,124 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   EventHandler: () => (/* binding */ EventHandler)
 /* harmony export */ });
+/* harmony import */ var _Engine__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../Engine */ "../../frontend-common/game-core/dist/engine/Engine.js");
+/* harmony import */ var _utils_Logger__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/Logger */ "../../frontend-common/game-core/dist/engine/utils/Logger.js");
+/* harmony import */ var _Event__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Event */ "../../frontend-common/game-core/dist/engine/event/Event.js");
+
+
+
 class EventHandler {
-    constructor() {
+    id;
+    _eventListeners = [];
+    class;
+    constructor(id = '') {
+        this.id = id;
+        this._eventListeners = [];
+    }
+    /**
+     *
+     * @param {String} type
+     * @param {function} listener
+     */
+    addEventListener(type, listener) {
+        this._eventListeners.push({ type: type, func: listener });
+    }
+    /**
+    * Removes all instances of event listeners with a matching type and function
+    * @param {String} type
+    * @param {function} listener
+    * @returns {function[]} Returns an array of the functions connected to the event listeners that were removed
+    */
+    removeEventListener(type, listener) {
+        var spliced = [], i = 0, current = null;
+        if (this._eventListeners === null) {
+            //Logger.warn("Listeners array is null object disposed " + this);
+            return;
+        }
+        for (i = 0; i < this._eventListeners.length; i = i + 1) {
+            current = this._eventListeners[i];
+            if (current.type === type) {
+                if (listener === undefined || listener === current.func) {
+                    spliced.push(this._eventListeners.splice(i, 1)[0].func);
+                    break;
+                }
+            }
+        }
+        return spliced;
+        /* if (!listener) {
+             this.listeners = this.listeners.filter(function(ltnr) {
+                 return ltnr.type !== type;
+             })
+             return;
+         }
+
+         this.listeners = this.listeners.filter(function(ltnr) {
+             return ltnr.type !== type || (ltnr.type === type && ltnr.func !== listener);
+         })*/
+    }
+    /**
+     * Removes all event listeners in the listeners array
+     */
+    removeAllEventListeners() {
+        if (this._eventListeners !== null) {
+            this._eventListeners.length = 0; //Faster than shift
+        }
+        /*while(this.listeners.length > 0) {
+            this.listeners.shift();
+        }*/
+    }
+    /**
+     *
+     * @param {module:Titan.Event} event
+     */
+    call(event) {
+        var i = 0;
+        if (!this._eventListeners) {
+            return;
+        }
+        for (i = 0; i < this._eventListeners.length; i = i + 1) {
+            var listener = this._eventListeners[i];
+            if (listener.type === event.type) {
+                if (listener.func !== undefined) {
+                    listener.func.call(this, event);
+                    _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance()._eventFunctionCalls += 1;
+                    if (this._eventListeners === null) {
+                        break;
+                    }
+                }
+                else {
+                    // cant import Utils
+                    _utils_Logger__WEBPACK_IMPORTED_MODULE_1__.Logger.warn("listener function not found for event type: " + event.type + " in handler: " + this.id + " - " + this.class);
+                }
+            }
+        }
+    }
+    audioCall(event) {
+        var i = 0;
+        if (!this._eventListeners) {
+            return;
+        }
+        for (i = 0; i < this._eventListeners.length; i = i + 1) {
+            var listener = this._eventListeners[i];
+            if (listener.type === "audioTrigger") {
+                if (listener.func !== undefined) {
+                    listener.func.call(this, event);
+                    if (this._eventListeners === null) {
+                        break;
+                    }
+                }
+                else {
+                    // cant import Utils
+                    _utils_Logger__WEBPACK_IMPORTED_MODULE_1__.Logger.warn("listener function not found for event type: " + event.type + " in handler: " + this.id + " - " + this.class);
+                }
+            }
+        }
+    }
+    dispose() {
+        var e = new _Event__WEBPACK_IMPORTED_MODULE_2__.Event("disposed");
+        e.target = this;
+        this.call(e);
+        this._eventListeners = null;
     }
 }
 
@@ -253,12 +1589,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   LoadManager: () => (/* binding */ LoadManager)
 /* harmony export */ });
-/* harmony import */ var _SynchronousLoader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SynchronousLoader */ "../../frontend-common/game-core/dist/engine/load/SynchronousLoader.js");
+/* harmony import */ var _Engine__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../Engine */ "../../frontend-common/game-core/dist/engine/Engine.js");
+/* harmony import */ var _SynchronousLoader__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SynchronousLoader */ "../../frontend-common/game-core/dist/engine/load/SynchronousLoader.js");
+
 
 class LoadManager {
     synchronusLoader;
     constructor() {
-        this.synchronusLoader = new _SynchronousLoader__WEBPACK_IMPORTED_MODULE_0__.SynchronousLoader();
+        this.synchronusLoader = new _SynchronousLoader__WEBPACK_IMPORTED_MODULE_1__.SynchronousLoader();
     }
     /**
      *
@@ -267,6 +1605,169 @@ class LoadManager {
      */
     loadConfig(url, oncomplete) {
         this.synchronusLoader.loadJSONFile(url, oncomplete);
+    }
+    /**
+     *
+     * @param {JSON} JSONObject
+     * @param {function} oncomplete
+     * @param {function} onerror
+     */
+    loadFromJSONObject(JSONObject, oncomplete, loadAudio) {
+        this.loadComponents(JSONObject.overrides, () => {
+            this.loadUi(JSONObject, JSONObject.ui, () => {
+                this.loadFonts(JSONObject.fonts, () => {
+                    this.loadAssets(JSONObject.assets, () => {
+                        this.loadComponents(JSONObject.components, () => {
+                            this.loadHTML(JSONObject.dom, () => {
+                                const loadStages = () => {
+                                    this.loadStages(JSONObject.stages, () => oncomplete && oncomplete());
+                                };
+                                if (loadAudio === true) {
+                                    this.loadAudio(JSONObject.audio, loadStages);
+                                }
+                                else {
+                                    loadStages();
+                                }
+                            });
+                        });
+                    });
+                });
+            });
+        });
+    }
+    /**
+     *
+     * @param {JSON} JSONObject
+     * @param {function} oncomplete
+     */
+    loadComponents(JSONObject, oncomplete) {
+        if (JSONObject !== undefined) {
+            var event = new Event("componentLoadStart");
+            _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.schedule(event);
+            if (JSONObject.mode === "synchronous") {
+                this.synchronusLoader.loadComponents(JSONObject.urls, oncomplete);
+            }
+            else {
+                //Logger.error("No asynchronous loader currently available");
+            }
+        }
+        else {
+            oncomplete();
+        }
+    }
+    loadUi(fullJSONObject, JSONObjectUi, oncomplete) {
+        if (JSONObjectUi !== undefined) {
+            var event = new Event("uiLoadStart");
+            _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.schedule(event);
+            if (JSONObjectUi.mode === "synchronous") {
+                this.synchronusLoader.loadUi(fullJSONObject, JSONObjectUi.urls, oncomplete);
+            }
+            else {
+                //Utils.Logger.error("No asynchronous loader currently available");
+            }
+        }
+        else {
+            oncomplete();
+        }
+    }
+    /**
+     * Uses [Font]{@link module:Titan.Font.loadFonts} to download and initialize fonts for use
+     * @param {JSON} config Config JSON object
+     * @param {function} oncomplete Callback function
+     */
+    loadFonts(config, oncomplete) {
+        const completeCallback = () => oncomplete && oncomplete();
+        if (config === undefined) {
+            completeCallback();
+        }
+        else {
+            //Font.loadFonts(config, completeCallback);
+        }
+    }
+    /**
+     *
+     * @param {JSON} JSONObject
+     * @param {function} oncomplete
+     */
+    loadAssets(JSONObject, oncomplete) {
+        if (JSONObject !== undefined) {
+            const stage = _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().stageManager.getObjectById("loadStage");
+            if (stage) {
+                var event = new Event("assetLoadStart");
+                //event.groupCount = JSONObject.urls.length;
+                _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.schedule(event);
+            }
+            if (JSONObject.mode === "synchronous") {
+                this.synchronusLoader.loadAssets(JSONObject.urls, oncomplete);
+            }
+            else {
+                //Utils.Logger.error("No asynchronous loader currently available");
+            }
+        }
+        else {
+            oncomplete();
+        }
+    }
+    /**
+     *
+     * @param {JSON} JSONObject
+     * @param {function} oncomplete
+     */
+    loadHTML(JSONObject, onComplete) {
+        var loader = this;
+        if (!JSONObject) {
+            onComplete();
+            return;
+        }
+        var event = new Event("htmlLoadStart");
+        _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.schedule(event);
+        if (JSONObject.mode === "synchronous") {
+            this.synchronusLoader.loadHTML(JSONObject.css, function () {
+                loader.synchronusLoader.loadHTML(JSONObject.html, function () {
+                    loader.synchronusLoader.loadHTML(JSONObject.js, () => onComplete && onComplete());
+                });
+            });
+        }
+        else {
+            //Utils.Logger.error("No asynchronous loader currently available");
+        }
+    }
+    /**
+     * Initialize audio controller and download audio files
+     * @param {JSON} JSONObject
+     * @param {function} oncomplete Callback function
+     */
+    loadAudio(JSONObject, oncomplete) {
+        var canvas = null, click = null, load = null, audioStore = null, audioConfig = null, loader = this;
+        var event = new Event("audioLoadStart");
+        _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.schedule(event);
+        if (JSONObject.mode === "synchronous") {
+            this.synchronusLoader.loadAudio(JSONObject, oncomplete);
+        }
+        else {
+            //Utils.Logger.error("No asynchronous loader currently available");
+        }
+    }
+    /**
+     *
+     * @param {JSON} JSONObject
+     * @param {function} oncomplete
+     */
+    loadStages(JSONObject, oncomplete) {
+        window.dispatchEvent(new window.Event('resize')); // Fix Titan DOM element not being the correct size if no HTML files are loaded from config.json.
+        if (JSONObject !== undefined) {
+            var event = new Event("stageLoadStart");
+            _Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.schedule(event);
+            if (JSONObject.mode === "synchronous") {
+                this.synchronusLoader.loadStages(JSONObject.urls, oncomplete);
+            }
+            else {
+                //Utils.Logger.error("No asynchronous loader currently available");
+            }
+        }
+        else {
+            oncomplete();
+        }
     }
 }
 
@@ -286,6 +1787,472 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 class SynchronousLoader {
     constructor() {
+    }
+}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/dist/engine/utils/Content.js"
+/*!********************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/utils/Content.js ***!
+  \********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Content: () => (/* binding */ Content)
+/* harmony export */ });
+/* harmony import */ var _game_core_export__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../game-core-export */ "../../frontend-common/game-core/dist/game-core-export.js");
+/*
+Copyright (C) 2024 S Gaming Ltd - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
+
+/**
+ * @classdesc Content
+ * @constructs Content
+ * @memberOf module:Titan
+ */
+class Content {
+    _width = 0;
+    _height = 0;
+    _scaleX = 1.0;
+    _scaleY = 1.0;
+    _viewportWidth = 800;
+    _viewportHeight = 600;
+    landscapeViewportWidth = 800;
+    landscapeViewportHeight = 600;
+    _clearColour = "#000";
+    portraitViewportWidth = 800;
+    portraitViewportHeight = 600;
+    _orientationSettings = { mode: "fixed", orientation: "landscape" };
+    _originalViewportWidth = 800;
+    _originalViewportHeight = 600;
+    fullscreen = false;
+    mobileFullScreen = false;
+    _fullscreenMode = this.FULLSCREEN_MODE_AUTO_PREFER_HEIGHT;
+    centered = false;
+    developer = false;
+    _elapsed = 0;
+    properties = {};
+    defaultLoad = "preload";
+    _debugDisplay = false;
+    _layoutPreference = "right";
+    _deviceType = "desktop";
+    renderOptions = { antialias: false, transparent: false };
+    //Check for value in local storage first
+    _displayCoins;
+    preLoadDelay;
+    preload;
+    _mainload;
+    contentVersion;
+    _displayOptions;
+    fillWindow = false;
+    get mainload() {
+        return this._mainload;
+    }
+    get FULLSCREEN_MODE_FIT_WIDTH() {
+        return "fit-width";
+    }
+    get FULLSCREEN_MODE_FIT_HEIGHT() {
+        return "fit-height";
+    }
+    get FULLSCREEN_MODE_AUTO_PREFER_WIDTH() {
+        return "auto-prefer-width";
+    }
+    get FULLSCREEN_MODE_AUTO_PREFER_HEIGHT() {
+        return "auto-prefer-height";
+    }
+    get FULLSCREEN_MODE_FIT_WIDTH_AND_HEIGHT() {
+        return "fit-width-and-height";
+    }
+    /**
+     *
+     * @param {Object} config
+    */
+    parse(config) {
+        var index = 0;
+        if (config.displayOptions !== undefined) {
+            this.displayOptions = config.displayOptions;
+        }
+        if (config.landscapeViewportWidth !== undefined) {
+            this.landscapeViewportWidth = config.landscapeViewportWidth;
+        }
+        if (config.landscapeViewportHeight !== undefined) {
+            this.landscapeViewportHeight = config.landscapeViewportHeight;
+        }
+        if (config.portraitViewportWidth !== undefined) {
+            this.portraitViewportWidth = config.portraitViewportWidth;
+        }
+        if (config.portraitViewportHeight !== undefined) {
+            this.portraitViewportHeight = config.portraitViewportHeight;
+        }
+        /*if (config.viewportWidth !== undefined) {
+            this.viewportWidth = config.viewportWidth;
+            this.originalViewportWidth = this.viewportWidth;
+        }
+        if (config.viewportHeight !== undefined) {
+            this.viewportHeight = config.viewportHeight;
+            this.originalViewportHeight = this.viewportHeight;
+        }*/
+        if (config.fillWindow !== undefined) {
+            this.fillWindow = config.fillWindow;
+        }
+        if (config.fullscreen !== undefined) {
+            this.fullscreen = config.fullscreen;
+        }
+        if (config.mobileFullScreen !== undefined) {
+            this.mobileFullScreen = config.mobileFullScreen;
+        }
+        if (config.fullscreenMode !== undefined) {
+            this.fullscreenMode = config.fullscreenMode;
+        }
+        if (config.centered !== undefined) {
+            this.centered = config.centered;
+        }
+        if (config.developer !== undefined) {
+            this.developer = config.developer;
+        }
+        if (config.clearColour !== undefined) {
+            this.clearColour = config.clearColour;
+        }
+        if (config.properties !== undefined) {
+            for (index in config.properties) {
+                this.properties[index] = config.properties[index];
+            }
+            this.displayCoins = localStorage.getItem(this.properties.gameId + "-" + "displayInCoins");
+            if (this.displayCoins !== null) {
+                this.displayCoins = this.displayCoins === "true" ? true : false;
+            }
+            else {
+                this.displayCoins = false;
+            }
+        }
+        if (config.orientationSettings !== undefined) {
+            this.orientationSettings = config.orientationSettings;
+        }
+        if (config.preLoadDelay !== undefined) {
+            this.preLoadDelay = config.preLoadDelay;
+        }
+        if (config.defaultLoad !== undefined) {
+            this.defaultLoad = config.defaultLoad;
+        }
+        if (config.preload !== undefined) {
+            this.preload = config.preload;
+        }
+        if (config.mainload !== undefined) {
+            this._mainload = config.mainload;
+        }
+        if (config.debugDisplay !== undefined) {
+            this._debugDisplay = config.debugDisplay;
+        }
+        if (config.layoutPreference !== undefined) {
+            this.layoutPreference = config.layoutPreference;
+        }
+        if (config.contentVersion !== undefined) {
+            this.contentVersion = config.contentVersion;
+        }
+        if (config.renderOptions !== undefined) {
+            const IS_MOBILE = _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Device.isMobile() || _game_core_export__WEBPACK_IMPORTED_MODULE_0__.Utils.Device.isTablet();
+            if (config.renderOptions.mobile !== undefined && IS_MOBILE === true) {
+                this.renderOptions = config.renderOptions.mobile;
+            }
+            else if (config.renderOptions.web !== undefined && IS_MOBILE === false) {
+                this.renderOptions = config.renderOptions.web;
+            }
+            else {
+                this.renderOptions = config.renderOptions;
+            }
+        }
+    }
+    /**
+     * @returns {Number}
+     */
+    get width() {
+        return this._width;
+    }
+    /**
+     *
+     * @param {Number} width
+     */
+    set width(width) {
+        this._width = width;
+    }
+    /**
+     *
+     * @param {Number} height
+     */
+    set height(height) {
+        this._height = height;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get height() {
+        return this._height;
+    }
+    /**
+     *
+     * @param {Number} scaleX
+     */
+    set scaleX(scaleX) {
+        this._scaleX = scaleX;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get scaleX() {
+        return this._scaleX;
+    }
+    /**
+     *
+     * @param {Number} scaleY
+     */
+    set scaleY(scaleY) {
+        this._scaleY = scaleY;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get scaleY() {
+        return this._scaleY;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get viewportWidth() {
+        return this._viewportWidth;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get viewportHeight() {
+        return this._viewportHeight;
+    }
+    /**
+     *
+     * @returns {boolean}
+     */
+    get debugDisplay() {
+        return this._debugDisplay;
+    }
+    /**
+     *
+     * @returns {String}
+     */
+    get deviceType() {
+        return this._deviceType;
+    }
+    /**
+     *
+     * @param {Number} viewportWidth
+     */
+    set viewportWidth(viewportWidth) {
+        this._viewportWidth = viewportWidth;
+    }
+    /**
+     *
+     * @param {Number} viewportHeight
+     */
+    set viewportHeight(viewportHeight) {
+        this._viewportHeight = viewportHeight;
+    }
+    /**
+     *
+     * @param {string} deviceType
+     */
+    set deviceType(deviceType) {
+        this._deviceType = deviceType;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get originalViewportWidth() {
+        return this._originalViewportWidth;
+    }
+    /**
+     * @param {Number} originalViewportWidth
+     */
+    set originalViewportWidth(originalViewportWidth) {
+        this._originalViewportWidth = originalViewportWidth;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get originalViewportHeight() {
+        return this._originalViewportHeight;
+    }
+    /**
+     * @param {Number} originalViewportHeight
+     */
+    set originalViewportHeight(originalViewportHeight) {
+        this._originalViewportHeight = originalViewportHeight;
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    get layoutPreference() {
+        return this._layoutPreference;
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    set layoutPreference(layoutPreference) {
+        this._layoutPreference = layoutPreference;
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    isFillWindow() {
+        return this.fillWindow;
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    isFullscreen() {
+        return this.fullscreen;
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    isMobileFullscreen() {
+        return this.mobileFullScreen;
+    }
+    /**
+     *
+     * @returns {String}
+     */
+    get fullscreenMode() {
+        return this._fullscreenMode;
+    }
+    /**
+     * @param {String} fullscreenMode
+     */
+    set fullscreenMode(fullscreenMode) {
+        this._fullscreenMode = fullscreenMode;
+    }
+    /**
+     *
+     * @returns {String}
+     */
+    get displayOptions() {
+        return this._displayOptions;
+    }
+    /**
+     * @param {String} displayOptions
+     */
+    set displayOptions(displayOptions) {
+        this._displayOptions = displayOptions;
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    isDeveloper() {
+        return this.developer;
+    }
+    /**
+     *
+     * @returns {Boolean}
+     */
+    isCentered() {
+        return this.centered;
+    }
+    /**
+     *
+     * @returns {String}
+     */
+    get clearColour() {
+        return this._clearColour;
+    }
+    /**
+     * @param {Number} clearColour
+     */
+    set clearColour(clearColour) {
+        this._clearColour = clearColour;
+    }
+    /**
+     *
+     * @param {Number} elapsed
+     */
+    set elapsed(elapsed) {
+        this._elapsed = elapsed;
+    }
+    /**
+     *
+     * @returns {Number}
+     */
+    get elapsed() {
+        return this._elapsed;
+    }
+    /**
+     *
+     * @param {String} propertyName
+     * @returns {String | Number}
+     */
+    getProperty(propertyName) {
+        if (this.properties[propertyName] !== undefined) {
+            return this.properties[propertyName];
+        }
+        else {
+            return null;
+        }
+    }
+    /**
+     * @returns {Number}
+     */
+    getContentVersion() {
+        return this.contentVersion;
+    }
+    /**
+     *
+     * @param {String} propertyName
+     * @param {String | Number} propertyValue
+     */
+    setProperty(propertyName, propertyValue) {
+        this.properties[propertyName] = propertyValue;
+    }
+    /**
+     *
+     * @returns {String}
+     */
+    get orientationSettings() {
+        return this._orientationSettings;
+    }
+    /**
+     *
+     * @returns {String}
+     */
+    set orientationSettings(orientationSettings) {
+        this._orientationSettings = orientationSettings;
+    }
+    /**
+     *  @returns {String | Number}
+     */
+    get displayCoins() {
+        return this._displayCoins;
+    }
+    /**
+     * @param {String | Number} displayCoins
+     */
+    set displayCoins(displayCoins) {
+        this._displayCoins = displayCoins;
     }
 }
 
@@ -521,18 +2488,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   Logger: () => (/* binding */ Logger)
 /* harmony export */ });
 class Logger {
-    static _instance;
+    static _instance = new Logger();
     logGeneric;
     logMessage;
     logError;
     logWarning;
     logMethod;
     constructor() {
-        this.logGeneric = true; // Boolean
-        this.logMessage = true; // Boolean
-        this.logError = true; // Boolean
-        this.logWarning = true; // Boolean
-        this.logMethod = this.LOG_METHOD_CONSOLE; // String
+        this.logGeneric = true;
+        this.logMessage = true;
+        this.logError = true;
+        this.logWarning = true;
+        this.logMethod = this.LOG_METHOD_CONSOLE;
         if (!Logger._instance) {
             Logger._instance = this;
         }
@@ -564,6 +2531,8 @@ class Logger {
         if (object.method !== undefined) {
             Logger._instance.logMethod = object.method;
         }
+        if (object.log === undefined)
+            return;
         if (object.log.generic !== undefined) {
             Logger._instance.logGeneric = object.log.generic;
         }
@@ -629,42 +2598,154 @@ class Logger {
 
 /***/ },
 
-/***/ "../../frontend-common/game-core/dist/engine/utils/Misc.js"
-/*!*****************************************************************!*\
-  !*** ../../frontend-common/game-core/dist/engine/utils/Misc.js ***!
-  \*****************************************************************/
+/***/ "../../frontend-common/game-core/dist/engine/video/pixi/PixiVideoDriver.js"
+/*!*********************************************************************************!*\
+  !*** ../../frontend-common/game-core/dist/engine/video/pixi/PixiVideoDriver.js ***!
+  \*********************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Misc: () => (/* binding */ Misc)
+/* harmony export */   PixiVideoDriver: () => (/* binding */ PixiVideoDriver)
 /* harmony export */ });
-class Misc {
-    static _instance;
+/* harmony import */ var pixi_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! pixi.js */ "../../frontend-common/game-core/node_modules/pixi.js/lib/index.mjs");
+/*
+Copyright (C) 2024 S Gaming Ltd - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
+/**
+ * @classdesc Canvas Driver
+ * @constructs CanvasDriver
+ * @extends module:Titan.VideoDriver
+ * @memberOf module:Titan
+ */
+class PixiVideoDriver {
+    previous;
+    ticker;
+    isRunning = false;
+    renderer;
+    bgRenderer;
+    updateFunc;
+    tickerCallback;
+    canvas;
     constructor() {
-        if (!Misc._instance) {
-            Misc._instance = this;
-        }
-        return Misc._instance;
+        this.previous = 0;
+        this.ticker = pixi_js__WEBPACK_IMPORTED_MODULE_0__.Ticker.shared;
+        this.isRunning = false;
     }
     /**
      *
-     * @param {String} str
-     * @param {Hashmap[]} props
-     * @returns {String}
+     * @param {Number} width
+     * @param {Number} height
+     * @param {Canvas} canvas A html canvas element
+     * @param {String} clearColour
      */
-    static substitute(str, props) {
-        var result = '';
-        if (str == null) {
-            return result;
+    initialize(width, height, clearColour, renderOptions) {
+        renderOptions = renderOptions ?? {};
+        pixi_js__WEBPACK_IMPORTED_MODULE_0__.Program.defaultFragmentPrecision = pixi_js__WEBPACK_IMPORTED_MODULE_0__.PRECISION.HIGH;
+        // pixel ratios greater that 2 on some android devices mess up
+        pixi_js__WEBPACK_IMPORTED_MODULE_0__.settings.RESOLUTION = Math.min(window.devicePixelRatio, 2);
+        pixi_js__WEBPACK_IMPORTED_MODULE_0__.Mesh.BATCHABLE_SIZE = 1000;
+        renderOptions.width = width;
+        renderOptions.height = height;
+        renderOptions.backgroundColor = clearColour;
+        this.renderer = pixi_js__WEBPACK_IMPORTED_MODULE_0__.autoDetectRenderer(renderOptions);
+        // improves text quality
+        //this.renderer.roundPixels = true;
+        pixi_js__WEBPACK_IMPORTED_MODULE_0__.settings.ROUND_PIXELS = true;
+        this.canvas = this.renderer.view;
+        this.canvas.setAttribute("id", "hyperion-canvas");
+        this.canvas.setAttribute("moz-opaque", "yes");
+        document.body.insertBefore(this.canvas, document.body.firstChild);
+        const gl = this.renderer.state.gl;
+        const BLEND_ADD = 23;
+        this.renderer.state.blendModes[BLEND_ADD] = [gl.ONE, gl.ONE];
+        // In dev builds store renderer and stage in global this for
+        // pixi devtools chrome plugin.
+        // #!if IS_DEV
+        globalThis.__PIXI_STAGE__ = this.renderer.stage;
+        globalThis.__PIXI_RENDERER__ = this.renderer;
+        // #!endif
+        //initDevtools({ stage: this.stage, renderer: this.renderer.stage });
+        return true;
+    }
+    /**
+     * @param {Object} stage
+     */
+    render(stage) {
+        if (stage.id === "backgroundStage") {
+            this.bgRenderer.render(stage);
         }
-        for (var key in props) {
-            str = str.replace("$(" + key + ")", props[key]);
+        else {
+            this.renderer.render(stage);
         }
-        result = str.replace(/\$\(\w+\)/g, "");
-        //\$\(\w+\)
-        return result;
+    }
+    /**
+     * @param {Function} updateFunc
+     */
+    startUpdateLoop(updateFunc) {
+        this.updateFunc = updateFunc;
+        this.previous = performance.now();
+        // Configure ticker for maximum performance
+        this.ticker.autoStart = true;
+        this.ticker.maxFPS = 0; // No FPS limit - run as fast as possible
+        this.ticker.minFPS = 0; // No minimum FPS constraint
+        this.ticker.speed = 1; // Normal speed
+        // Use PIXI ticker instead of requestAnimationFrame
+        this.tickerCallback = (deltaTime) => {
+            const currentTime = performance.now();
+            const elapsed = currentTime - this.previous;
+            this.updateFunc(elapsed);
+            this.previous = currentTime;
+        };
+        this.ticker.add(this.tickerCallback);
+        this.isRunning = true;
+    }
+    stopUpdateLoop() {
+        if (this.isRunning && this.tickerCallback) {
+            this.ticker.remove(this.tickerCallback);
+            this.isRunning = false;
+        }
+    }
+    /**
+     *  @param {Object} image
+     */
+    createTexture(image) {
+        return pixi_js__WEBPACK_IMPORTED_MODULE_0__.Texture.from(image);
+    }
+    /**
+     *  @param {Object} texture
+     *  @param {Object} frame
+     *  @param {Object} orig
+     *  @param {Object} trim
+     *  @param {Number} rotation
+     */
+    copyTexture(texture, frame, orig, trim, rotation) {
+        if (frame !== undefined && frame !== null) {
+            frame = new pixi_js__WEBPACK_IMPORTED_MODULE_0__.Rectangle(frame.x, frame.y, frame.width, frame.height);
+        }
+        else {
+            frame = null;
+        }
+        if (orig !== undefined && orig !== null) {
+            orig = new pixi_js__WEBPACK_IMPORTED_MODULE_0__.Rectangle(orig.x, orig.y, orig.width, orig.height);
+        }
+        else {
+            orig = null;
+        }
+        if (trim !== undefined && trim !== null) {
+            trim = new pixi_js__WEBPACK_IMPORTED_MODULE_0__.Rectangle(trim.x, trim.y, trim.width, trim.height);
+        }
+        else {
+            trim = null;
+        }
+        if (rotation === undefined || rotation === null) {
+            rotation = 0;
+        }
+        return new pixi_js__WEBPACK_IMPORTED_MODULE_0__.Texture(texture, frame, orig, trim, rotation);
     }
 }
 
@@ -680,19 +2761,17 @@ class Misc {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Engine: () => (/* reexport safe */ _engine_Engine__WEBPACK_IMPORTED_MODULE_5__.Engine),
-/* harmony export */   GameCore: () => (/* reexport safe */ _game_core__WEBPACK_IMPORTED_MODULE_3__["default"]),
-/* harmony export */   PixiDisplayObject: () => (/* reexport safe */ _engine_display_pixi_PixiDisplayObject__WEBPACK_IMPORTED_MODULE_4__.PixiDisplayObject),
+/* harmony export */   Engine: () => (/* reexport safe */ _engine_Engine__WEBPACK_IMPORTED_MODULE_4__.Engine),
+/* harmony export */   GameCore: () => (/* reexport safe */ _game_core__WEBPACK_IMPORTED_MODULE_2__["default"]),
+/* harmony export */   PixiDisplayObject: () => (/* reexport safe */ _engine_display_pixi_PixiDisplayObject__WEBPACK_IMPORTED_MODULE_3__.PixiDisplayObject),
 /* harmony export */   Utils: () => (/* binding */ Utils),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _engine_utils_Device__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./engine/utils/Device */ "../../frontend-common/game-core/dist/engine/utils/Device.js");
 /* harmony import */ var _engine_utils_Logger__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./engine/utils/Logger */ "../../frontend-common/game-core/dist/engine/utils/Logger.js");
-/* harmony import */ var _engine_utils_Misc__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./engine/utils/Misc */ "../../frontend-common/game-core/dist/engine/utils/Misc.js");
-/* harmony import */ var _game_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./game-core */ "../../frontend-common/game-core/dist/game-core.js");
-/* harmony import */ var _engine_display_pixi_PixiDisplayObject__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./engine/display/pixi/PixiDisplayObject */ "../../frontend-common/game-core/dist/engine/display/pixi/PixiDisplayObject.js");
-/* harmony import */ var _engine_Engine__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./engine/Engine */ "../../frontend-common/game-core/dist/engine/Engine.js");
-
+/* harmony import */ var _game_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./game-core */ "../../frontend-common/game-core/dist/game-core.js");
+/* harmony import */ var _engine_display_pixi_PixiDisplayObject__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./engine/display/pixi/PixiDisplayObject */ "../../frontend-common/game-core/dist/engine/display/pixi/PixiDisplayObject.js");
+/* harmony import */ var _engine_Engine__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./engine/Engine */ "../../frontend-common/game-core/dist/engine/Engine.js");
 
 
 
@@ -701,13 +2780,12 @@ __webpack_require__.r(__webpack_exports__);
 // Group them into a single Utils namespace/object export
 const Utils = {
     Device: _engine_utils_Device__WEBPACK_IMPORTED_MODULE_0__.Device,
-    Logger: _engine_utils_Logger__WEBPACK_IMPORTED_MODULE_1__.Logger,
-    Misc: _engine_utils_Misc__WEBPACK_IMPORTED_MODULE_2__.Misc,
+    Logger: _engine_utils_Logger__WEBPACK_IMPORTED_MODULE_1__.Logger
 };
 
 
 
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_game_core__WEBPACK_IMPORTED_MODULE_3__["default"]);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_game_core__WEBPACK_IMPORTED_MODULE_2__["default"]);
 
 
 /***/ },
@@ -723,9 +2801,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _engine_load_LoadManager__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./engine/load/LoadManager */ "../../frontend-common/game-core/dist/engine/load/LoadManager.js");
-/* harmony import */ var _engine_WebEngine__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./engine/WebEngine */ "../../frontend-common/game-core/dist/engine/WebEngine.js");
-/* harmony import */ var _game_core_export__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./game-core-export */ "../../frontend-common/game-core/dist/game-core-export.js");
+/* harmony import */ var _engine_Engine__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./engine/Engine */ "../../frontend-common/game-core/dist/engine/Engine.js");
+/* harmony import */ var _engine_load_LoadManager__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./engine/load/LoadManager */ "../../frontend-common/game-core/dist/engine/load/LoadManager.js");
+/* harmony import */ var _engine_WebEngine__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./engine/WebEngine */ "../../frontend-common/game-core/dist/engine/WebEngine.js");
+/* harmony import */ var _game_core_export__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./game-core-export */ "../../frontend-common/game-core/dist/game-core-export.js");
+/*
+Copyright (C) 2026 Company iGaming - All Rights Reserved.
+Unauthorized copying of this file, and/or onward distribution via any medium is strictly prohibited.
+Proprietary and confidential
+*/
+
 
 
 
@@ -766,14 +2851,14 @@ class GameCore {
             oncomplete = canvas;
             canvas = null;
         }
-        this.loadManager = new _engine_load_LoadManager__WEBPACK_IMPORTED_MODULE_0__.LoadManager();
+        this.loadManager = new _engine_load_LoadManager__WEBPACK_IMPORTED_MODULE_1__.LoadManager();
         urlVariables = GameCore.processURLVariables();
         this.stubUrlVariables(urlVariables, urlParamsToStub);
-        if (_game_core_export__WEBPACK_IMPORTED_MODULE_2__.Utils.Device.isMobile() === true) {
+        if (_game_core_export__WEBPACK_IMPORTED_MODULE_3__.Utils.Device.isMobile() === true) {
             config = configs["mobile"];
         }
-        else if (_game_core_export__WEBPACK_IMPORTED_MODULE_2__.Utils.Device.isTablet() === true) {
-            if (_game_core_export__WEBPACK_IMPORTED_MODULE_2__.Utils.Device.isIPad() === true) {
+        else if (_game_core_export__WEBPACK_IMPORTED_MODULE_3__.Utils.Device.isTablet() === true) {
+            if (_game_core_export__WEBPACK_IMPORTED_MODULE_3__.Utils.Device.isIPad() === true) {
                 config = configs["ipad"];
                 if (config === undefined) {
                     config = configs["tablet"];
@@ -787,15 +2872,15 @@ class GameCore {
             config = configs["web"];
         }
         if (config === undefined) {
-            _game_core_export__WEBPACK_IMPORTED_MODULE_2__.Utils.Logger.error("failed to locate config file for current device");
+            _game_core_export__WEBPACK_IMPORTED_MODULE_3__.Utils.Logger.error("failed to locate config file for current device");
             return;
         }
         if (typeof config === "string") {
-            config = _game_core_export__WEBPACK_IMPORTED_MODULE_2__.Utils.Misc.substitute(config, urlVariables);
+            //config = Utils.Misc.substitute(config, urlVariables);
             // use loadmanager to load config file
             this.loadManager.loadConfig(config, (configJSON) => {
                 if (configJSON.logging !== undefined) {
-                    _game_core_export__WEBPACK_IMPORTED_MODULE_2__.Utils.Logger.configure(configJSON.logging);
+                    _game_core_export__WEBPACK_IMPORTED_MODULE_3__.Utils.Logger.configure(configJSON.logging);
                 }
                 GameCore.initializeEngine(configJSON, urlVariables, classDefs, canvas, oncomplete);
             });
@@ -847,12 +2932,12 @@ class GameCore {
         // #!endif
         this.engine.initialize(config, classDefs, canvas, urlVariables, this.loadManager)
             .then(() => {
-            // this.initializeRules(this.engine.content.getProperty("rules"), () => {
-            //     Core.CheckLanguage();
-            //     Core.engine.loadFromJSONObject(Core.engine.content[Core.engine.content.defaultLoad], oncomplete);
-            // });
+            this.initializeRules(_engine_Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().content.getProperty("rules"), () => {
+                Core.CheckLanguage();
+                _engine_Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.loadFromJSONObject(_engine_Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().content[_engine_Engine__WEBPACK_IMPORTED_MODULE_0__.Engine.getInstance().content.defaultLoad], oncomplete);
+            });
         })
-            .catch((error) => _game_core_export__WEBPACK_IMPORTED_MODULE_2__.Utils.Logger.error("failed to create Engine"));
+            .catch((error) => _game_core_export__WEBPACK_IMPORTED_MODULE_3__.Utils.Logger.error("failed to create Engine" + error));
     }
     CheckLanguage() {
         // const CONTENT = this.engine.content;
@@ -932,7 +3017,7 @@ class GameCore {
      * @returns {module:Titan.WebEngine} The relevant engine for device being used
      */
     createEngine() {
-        return new _engine_WebEngine__WEBPACK_IMPORTED_MODULE_1__.WebEngine();
+        return new _engine_WebEngine__WEBPACK_IMPORTED_MODULE_2__.WebEngine();
     }
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (new GameCore());
@@ -6677,6 +8762,21 @@ module.exports = function getSideChannel() {
 
 /***/ },
 
+/***/ "../../frontend-common/game-core/node_modules/stats.js/build/stats.min.js"
+/*!********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/stats.js/build/stats.min.js ***!
+  \********************************************************************************/
+(module) {
+
+// stats.js - http://github.com/mrdoob/stats.js
+(function(f,e){ true?module.exports=e():0})(this,function(){var f=function(){function e(a){c.appendChild(a.dom);return a}function u(a){for(var d=0;d<c.children.length;d++)c.children[d].style.display=d===a?"block":"none";l=a}var l=0,c=document.createElement("div");c.style.cssText="position:fixed;top:0;left:0;cursor:pointer;opacity:0.9;z-index:10000";c.addEventListener("click",function(a){a.preventDefault();
+u(++l%c.children.length)},!1);var k=(performance||Date).now(),g=k,a=0,r=e(new f.Panel("FPS","#0ff","#002")),h=e(new f.Panel("MS","#0f0","#020"));if(self.performance&&self.performance.memory)var t=e(new f.Panel("MB","#f08","#201"));u(0);return{REVISION:16,dom:c,addPanel:e,showPanel:u,begin:function(){k=(performance||Date).now()},end:function(){a++;var c=(performance||Date).now();h.update(c-k,200);if(c>g+1E3&&(r.update(1E3*a/(c-g),100),g=c,a=0,t)){var d=performance.memory;t.update(d.usedJSHeapSize/
+1048576,d.jsHeapSizeLimit/1048576)}return c},update:function(){k=this.end()},domElement:c,setMode:u}};f.Panel=function(e,f,l){var c=Infinity,k=0,g=Math.round,a=g(window.devicePixelRatio||1),r=80*a,h=48*a,t=3*a,v=2*a,d=3*a,m=15*a,n=74*a,p=30*a,q=document.createElement("canvas");q.width=r;q.height=h;q.style.cssText="width:80px;height:48px";var b=q.getContext("2d");b.font="bold "+9*a+"px Helvetica,Arial,sans-serif";b.textBaseline="top";b.fillStyle=l;b.fillRect(0,0,r,h);b.fillStyle=f;b.fillText(e,t,v);
+b.fillRect(d,m,n,p);b.fillStyle=l;b.globalAlpha=.9;b.fillRect(d,m,n,p);return{dom:q,update:function(h,w){c=Math.min(c,h);k=Math.max(k,h);b.fillStyle=l;b.globalAlpha=1;b.fillRect(0,0,r,m);b.fillStyle=f;b.fillText(g(h)+" "+e+" ("+g(c)+"-"+g(k)+")",t,v);b.drawImage(q,d+a,m,n-a,p,d,m,n-a,p);b.fillRect(d+n-a,m,a,p);b.fillStyle=l;b.globalAlpha=.9;b.fillRect(d+n-a,m,a,g((1-h/w)*p))}}};return f});
+
+
+/***/ },
+
 /***/ "../../frontend-common/game-core/node_modules/url/url.js"
 /*!***************************************************************!*\
   !*** ../../frontend-common/game-core/node_modules/url/url.js ***!
@@ -7533,7 +9633,7 @@ class Slot extends common__WEBPACK_IMPORTED_MODULE_0__.GameCommon {
     * @param {Function} onComplete
     */
     load(loadAudio, object, oncomplete) {
-        //super.load(loadAudio, object, oncomplete);
+        super.load(loadAudio, object, oncomplete);
     }
     /**
     * @param {Object} object
@@ -7573,12 +9673,10 @@ class Slot extends common__WEBPACK_IMPORTED_MODULE_0__.GameCommon {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */   Slot: () => (/* reexport safe */ _Slot__WEBPACK_IMPORTED_MODULE_0__.Slot)
 /* harmony export */ });
 /* harmony import */ var _Slot__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Slot */ "../../frontend-common/slot/dist/Slot.js");
 
-// Group them into a single Utils namespace/object export
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_Slot__WEBPACK_IMPORTED_MODULE_0__.Slot);
 
 
 /***/ },
@@ -13306,15 +15404,15 @@ exports.ParseError = ParseError;
   \**************************************/
 (__unused_webpack_module, exports) {
 
-Object.defineProperty(exports, "__esModule", ({value:!0}));for(var r={grad:.9,turn:360,rad:360/(2*Math.PI)},t=function(r){return"string"==typeof r?r.length>0:"number"==typeof r},n=function(r,t,n){return void 0===t&&(t=0),void 0===n&&(n=Math.pow(10,t)),Math.round(n*r)/n+0},e=function(r){var t=Math.round(100*r)/100;return Math.round(255*t)===255*r?t:Math.round(1e3*r)/1e3},u=function(r,t,n){return void 0===t&&(t=0),void 0===n&&(n=1),r>n?n:r>t?r:t},o=function(r){return(r=isFinite(r)?r%360:0)<0?r+360:r},a=function(r,t){return void 0===t&&(t=0),n(r,t)%360},i=function(r){return{r:u(r.r,0,255),g:u(r.g,0,255),b:u(r.b,0,255),a:u(r.a)}},s=function(r){return{r:n(r.r),g:n(r.g),b:n(r.b),a:e(r.a)}},d=/^#([0-9a-f]{3,8})$/i,h=function(r,t){var n=r.charCodeAt(t);return(15&n)+9*(n>>6)},f=function(r,t){return h(r,t)<<4|h(r,t+1)},b=[],l=0;l<256;l++)b.push((l<16?"0":"")+l.toString(16));var c=function(r){return b[u(r,0,255)]},v=function(r){var t=r.r,n=r.g,e=r.b,u=r.a,o=Math.max(t,n,e),a=o-Math.min(t,n,e),i=a?o===t?(n-e)/a:o===n?2+(e-t)/a:4+(t-n)/a:0;return{h:60*(i<0?i+6:i),s:o?a/o*100:0,v:o/255*100,a:u}},g=function(r){var t=r.h,n=r.s,e=r.v,u=r.a;t=t/360*6,n/=100,e/=100;var o=Math.floor(t),a=e*(1-n),i=e*(1-(t-o)*n),s=e*(1-(1-t+o)*n),d=o%6,h=function(r){return Math.round(255e9*r)/1e9+0};return{r:h([e,i,a,a,s,e][d]),g:h([s,e,e,i,a,a][d]),b:h([a,a,s,e,e,i][d]),a:u}},p=function(r){return{h:o(r.h),s:u(r.s,0,100),l:u(r.l,0,100),a:u(r.a)}},m=function(r){return{h:a(r.h),s:n(r.s),l:n(r.l),a:e(r.a)}},y=function(r){return g((n=(t=r).s,{h:t.h,s:(n*=((e=t.l)<50?e:100-e)/100)>0?2*n/(e+n)*100:0,v:e+n,a:t.a}));// removed by dead control flow
+Object.defineProperty(exports, "__esModule", ({value:!0}));for(var r={grad:.9,turn:360,rad:360/(2*Math.PI)},t=function(r){return"string"==typeof r?r.length>0:"number"==typeof r},n=function(r,t,n){return void 0===t&&(t=0),void 0===n&&(n=Math.pow(10,t)),Math.round(n*r)/n+0},e=function(r){var t=Math.round(100*r)/100;return Math.round(255*t)===255*r?t:Math.round(1e3*r)/1e3},u=function(r,t,n){return void 0===t&&(t=0),void 0===n&&(n=1),r>n?n:r>t?r:t},o=function(r){return(r=isFinite(r)?r%360:0)<0?r+360:r},a=function(r,t){return void 0===t&&(t=0),n(t?r:r+1e-9,t)%360},i=function(r){return{r:u(r.r,0,255),g:u(r.g,0,255),b:u(r.b,0,255),a:u(r.a)}},s=function(r){return{r:n(r.r),g:n(r.g),b:n(r.b),a:e(r.a)}},d=/^#([0-9a-f]{3,8})$/i,h=function(r,t){var n=r.charCodeAt(t);return(15&n)+9*(n>>6)},f=function(r,t){return h(r,t)<<4|h(r,t+1)},b=[],l=0;l<256;l++)b.push((l<16?"0":"")+l.toString(16));var c=function(r){return b[u(r,0,255)]},v=function(r){var t=r.r,n=r.g,e=r.b,u=r.a,o=Math.max(t,n,e),a=o-Math.min(t,n,e),i=a?o===t?(n-e)/a:o===n?2+(e-t)/a:4+(t-n)/a:0;return{h:60*(i<0?i+6:i),s:o?a/o*100:0,v:o/255*100,a:u}},g=function(r){var t=r.h,n=r.s,e=r.v,u=r.a;t=t/360*6,n/=100,e/=100;var o=Math.floor(t),a=e*(1-n),i=e*(1-(t-o)*n),s=e*(1-(1-t+o)*n),d=o%6,h=function(r){return Math.round(255e9*r)/1e9+0};return{r:h([e,i,a,a,s,e][d]),g:h([s,e,e,i,a,a][d]),b:h([a,a,s,e,e,i][d]),a:u}},p=function(r){return{h:o(r.h),s:u(r.s,0,100),l:u(r.l,0,100),a:u(r.a)}},m=function(r){return{h:a(r.h),s:n(r.s+1e-9),l:n(r.l),a:e(r.a)}},y=function(r){return g((n=(t=r).s,{h:t.h,s:(n*=((e=t.l)<50?e:100-e)/100)>0?2*n/(e+n)*100:0,v:e+n,a:t.a}));// removed by dead control flow
  var t, n, e; },N=function(r){return{h:(t=v(r)).h,s:(u=(200-(n=t.s))*(e=t.v)/100)>0&&u<200?n*e/100/(u<=100?u:200-u)*100:0,l:u/2,a:t.a};// removed by dead control flow
- var t, n, e, u; },x=/^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,M=/^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,H=/^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,$=/^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,j={string:[[function(r){if(!d.test(r))return null;var t=r.length;return t<=5?{r:17*h(r,1),g:17*h(r,2),b:17*h(r,3),a:5===t?17*h(r,4)/255:1}:7===t||9===t?{r:f(r,1),g:f(r,3),b:f(r,5),a:9===t?f(r,7)/255:1}:null},"hex"],[function(r){var t=H.exec(r);if(t&&(t[2]!==t[4]||t[4]!==t[6]))return null;var n=t||$.exec(r);return n?i({r:Number(n[1])/(n[2]?100/255:1),g:Number(n[3])/(n[4]?100/255:1),b:Number(n[5])/(n[6]?100/255:1),a:void 0===n[7]?1:Number(n[7])/(n[8]?100:1)}):null},"rgb"],[function(t){var n=x.exec(t)||M.exec(t);if(!n)return null;var e,u,o=p({h:(e=n[1],u=n[2],void 0===u&&(u="deg"),Number(e)*(r[u.toLowerCase()]||1)),s:Number(n[3]),l:Number(n[4]),a:void 0===n[5]?1:Number(n[5])/(n[6]?100:1)});return y(o)},"hsl"]],object:[[function(r){var n=r.r,e=r.g,u=r.b,o=r.a,a=void 0===o?1:o;return t(n)&&t(e)&&t(u)?i({r:Number(n),g:Number(e),b:Number(u),a:Number(a)}):null},"rgb"],[function(r){var n=r.h,e=r.s,u=r.l,o=r.a,a=void 0===o?1:o;if(!t(n)||!t(e)||!t(u))return null;var i=p({h:Number(n),s:Number(e),l:Number(u),a:Number(a)});return y(i)},"hsl"],[function(r){var n=r.h,e=r.s,a=r.v,i=r.a,s=void 0===i?1:i;if(!t(n)||!t(e)||!t(a))return null;var d=function(r){return{h:o(r.h),s:u(r.s,0,100),v:u(r.v,0,100),a:u(r.a)}}({h:Number(n),s:Number(e),v:Number(a),a:Number(s)});return g(d)},"hsv"]]},w=function(r,t){for(var n=0;n<t.length;n++){var e=t[n][0](r);if(e)return[e,t[n][1]]}return[null,void 0]},C=function(r){return"string"==typeof r?w(r.trim(),j.string):"object"==typeof r&&null!==r?w(r,j.object):[null,void 0]},S=function(r,t,n){var e=N(r);return{h:e.h,s:u(e.s+t*(n?e.s:100),0,100),l:e.l,a:e.a}},k=function(r){return(299*r.r+587*r.g+114*r.b)/1e3/255},E=function(r,t,n){var e=N(r);return{h:e.h,s:e.s,l:u(e.l+t*(n?e.l:100),0,100),a:e.a}},F=function(){function r(r){this.parsed=C(r)[0],this.rgba=this.parsed||{r:0,g:0,b:0,a:1}}return r.prototype.isValid=function(){return null!==this.parsed},r.prototype.brightness=function(){return n(k(this.rgba),2)},r.prototype.isDark=function(){return k(this.rgba)<.5},r.prototype.isLight=function(){return k(this.rgba)>=.5},r.prototype.toHex=function(){return r=s(this.rgba),t=r.r,e=r.g,u=r.b,a=(o=r.a)<1?c(n(255*o)):"","#"+c(t)+c(e)+c(u)+a;// removed by dead control flow
+ var t, n, e, u; },x=/^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,M=/^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,H=/^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,$=/^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i,j={string:[[function(r){if(!d.test(r))return null;var t=r.length;return t<=5?{r:17*h(r,1),g:17*h(r,2),b:17*h(r,3),a:5===t?17*h(r,4)/255:1}:7===t||9===t?{r:f(r,1),g:f(r,3),b:f(r,5),a:9===t?f(r,7)/255:1}:null},"hex"],[function(r){var t=H.exec(r);if(t&&(t[2]!==t[4]||t[4]!==t[6]))return null;var n=t||$.exec(r);return n?i({r:Number(n[1])/(n[2]?100/255:1),g:Number(n[3])/(n[4]?100/255:1),b:Number(n[5])/(n[6]?100/255:1),a:void 0===n[7]?1:Number(n[7])/(n[8]?100:1)}):null},"rgb"],[function(t){var n=x.exec(t)||M.exec(t);if(!n)return null;var e,u,o=p({h:(e=n[1],u=n[2],void 0===u&&(u="deg"),Number(e)*(r[u.toLowerCase()]||1)),s:Number(n[3]),l:Number(n[4]),a:void 0===n[5]?1:Number(n[5])/(n[6]?100:1)});return y(o)},"hsl"]],object:[[function(r){var n=r.r,e=r.g,u=r.b,o=r.a,a=void 0===o?1:o;return t(n)&&t(e)&&t(u)?i({r:Number(n),g:Number(e),b:Number(u),a:Number(a)}):null},"rgb"],[function(r){var n=r.h,e=r.s,u=r.l,o=r.a,a=void 0===o?1:o;if(!t(n)||!t(e)||!t(u))return null;var i=p({h:Number(n),s:Number(e),l:Number(u),a:Number(a)});return y(i)},"hsl"],[function(r){var n=r.h,e=r.s,a=r.v,i=r.a,s=void 0===i?1:i;if(!t(n)||!t(e)||!t(a))return null;var d=function(r){return{h:o(r.h),s:u(r.s,0,100),v:u(r.v,0,100),a:u(r.a)}}({h:Number(n),s:Number(e),v:Number(a),a:Number(s)});return g(d)},"hsv"]]},w=function(r,t){for(var n=0;n<t.length;n++){var e=t[n][0](r);if(e)return[e,t[n][1]]}return[null,void 0]},C=function(r){return"string"==typeof r?w(r.trim(),j.string):"object"==typeof r&&null!==r?w(r,j.object):[null,void 0]},S=function(r,t,n){var e=N(r);return{h:e.h,s:u(e.s+t*(n?e.s:100),0,100),l:e.l,a:e.a}},k=function(r){return(299*r.r+587*r.g+114*r.b)/1e3/255},E=function(r,t,n){var e=N(r);return{h:e.h,s:e.s,l:u(e.l+t*(n?e.l:100),0,100),a:e.a}},F=function(){function r(r){this.parsed=C(r)[0],this.rgba=this.parsed||{r:0,g:0,b:0,a:1}}return r.prototype.isValid=function(){return null!==this.parsed},r.prototype.brightness=function(){return n(k(this.rgba)+1e-9,2)},r.prototype.isDark=function(){return k(this.rgba)<.5},r.prototype.isLight=function(){return k(this.rgba)>=.5},r.prototype.toHex=function(){return r=s(this.rgba),t=r.r,e=r.g,u=r.b,a=(o=r.a)<1?c(n(255*o)):"","#"+c(t)+c(e)+c(u)+a;// removed by dead control flow
  var r, t, e, u, o, a; },r.prototype.toRgb=function(){return s(this.rgba)},r.prototype.toRgbString=function(){return r=s(this.rgba),t=r.r,n=r.g,e=r.b,(u=r.a)<1?"rgba("+t+", "+n+", "+e+", "+u+")":"rgb("+t+", "+n+", "+e+")";// removed by dead control flow
  var r, t, n, e, u; },r.prototype.toHsl=function(){return m(N(this.rgba))},r.prototype.toHslString=function(){return r=m(N(this.rgba)),t=r.h,n=r.s,e=r.l,(u=r.a)<1?"hsla("+t+", "+n+"%, "+e+"%, "+u+")":"hsl("+t+", "+n+"%, "+e+"%)";// removed by dead control flow
- var r, t, n, e, u; },r.prototype.toHsv=function(){return r=v(this.rgba),{h:a(r.h),s:n(r.s),v:n(r.v),a:e(r.a)};// removed by dead control flow
+ var r, t, n, e, u; },r.prototype.toHsv=function(){return r=v(this.rgba),{h:a(r.h),s:n(r.s+1e-9),v:n(r.v),a:e(r.a)};// removed by dead control flow
  var r; },r.prototype.invert=function(){return L({r:255-(r=this.rgba).r,g:255-r.g,b:255-r.b,a:r.a});// removed by dead control flow
  var r; },r.prototype.saturate=function(r,t){return void 0===r&&(r=.1),L(S(this.rgba,r,null==t?void 0:t.relative))},r.prototype.desaturate=function(r,t){return void 0===r&&(r=.1),L(S(this.rgba,-r,null==t?void 0:t.relative))},r.prototype.grayscale=function(){return L(S(this.rgba,-1))},r.prototype.lighten=function(r,t){return void 0===r&&(r=.1),L(E(this.rgba,r,null==t?void 0:t.relative))},r.prototype.darken=function(r,t){return void 0===r&&(r=.1),L(E(this.rgba,-r,null==t?void 0:t.relative))},r.prototype.rotate=function(r){return void 0===r&&(r=15),this.hue(N(this.rgba).h+r)},r.prototype.alpha=function(r){return"number"==typeof r?L({r:(t=this.rgba).r,g:t.g,b:t.b,a:r}):e(this.rgba.a);// removed by dead control flow
- var t; },r.prototype.hue=function(r){var t=N(this.rgba);return"number"==typeof r?L({h:r,s:t.s,l:t.l,a:t.a}):a(t.h)},r.prototype.isEqual=function(r){return this.toHex()===L(r).toHex()},r}(),L=function(r){return r instanceof F?r:new F(r)},O=[];exports.Colord=F,exports.colord=L,exports.extend=function(r){r.forEach(function(r){O.indexOf(r)<0&&(r(F,j),O.push(r))})},exports.getFormat=function(r){return C(r)[1]},exports.random=function(){return new F({r:255*Math.random(),g:255*Math.random(),b:255*Math.random()})};
+ var t; },r.prototype.hue=function(r){var t=N(this.rgba);return"number"==typeof r?L({h:r,s:t.s,l:t.l,a:t.a}):a(t.h)},r.prototype.isEqual=function(r){return this.toHex()===L(r).toHex()},r}(),L=function(r){return r instanceof F?r:new F(r)},O=[];exports.Colord=F,exports.colord=L,exports.extend=function(r){r.forEach(function(r){var t="function"==typeof r?r:r.default;O.indexOf(t)<0&&(t(F,j),O.push(t))})},exports.getFormat=function(r){return C(r)[1]},exports.random=function(){return new F({r:255*Math.random(),g:255*Math.random(),b:255*Math.random()})};
 
 
 /***/ },
@@ -91060,68 +93158,14 @@ const GAME_VER = 1.0;
 const SERVER_VER = 1.1;
 const slot_1 = __webpack_require__(/*! slot */ "../../frontend-common/slot/dist/slot-export.js");
 class GameMain extends slot_1.Slot {
-    constructor() {
-        super();
-        // this.gameInterface = null;
-        // this.freespinEndGameCycleDelay = 500; // ms
-        // this.addInitializer(GameMain.prototype.initialize);
-        // this.addFormatter(GameMain.prototype.format);
+    constructor(id) {
+        super(id);
     }
     initialize() {
-        // const ENGINE = Titan.Core.engine;
-        // this.audioController = new Hyperion.AudioController();
-        // let wsURL = ENGINE.content.getProperty("wsURL");
-        // if (wsURL === null)
-        // {
-        //     Logger.error("failed to locate wsURL property in content configuration");
-        //     return;
-        // }
-        // this.gameInterface = new GAMEGameInterface(wsURL);
-        // this.gameInterface.serverInterface.setVersionNumbers(GAME_VER, SERVER_VER);
     }
     format(object) {
-        // if (object.freespinEndGameCycleDelay !== undefined) {
-        //     this.freespinEndGameCycleDelay = object.freespinEndGameCycleDelay;
-        // }
     }
     startup(loadFunc, object, loadSounds, onComplete) {
-        // Overriding Hyperion.Hyperion.startup so sounds load correctly when
-        // loadSounds is true.
-        // const ENGINE = Titan.Core.engine;
-        // let loadAudio = false;
-        // let loadDelay = ENGINE.content.getProperty("preLoadDelay")
-        // if (onComplete === undefined || onComplete === null)
-        // {
-        //     onComplete = this.loadComplete;
-        // }
-        // if (loadSounds === null || loadSounds === undefined)
-        // {
-        //     loadSounds = true;
-        // }
-        // if (loadDelay === null || loadDelay === undefined)
-        // {
-        //     loadDelay = 1;
-        // }
-        // this.processURLVariables();
-        // let timer = new Titan.Utils.Timer(loadDelay, 1);
-        // timer.addEventListener("complete", () => {
-        //     let ev = new Titan.Event.Event("preLoadFinished");
-        //     ENGINE.schedule(ev);
-        //     loadAudio = true;
-        //     if (Titan.Utils.Device.isHTML5AudioSupported() === true)
-        //     {
-        //         if (Titan.Utils.Device.isMobile() === true || Titan.Utils.Device.isTablet() === true)
-        //         {
-        //             loadAudio = loadSounds;
-        //         }
-        //     }
-        //     else
-        //     {
-        //         loadAudio = false;
-        //     }
-        //     loadFunc(loadAudio, object, onComplete);
-        // });
-        // timer.start();
     }
 }
 exports.GameMain = GameMain;
@@ -91192,8 +93236,8 @@ function setupBeforeGame(engine) {
 }
 game_core_1.default.initializeEngine(configPaths, urlVariables, classDefs, null, () => {
     setupBeforeGame(game_core_1.default.engine);
-    const game = new GameMain_1.GameMain();
-    //game.startup(game.load, GameCore.engine?.content?.mainload, true, null);
+    const game = new GameMain_1.GameMain('mainGame');
+    game.startup(game.load.bind(game), game_core_1.Engine?.getInstance().content?.mainload, true, null);
 });
 
 
@@ -91787,6 +93831,3024 @@ exports.lru = lru;
 
 /***/ },
 
+/***/ "../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/AccessibilityManager.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/AccessibilityManager.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AccessibilityManager: () => (/* binding */ AccessibilityManager)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+/* harmony import */ var _pixi_events__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/events */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/index.mjs");
+/* harmony import */ var _accessibleTarget_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./accessibleTarget.mjs */ "../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/accessibleTarget.mjs");
+
+
+
+
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.mixin(_accessibleTarget_mjs__WEBPACK_IMPORTED_MODULE_3__.accessibleTarget);
+const KEY_CODE_TAB = 9, DIV_TOUCH_SIZE = 100, DIV_TOUCH_POS_X = 0, DIV_TOUCH_POS_Y = 0, DIV_TOUCH_ZINDEX = 2, DIV_HOOK_SIZE = 1, DIV_HOOK_POS_X = -1e3, DIV_HOOK_POS_Y = -1e3, DIV_HOOK_ZINDEX = 2;
+class AccessibilityManager {
+  // 2fps
+  /**
+   * @param {PIXI.CanvasRenderer|PIXI.Renderer} renderer - A reference to the current renderer
+   */
+  constructor(renderer) {
+    this.debug = !1, this._isActive = !1, this._isMobileAccessibility = !1, this.pool = [], this.renderId = 0, this.children = [], this.androidUpdateCount = 0, this.androidUpdateFrequency = 500, this._hookDiv = null, (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.isMobile.tablet || _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.isMobile.phone) && this.createTouchHook();
+    const div = document.createElement("div");
+    div.style.width = `${DIV_TOUCH_SIZE}px`, div.style.height = `${DIV_TOUCH_SIZE}px`, div.style.position = "absolute", div.style.top = `${DIV_TOUCH_POS_X}px`, div.style.left = `${DIV_TOUCH_POS_Y}px`, div.style.zIndex = DIV_TOUCH_ZINDEX.toString(), this.div = div, this.renderer = renderer, this._onKeyDown = this._onKeyDown.bind(this), this._onMouseMove = this._onMouseMove.bind(this), globalThis.addEventListener("keydown", this._onKeyDown, !1);
+  }
+  /**
+   * Value of `true` if accessibility is currently active and accessibility layers are showing.
+   * @member {boolean}
+   * @readonly
+   */
+  get isActive() {
+    return this._isActive;
+  }
+  /**
+   * Value of `true` if accessibility is enabled for touch devices.
+   * @member {boolean}
+   * @readonly
+   */
+  get isMobileAccessibility() {
+    return this._isMobileAccessibility;
+  }
+  /**
+   * Creates the touch hooks.
+   * @private
+   */
+  createTouchHook() {
+    const hookDiv = document.createElement("button");
+    hookDiv.style.width = `${DIV_HOOK_SIZE}px`, hookDiv.style.height = `${DIV_HOOK_SIZE}px`, hookDiv.style.position = "absolute", hookDiv.style.top = `${DIV_HOOK_POS_X}px`, hookDiv.style.left = `${DIV_HOOK_POS_Y}px`, hookDiv.style.zIndex = DIV_HOOK_ZINDEX.toString(), hookDiv.style.backgroundColor = "#FF0000", hookDiv.title = "select to enable accessibility for this content", hookDiv.addEventListener("focus", () => {
+      this._isMobileAccessibility = !0, this.activate(), this.destroyTouchHook();
+    }), document.body.appendChild(hookDiv), this._hookDiv = hookDiv;
+  }
+  /**
+   * Destroys the touch hooks.
+   * @private
+   */
+  destroyTouchHook() {
+    this._hookDiv && (document.body.removeChild(this._hookDiv), this._hookDiv = null);
+  }
+  /**
+   * Activating will cause the Accessibility layer to be shown.
+   * This is called when a user presses the tab key.
+   * @private
+   */
+  activate() {
+    this._isActive || (this._isActive = !0, globalThis.document.addEventListener("mousemove", this._onMouseMove, !0), globalThis.removeEventListener("keydown", this._onKeyDown, !1), this.renderer.on("postrender", this.update, this), this.renderer.view.parentNode?.appendChild(this.div));
+  }
+  /**
+   * Deactivating will cause the Accessibility layer to be hidden.
+   * This is called when a user moves the mouse.
+   * @private
+   */
+  deactivate() {
+    !this._isActive || this._isMobileAccessibility || (this._isActive = !1, globalThis.document.removeEventListener("mousemove", this._onMouseMove, !0), globalThis.addEventListener("keydown", this._onKeyDown, !1), this.renderer.off("postrender", this.update), this.div.parentNode?.removeChild(this.div));
+  }
+  /**
+   * This recursive function will run through the scene graph and add any new accessible objects to the DOM layer.
+   * @private
+   * @param {PIXI.Container} displayObject - The DisplayObject to check.
+   */
+  updateAccessibleObjects(displayObject) {
+    if (!displayObject.visible || !displayObject.accessibleChildren)
+      return;
+    displayObject.accessible && displayObject.isInteractive() && (displayObject._accessibleActive || this.addChild(displayObject), displayObject.renderId = this.renderId);
+    const children = displayObject.children;
+    if (children)
+      for (let i = 0; i < children.length; i++)
+        this.updateAccessibleObjects(children[i]);
+  }
+  /**
+   * Before each render this function will ensure that all divs are mapped correctly to their DisplayObjects.
+   * @private
+   */
+  update() {
+    const now = performance.now();
+    if (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.isMobile.android.device && now < this.androidUpdateCount || (this.androidUpdateCount = now + this.androidUpdateFrequency, !this.renderer.renderingToScreen))
+      return;
+    this.renderer.lastObjectRendered && this.updateAccessibleObjects(this.renderer.lastObjectRendered);
+    const { x, y, width, height } = this.renderer.view.getBoundingClientRect(), { width: viewWidth, height: viewHeight, resolution } = this.renderer, sx = width / viewWidth * resolution, sy = height / viewHeight * resolution;
+    let div = this.div;
+    div.style.left = `${x}px`, div.style.top = `${y}px`, div.style.width = `${viewWidth}px`, div.style.height = `${viewHeight}px`;
+    for (let i = 0; i < this.children.length; i++) {
+      const child = this.children[i];
+      if (child.renderId !== this.renderId)
+        child._accessibleActive = !1, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.removeItems(this.children, i, 1), this.div.removeChild(child._accessibleDiv), this.pool.push(child._accessibleDiv), child._accessibleDiv = null, i--;
+      else {
+        div = child._accessibleDiv;
+        let hitArea = child.hitArea;
+        const wt = child.worldTransform;
+        child.hitArea ? (div.style.left = `${(wt.tx + hitArea.x * wt.a) * sx}px`, div.style.top = `${(wt.ty + hitArea.y * wt.d) * sy}px`, div.style.width = `${hitArea.width * wt.a * sx}px`, div.style.height = `${hitArea.height * wt.d * sy}px`) : (hitArea = child.getBounds(), this.capHitArea(hitArea), div.style.left = `${hitArea.x * sx}px`, div.style.top = `${hitArea.y * sy}px`, div.style.width = `${hitArea.width * sx}px`, div.style.height = `${hitArea.height * sy}px`, div.title !== child.accessibleTitle && child.accessibleTitle !== null && (div.title = child.accessibleTitle), div.getAttribute("aria-label") !== child.accessibleHint && child.accessibleHint !== null && div.setAttribute("aria-label", child.accessibleHint)), (child.accessibleTitle !== div.title || child.tabIndex !== div.tabIndex) && (div.title = child.accessibleTitle, div.tabIndex = child.tabIndex, this.debug && this.updateDebugHTML(div));
+      }
+    }
+    this.renderId++;
+  }
+  /**
+   * private function that will visually add the information to the
+   * accessability div
+   * @param {HTMLElement} div -
+   */
+  updateDebugHTML(div) {
+    div.innerHTML = `type: ${div.type}</br> title : ${div.title}</br> tabIndex: ${div.tabIndex}`;
+  }
+  /**
+   * Adjust the hit area based on the bounds of a display object
+   * @param {PIXI.Rectangle} hitArea - Bounds of the child
+   */
+  capHitArea(hitArea) {
+    hitArea.x < 0 && (hitArea.width += hitArea.x, hitArea.x = 0), hitArea.y < 0 && (hitArea.height += hitArea.y, hitArea.y = 0);
+    const { width: viewWidth, height: viewHeight } = this.renderer;
+    hitArea.x + hitArea.width > viewWidth && (hitArea.width = viewWidth - hitArea.x), hitArea.y + hitArea.height > viewHeight && (hitArea.height = viewHeight - hitArea.y);
+  }
+  /**
+   * Adds a DisplayObject to the accessibility manager
+   * @private
+   * @param {PIXI.DisplayObject} displayObject - The child to make accessible.
+   */
+  addChild(displayObject) {
+    let div = this.pool.pop();
+    div || (div = document.createElement("button"), div.style.width = `${DIV_TOUCH_SIZE}px`, div.style.height = `${DIV_TOUCH_SIZE}px`, div.style.backgroundColor = this.debug ? "rgba(255,255,255,0.5)" : "transparent", div.style.position = "absolute", div.style.zIndex = DIV_TOUCH_ZINDEX.toString(), div.style.borderStyle = "none", navigator.userAgent.toLowerCase().includes("chrome") ? div.setAttribute("aria-live", "off") : div.setAttribute("aria-live", "polite"), navigator.userAgent.match(/rv:.*Gecko\//) ? div.setAttribute("aria-relevant", "additions") : div.setAttribute("aria-relevant", "text"), div.addEventListener("click", this._onClick.bind(this)), div.addEventListener("focus", this._onFocus.bind(this)), div.addEventListener("focusout", this._onFocusOut.bind(this))), div.style.pointerEvents = displayObject.accessiblePointerEvents, div.type = displayObject.accessibleType, displayObject.accessibleTitle && displayObject.accessibleTitle !== null ? div.title = displayObject.accessibleTitle : (!displayObject.accessibleHint || displayObject.accessibleHint === null) && (div.title = `displayObject ${displayObject.tabIndex}`), displayObject.accessibleHint && displayObject.accessibleHint !== null && div.setAttribute("aria-label", displayObject.accessibleHint), this.debug && this.updateDebugHTML(div), displayObject._accessibleActive = !0, displayObject._accessibleDiv = div, div.displayObject = displayObject, this.children.push(displayObject), this.div.appendChild(displayObject._accessibleDiv), displayObject._accessibleDiv.tabIndex = displayObject.tabIndex;
+  }
+  /**
+   * Dispatch events with the EventSystem.
+   * @param e
+   * @param type
+   * @private
+   */
+  _dispatchEvent(e, type) {
+    const { displayObject: target } = e.target, boundry = this.renderer.events.rootBoundary, event = Object.assign(new _pixi_events__WEBPACK_IMPORTED_MODULE_2__.FederatedEvent(boundry), { target });
+    boundry.rootTarget = this.renderer.lastObjectRendered, type.forEach((type2) => boundry.dispatchEvent(event, type2));
+  }
+  /**
+   * Maps the div button press to pixi's EventSystem (click)
+   * @private
+   * @param {MouseEvent} e - The click event.
+   */
+  _onClick(e) {
+    this._dispatchEvent(e, ["click", "pointertap", "tap"]);
+  }
+  /**
+   * Maps the div focus events to pixi's EventSystem (mouseover)
+   * @private
+   * @param {FocusEvent} e - The focus event.
+   */
+  _onFocus(e) {
+    e.target.getAttribute("aria-live") || e.target.setAttribute("aria-live", "assertive"), this._dispatchEvent(e, ["mouseover"]);
+  }
+  /**
+   * Maps the div focus events to pixi's EventSystem (mouseout)
+   * @private
+   * @param {FocusEvent} e - The focusout event.
+   */
+  _onFocusOut(e) {
+    e.target.getAttribute("aria-live") || e.target.setAttribute("aria-live", "polite"), this._dispatchEvent(e, ["mouseout"]);
+  }
+  /**
+   * Is called when a key is pressed
+   * @private
+   * @param {KeyboardEvent} e - The keydown event.
+   */
+  _onKeyDown(e) {
+    e.keyCode === KEY_CODE_TAB && this.activate();
+  }
+  /**
+   * Is called when the mouse moves across the renderer element
+   * @private
+   * @param {MouseEvent} e - The mouse event.
+   */
+  _onMouseMove(e) {
+    e.movementX === 0 && e.movementY === 0 || this.deactivate();
+  }
+  /** Destroys the accessibility manager */
+  destroy() {
+    this.destroyTouchHook(), this.div = null, globalThis.document.removeEventListener("mousemove", this._onMouseMove, !0), globalThis.removeEventListener("keydown", this._onKeyDown), this.pool = null, this.children = null, this.renderer = null;
+  }
+}
+AccessibilityManager.extension = {
+  name: "accessibility",
+  type: [
+    _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.RendererPlugin,
+    _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.CanvasRendererPlugin
+  ]
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(AccessibilityManager);
+
+//# sourceMappingURL=AccessibilityManager.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/accessibleTarget.mjs"
+/*!*************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/accessibleTarget.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   accessibleTarget: () => (/* binding */ accessibleTarget)
+/* harmony export */ });
+const accessibleTarget = {
+  /**
+   *  Flag for if the object is accessible. If true AccessibilityManager will overlay a
+   *   shadow div with attributes set
+   * @member {boolean}
+   * @memberof PIXI.DisplayObject#
+   */
+  accessible: !1,
+  /**
+   * Sets the title attribute of the shadow div
+   * If accessibleTitle AND accessibleHint has not been this will default to 'displayObject [tabIndex]'
+   * @member {?string}
+   * @memberof PIXI.DisplayObject#
+   */
+  accessibleTitle: null,
+  /**
+   * Sets the aria-label attribute of the shadow div
+   * @member {string}
+   * @memberof PIXI.DisplayObject#
+   */
+  accessibleHint: null,
+  /**
+   * @member {number}
+   * @memberof PIXI.DisplayObject#
+   * @private
+   * @todo Needs docs.
+   */
+  tabIndex: 0,
+  /**
+   * @member {boolean}
+   * @memberof PIXI.DisplayObject#
+   * @todo Needs docs.
+   */
+  _accessibleActive: !1,
+  /**
+   * @member {boolean}
+   * @memberof PIXI.DisplayObject#
+   * @todo Needs docs.
+   */
+  _accessibleDiv: null,
+  /**
+   * Specify the type of div the accessible layer is. Screen readers treat the element differently
+   * depending on this type. Defaults to button.
+   * @member {string}
+   * @memberof PIXI.DisplayObject#
+   * @default 'button'
+   */
+  accessibleType: "button",
+  /**
+   * Specify the pointer-events the accessible div will use
+   * Defaults to auto.
+   * @member {string}
+   * @memberof PIXI.DisplayObject#
+   * @default 'auto'
+   */
+  accessiblePointerEvents: "auto",
+  /**
+   * Setting to false will prevent any children inside this container to
+   * be accessible. Defaults to true.
+   * @member {boolean}
+   * @memberof PIXI.DisplayObject#
+   * @default true
+   */
+  accessibleChildren: !0,
+  renderId: -1
+};
+
+//# sourceMappingURL=accessibleTarget.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/index.mjs"
+/*!**************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/index.mjs ***!
+  \**************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AccessibilityManager: () => (/* reexport safe */ _AccessibilityManager_mjs__WEBPACK_IMPORTED_MODULE_0__.AccessibilityManager),
+/* harmony export */   accessibleTarget: () => (/* reexport safe */ _accessibleTarget_mjs__WEBPACK_IMPORTED_MODULE_1__.accessibleTarget)
+/* harmony export */ });
+/* harmony import */ var _AccessibilityManager_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AccessibilityManager.mjs */ "../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/AccessibilityManager.mjs");
+/* harmony import */ var _accessibleTarget_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./accessibleTarget.mjs */ "../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/accessibleTarget.mjs");
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/app/lib/Application.mjs"
+/*!**********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/app/lib/Application.mjs ***!
+  \**********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Application: () => (/* binding */ Application)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+
+
+const _Application = class _Application2 {
+  /**
+   * @param options - The optional application and renderer parameters.
+   */
+  constructor(options) {
+    this.stage = new _pixi_display__WEBPACK_IMPORTED_MODULE_1__.Container(), options = Object.assign({
+      forceCanvas: !1
+    }, options), this.renderer = (0,_pixi_core__WEBPACK_IMPORTED_MODULE_0__.autoDetectRenderer)(options), _Application2._plugins.forEach((plugin) => {
+      plugin.init.call(this, options);
+    });
+  }
+  /** Render the current stage. */
+  render() {
+    this.renderer.render(this.stage);
+  }
+  /**
+   * Reference to the renderer's canvas element.
+   * @member {PIXI.ICanvas}
+   * @readonly
+   */
+  get view() {
+    return this.renderer?.view;
+  }
+  /**
+   * Reference to the renderer's screen rectangle. Its safe to use as `filterArea` or `hitArea` for the whole screen.
+   * @member {PIXI.Rectangle}
+   * @readonly
+   */
+  get screen() {
+    return this.renderer?.screen;
+  }
+  /**
+   * Destroy and don't use after this.
+   * @param {boolean} [removeView=false] - Automatically remove canvas from DOM.
+   * @param {object|boolean} [stageOptions] - Options parameter. A boolean will act as if all options
+   *  have been set to that value
+   * @param {boolean} [stageOptions.children=false] - if set to true, all the children will have their destroy
+   *  method called as well. 'stageOptions' will be passed on to those calls.
+   * @param {boolean} [stageOptions.texture=false] - Only used for child Sprites if stageOptions.children is set
+   *  to true. Should it destroy the texture of the child sprite
+   * @param {boolean} [stageOptions.baseTexture=false] - Only used for child Sprites if stageOptions.children is set
+   *  to true. Should it destroy the base texture of the child sprite
+   */
+  destroy(removeView, stageOptions) {
+    const plugins = _Application2._plugins.slice(0);
+    plugins.reverse(), plugins.forEach((plugin) => {
+      plugin.destroy.call(this);
+    }), this.stage.destroy(stageOptions), this.stage = null, this.renderer.destroy(removeView), this.renderer = null;
+  }
+};
+_Application._plugins = [];
+let Application = _Application;
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.handleByList(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.Application, Application._plugins);
+
+//# sourceMappingURL=Application.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/app/lib/ResizePlugin.mjs"
+/*!***********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/app/lib/ResizePlugin.mjs ***!
+  \***********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ResizePlugin: () => (/* binding */ ResizePlugin)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+class ResizePlugin {
+  /**
+   * Initialize the plugin with scope of application instance
+   * @static
+   * @private
+   * @param {object} [options] - See application options
+   */
+  static init(options) {
+    Object.defineProperty(
+      this,
+      "resizeTo",
+      /**
+       * The HTML element or window to automatically resize the
+       * renderer's view element to match width and height.
+       * @member {Window|HTMLElement}
+       * @name resizeTo
+       * @memberof PIXI.Application#
+       */
+      {
+        set(dom) {
+          globalThis.removeEventListener("resize", this.queueResize), this._resizeTo = dom, dom && (globalThis.addEventListener("resize", this.queueResize), this.resize());
+        },
+        get() {
+          return this._resizeTo;
+        }
+      }
+    ), this.queueResize = () => {
+      this._resizeTo && (this.cancelResize(), this._resizeId = requestAnimationFrame(() => this.resize()));
+    }, this.cancelResize = () => {
+      this._resizeId && (cancelAnimationFrame(this._resizeId), this._resizeId = null);
+    }, this.resize = () => {
+      if (!this._resizeTo)
+        return;
+      this.cancelResize();
+      let width, height;
+      if (this._resizeTo === globalThis.window)
+        width = globalThis.innerWidth, height = globalThis.innerHeight;
+      else {
+        const { clientWidth, clientHeight } = this._resizeTo;
+        width = clientWidth, height = clientHeight;
+      }
+      this.renderer.resize(width, height), this.render();
+    }, this._resizeId = null, this._resizeTo = null, this.resizeTo = options.resizeTo || null;
+  }
+  /**
+   * Clean up the ticker, scoped to application
+   * @static
+   * @private
+   */
+  static destroy() {
+    globalThis.removeEventListener("resize", this.queueResize), this.cancelResize(), this.cancelResize = null, this.queueResize = null, this.resizeTo = null, this.resize = null;
+  }
+}
+ResizePlugin.extension = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.Application;
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(ResizePlugin);
+
+//# sourceMappingURL=ResizePlugin.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/app/lib/index.mjs"
+/*!****************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/app/lib/index.mjs ***!
+  \****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Application: () => (/* reexport safe */ _Application_mjs__WEBPACK_IMPORTED_MODULE_0__.Application),
+/* harmony export */   ResizePlugin: () => (/* reexport safe */ _ResizePlugin_mjs__WEBPACK_IMPORTED_MODULE_1__.ResizePlugin)
+/* harmony export */ });
+/* harmony import */ var _Application_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Application.mjs */ "../../frontend-common/game-core/node_modules/@pixi/app/lib/Application.mjs");
+/* harmony import */ var _ResizePlugin_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ResizePlugin.mjs */ "../../frontend-common/game-core/node_modules/@pixi/app/lib/ResizePlugin.mjs");
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/AssetExtension.mjs"
+/*!****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/AssetExtension.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+const assetKeyMap = {
+  loader: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser,
+  resolver: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.ResolveParser,
+  cache: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.CacheParser,
+  detection: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.handle(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.Asset, (extension) => {
+  const ref = extension.ref;
+  Object.entries(assetKeyMap).filter(([key]) => !!ref[key]).forEach(([key, type]) => _pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(Object.assign(
+    ref[key],
+    // Allow the function to optionally define it's own
+    // ExtensionMetadata, the use cases here is priority for LoaderParsers
+    { extension: ref[key].extension ?? type }
+  )));
+}, (extension) => {
+  const ref = extension.ref;
+  Object.keys(assetKeyMap).filter((key) => !!ref[key]).forEach((key) => _pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.remove(ref[key]));
+});
+//# sourceMappingURL=AssetExtension.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/Assets.mjs"
+/*!********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/Assets.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Assets: () => (/* binding */ Assets),
+/* harmony export */   AssetsClass: () => (/* binding */ AssetsClass)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _BackgroundLoader_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BackgroundLoader.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/BackgroundLoader.mjs");
+/* harmony import */ var _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./cache/Cache.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/Cache.mjs");
+/* harmony import */ var _loader_Loader_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./loader/Loader.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/Loader.mjs");
+/* harmony import */ var _loader_parsers_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./loader/parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/index.mjs");
+/* harmony import */ var _resolver_Resolver_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./resolver/Resolver.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/Resolver.mjs");
+/* harmony import */ var _utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/convertToList.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs");
+/* harmony import */ var _utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/isSingleItem.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/isSingleItem.mjs");
+/* harmony import */ var _loader_parsers_textures_loadTextures_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./loader/parsers/textures/loadTextures.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadTextures.mjs");
+
+
+
+
+
+
+
+
+
+class AssetsClass {
+  constructor() {
+    this._detections = [], this._initialized = !1, this.resolver = new _resolver_Resolver_mjs__WEBPACK_IMPORTED_MODULE_5__.Resolver(), this.loader = new _loader_Loader_mjs__WEBPACK_IMPORTED_MODULE_3__.Loader(), this.cache = _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_2__.Cache, this._backgroundLoader = new _BackgroundLoader_mjs__WEBPACK_IMPORTED_MODULE_1__.BackgroundLoader(this.loader), this._backgroundLoader.active = !0, this.reset();
+  }
+  /**
+   * Best practice is to call this function before any loading commences
+   * Initiating is the best time to add any customization to the way things are loaded.
+   *
+   * you do not need to call this for the Asset class to work, only if you want to set any initial properties
+   * @param options - options to initialize the Asset manager with
+   */
+  async init(options = {}) {
+    if (this._initialized) {
+      console.warn("[Assets]AssetManager already initialized, did you load before calling this Assets.init()?");
+      return;
+    }
+    if (this._initialized = !0, options.defaultSearchParams && this.resolver.setDefaultSearchParams(options.defaultSearchParams), options.basePath && (this.resolver.basePath = options.basePath), options.bundleIdentifier && this.resolver.setBundleIdentifier(options.bundleIdentifier), options.manifest) {
+      let manifest = options.manifest;
+      typeof manifest == "string" && (manifest = await this.load(manifest)), this.resolver.addManifest(manifest);
+    }
+    const resolutionPref = options.texturePreference?.resolution ?? 1, resolution = typeof resolutionPref == "number" ? [resolutionPref] : resolutionPref, formats = await this._detectFormats({
+      preferredFormats: options.texturePreference?.format,
+      skipDetections: options.skipDetections,
+      detections: this._detections
+    });
+    this.resolver.prefer({
+      params: {
+        format: formats,
+        resolution
+      }
+    }), options.preferences && this.setPreferences(options.preferences);
+  }
+  add(aliases, srcs, data, format, loadParser) {
+    this.resolver.add(aliases, srcs, data, format, loadParser);
+  }
+  async load(urls, onProgress) {
+    this._initialized || await this.init();
+    const singleAsset = (0,_utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_7__.isSingleItem)(urls), urlArray = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_6__.convertToList)(urls).map((url) => {
+      if (typeof url != "string") {
+        const aliases = this.resolver.getAlias(url);
+        return aliases.some((alias) => !this.resolver.hasKey(alias)) && this.add(url), Array.isArray(aliases) ? aliases[0] : aliases;
+      }
+      return this.resolver.hasKey(url) || this.add({ alias: url, src: url }), url;
+    }), resolveResults = this.resolver.resolve(urlArray), out = await this._mapLoadToResolve(resolveResults, onProgress);
+    return singleAsset ? out[urlArray[0]] : out;
+  }
+  /**
+   * This adds a bundle of assets in one go so that you can load them as a group.
+   * For example you could add a bundle for each screen in you pixi app
+   * @example
+   * import { Assets } from 'pixi.js';
+   *
+   * Assets.addBundle('animals', {
+   *     bunny: 'bunny.png',
+   *     chicken: 'chicken.png',
+   *     thumper: 'thumper.png',
+   * });
+   *
+   * const assets = await Assets.loadBundle('animals');
+   * @param bundleId - the id of the bundle to add
+   * @param assets - a record of the asset or assets that will be chosen from when loading via the specified key
+   */
+  addBundle(bundleId, assets) {
+    this.resolver.addBundle(bundleId, assets);
+  }
+  /**
+   * Bundles are a way to load multiple assets at once.
+   * If a manifest has been provided to the init function then you can load a bundle, or bundles.
+   * you can also add bundles via `addBundle`
+   * @example
+   * import { Assets } from 'pixi.js';
+   *
+   * // Manifest Example
+   * const manifest = {
+   *     bundles: [
+   *         {
+   *             name: 'load-screen',
+   *             assets: [
+   *                 {
+   *                     alias: 'background',
+   *                     src: 'sunset.png',
+   *                 },
+   *                 {
+   *                     alias: 'bar',
+   *                     src: 'load-bar.{png,webp}',
+   *                 },
+   *             ],
+   *         },
+   *         {
+   *             name: 'game-screen',
+   *             assets: [
+   *                 {
+   *                     alias: 'character',
+   *                     src: 'robot.png',
+   *                 },
+   *                 {
+   *                     alias: 'enemy',
+   *                     src: 'bad-guy.png',
+   *                 },
+   *             ],
+   *         },
+   *     ]
+   * };
+   *
+   * await Assets.init({ manifest });
+   *
+   * // Load a bundle...
+   * loadScreenAssets = await Assets.loadBundle('load-screen');
+   * // Load another bundle...
+   * gameScreenAssets = await Assets.loadBundle('game-screen');
+   * @param bundleIds - the bundle id or ids to load
+   * @param onProgress - Optional function that is called when progress on asset loading is made.
+   * The function is passed a single parameter, `progress`, which represents the percentage (0.0 - 1.0)
+   * of the assets loaded. Do not use this function to detect when assets are complete and available,
+   * instead use the Promise returned by this function.
+   * @returns all the bundles assets or a hash of assets for each bundle specified
+   */
+  async loadBundle(bundleIds, onProgress) {
+    this._initialized || await this.init();
+    let singleAsset = !1;
+    typeof bundleIds == "string" && (singleAsset = !0, bundleIds = [bundleIds]);
+    const resolveResults = this.resolver.resolveBundle(bundleIds), out = {}, keys = Object.keys(resolveResults);
+    let count = 0, total = 0;
+    const _onProgress = () => {
+      onProgress?.(++count / total);
+    }, promises = keys.map((bundleId) => {
+      const resolveResult = resolveResults[bundleId];
+      return total += Object.keys(resolveResult).length, this._mapLoadToResolve(resolveResult, _onProgress).then((resolveResult2) => {
+        out[bundleId] = resolveResult2;
+      });
+    });
+    return await Promise.all(promises), singleAsset ? out[bundleIds[0]] : out;
+  }
+  /**
+   * Initiate a background load of some assets. It will passively begin to load these assets in the background.
+   * So when you actually come to loading them you will get a promise that resolves to the loaded assets immediately
+   *
+   * An example of this might be that you would background load game assets after your inital load.
+   * then when you got to actually load your game screen assets when a player goes to the game - the loading
+   * would already have stared or may even be complete, saving you having to show an interim load bar.
+   * @example
+   * import { Assets } from 'pixi.js';
+   *
+   * Assets.backgroundLoad('bunny.png');
+   *
+   * // later on in your app...
+   * await Assets.loadBundle('bunny.png'); // Will resolve quicker as loading may have completed!
+   * @param urls - the url / urls you want to background load
+   */
+  async backgroundLoad(urls) {
+    this._initialized || await this.init(), typeof urls == "string" && (urls = [urls]);
+    const resolveResults = this.resolver.resolve(urls);
+    this._backgroundLoader.add(Object.values(resolveResults));
+  }
+  /**
+   * Initiate a background of a bundle, works exactly like backgroundLoad but for bundles.
+   * this can only be used if the loader has been initiated with a manifest
+   * @example
+   * import { Assets } from 'pixi.js';
+   *
+   * await Assets.init({
+   *     manifest: {
+   *         bundles: [
+   *             {
+   *                 name: 'load-screen',
+   *                 assets: [...],
+   *             },
+   *             ...
+   *         ],
+   *     },
+   * });
+   *
+   * Assets.backgroundLoadBundle('load-screen');
+   *
+   * // Later on in your app...
+   * await Assets.loadBundle('load-screen'); // Will resolve quicker as loading may have completed!
+   * @param bundleIds - the bundleId / bundleIds you want to background load
+   */
+  async backgroundLoadBundle(bundleIds) {
+    this._initialized || await this.init(), typeof bundleIds == "string" && (bundleIds = [bundleIds]);
+    const resolveResults = this.resolver.resolveBundle(bundleIds);
+    Object.values(resolveResults).forEach((resolveResult) => {
+      this._backgroundLoader.add(Object.values(resolveResult));
+    });
+  }
+  /**
+   * Only intended for development purposes.
+   * This will wipe the resolver and caches.
+   * You will need to reinitialize the Asset
+   */
+  reset() {
+    this.resolver.reset(), this.loader.reset(), this.cache.reset(), this._initialized = !1;
+  }
+  get(keys) {
+    if (typeof keys == "string")
+      return _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_2__.Cache.get(keys);
+    const assets = {};
+    for (let i = 0; i < keys.length; i++)
+      assets[i] = _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_2__.Cache.get(keys[i]);
+    return assets;
+  }
+  /**
+   * helper function to map resolved assets back to loaded assets
+   * @param resolveResults - the resolve results from the resolver
+   * @param onProgress - the progress callback
+   */
+  async _mapLoadToResolve(resolveResults, onProgress) {
+    const resolveArray = Object.values(resolveResults), resolveKeys = Object.keys(resolveResults);
+    this._backgroundLoader.active = !1;
+    const loadedAssets = await this.loader.load(resolveArray, onProgress);
+    this._backgroundLoader.active = !0;
+    const out = {};
+    return resolveArray.forEach((resolveResult, i) => {
+      const asset = loadedAssets[resolveResult.src], keys = [resolveResult.src];
+      resolveResult.alias && keys.push(...resolveResult.alias), out[resolveKeys[i]] = asset, _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_2__.Cache.set(keys, asset);
+    }), out;
+  }
+  /**
+   * Unload an asset or assets. As the Assets class is responsible for creating the assets via the `load` function
+   * this will make sure to destroy any assets and release them from memory.
+   * Once unloaded, you will need to load the asset again.
+   *
+   * Use this to help manage assets if you find that you have a large app and you want to free up memory.
+   *
+   * - it's up to you as the developer to make sure that textures are not actively being used when you unload them,
+   * Pixi won't break but you will end up with missing assets. Not a good look for the user!
+   * @example
+   * import { Assets } from 'pixi.js';
+   *
+   * // Load a URL:
+   * const myImageTexture = await Assets.load('http://some.url.com/image.png'); // => returns a texture
+   *
+   * await Assets.unload('http://some.url.com/image.png')
+   *
+   * // myImageTexture will be destroyed now.
+   *
+   * // Unload multiple assets:
+   * const textures = await Assets.unload(['thumper', 'chicko']);
+   * @param urls - the urls to unload
+   */
+  async unload(urls) {
+    this._initialized || await this.init();
+    const urlArray = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_6__.convertToList)(urls).map((url) => typeof url != "string" ? url.src : url), resolveResults = this.resolver.resolve(urlArray);
+    await this._unloadFromResolved(resolveResults);
+  }
+  /**
+   * Bundles are a way to manage multiple assets at once.
+   * this will unload all files in a bundle.
+   *
+   * once a bundle has been unloaded, you need to load it again to have access to the assets.
+   * @example
+   * import { Assets } from 'pixi.js';
+   *
+   * Assets.addBundle({
+   *     'thumper': 'http://some.url.com/thumper.png',
+   * })
+   *
+   * const assets = await Assets.loadBundle('thumper');
+   *
+   * // Now to unload...
+   *
+   * await Assets.unloadBundle('thumper');
+   *
+   * // All assets in the assets object will now have been destroyed and purged from the cache
+   * @param bundleIds - the bundle id or ids to unload
+   */
+  async unloadBundle(bundleIds) {
+    this._initialized || await this.init(), bundleIds = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_6__.convertToList)(bundleIds);
+    const resolveResults = this.resolver.resolveBundle(bundleIds), promises = Object.keys(resolveResults).map((bundleId) => this._unloadFromResolved(resolveResults[bundleId]));
+    await Promise.all(promises);
+  }
+  async _unloadFromResolved(resolveResult) {
+    const resolveArray = Object.values(resolveResult);
+    resolveArray.forEach((resolveResult2) => {
+      _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_2__.Cache.remove(resolveResult2.src);
+    }), await this.loader.unload(resolveArray);
+  }
+  /**
+   * Detects the supported formats for the browser, and returns an array of supported formats, respecting
+   * the users preferred formats order.
+   * @param options - the options to use when detecting formats
+   * @param options.preferredFormats - the preferred formats to use
+   * @param options.skipDetections - if we should skip the detections altogether
+   * @param options.detections - the detections to use
+   * @returns - the detected formats
+   */
+  async _detectFormats(options) {
+    let formats = [];
+    options.preferredFormats && (formats = Array.isArray(options.preferredFormats) ? options.preferredFormats : [options.preferredFormats]);
+    for (const detection of options.detections)
+      options.skipDetections || await detection.test() ? formats = await detection.add(formats) : options.skipDetections || (formats = await detection.remove(formats));
+    return formats = formats.filter((format, index) => formats.indexOf(format) === index), formats;
+  }
+  /** All the detection parsers currently added to the Assets class. */
+  get detections() {
+    return this._detections;
+  }
+  /**
+   * @deprecated since 7.2.0
+   * @see {@link Assets.setPreferences}
+   */
+  get preferWorkers() {
+    return _loader_parsers_textures_loadTextures_mjs__WEBPACK_IMPORTED_MODULE_8__.loadTextures.config.preferWorkers;
+  }
+  set preferWorkers(value) {
+    _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.deprecation("7.2.0", "Assets.prefersWorkers is deprecated, use Assets.setPreferences({ preferWorkers: true }) instead."), this.setPreferences({ preferWorkers: value });
+  }
+  /**
+   * General setter for preferences. This is a helper function to set preferences on all parsers.
+   * @param preferences - the preferences to set
+   */
+  setPreferences(preferences) {
+    this.loader.parsers.forEach((parser) => {
+      parser.config && Object.keys(parser.config).filter((key) => key in preferences).forEach((key) => {
+        parser.config[key] = preferences[key];
+      });
+    });
+  }
+}
+const Assets = new AssetsClass();
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.handleByList(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser, Assets.loader.parsers).handleByList(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.ResolveParser, Assets.resolver.parsers).handleByList(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.CacheParser, Assets.cache.parsers).handleByList(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser, Assets.detections);
+
+//# sourceMappingURL=Assets.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/BackgroundLoader.mjs"
+/*!******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/BackgroundLoader.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BackgroundLoader: () => (/* binding */ BackgroundLoader)
+/* harmony export */ });
+class BackgroundLoader {
+  /**
+   * @param loader
+   * @param verbose - should the loader log to the console
+   */
+  constructor(loader, verbose = !1) {
+    this._loader = loader, this._assetList = [], this._isLoading = !1, this._maxConcurrent = 1, this.verbose = verbose;
+  }
+  /**
+   * Adds an array of assets to load.
+   * @param assetUrls - assets to load
+   */
+  add(assetUrls) {
+    assetUrls.forEach((a) => {
+      this._assetList.push(a);
+    }), this.verbose && console.log("[BackgroundLoader] assets: ", this._assetList), this._isActive && !this._isLoading && this._next();
+  }
+  /**
+   * Loads the next set of assets. Will try to load as many assets as it can at the same time.
+   *
+   * The max assets it will try to load at one time will be 4.
+   */
+  async _next() {
+    if (this._assetList.length && this._isActive) {
+      this._isLoading = !0;
+      const toLoad = [], toLoadAmount = Math.min(this._assetList.length, this._maxConcurrent);
+      for (let i = 0; i < toLoadAmount; i++)
+        toLoad.push(this._assetList.pop());
+      await this._loader.load(toLoad), this._isLoading = !1, this._next();
+    }
+  }
+  /**
+   * Activate/Deactivate the loading. If set to true then it will immediately continue to load the next asset.
+   * @returns whether the class is active
+   */
+  get active() {
+    return this._isActive;
+  }
+  set active(value) {
+    this._isActive !== value && (this._isActive = value, value && !this._isLoading && this._next());
+  }
+}
+;
+//# sourceMappingURL=BackgroundLoader.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/_virtual/checkImageBitmap.worker.mjs"
+/*!**********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/_virtual/checkImageBitmap.worker.mjs ***!
+  \**********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ WorkerInstance)
+/* harmony export */ });
+const WORKER_CODE = `(function() {
+  "use strict";
+  const WHITE_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=";
+  async function checkImageBitmap() {
+    try {
+      if (typeof createImageBitmap != "function")
+        return !1;
+      const imageBlob = await (await fetch(WHITE_PNG)).blob(), imageBitmap = await createImageBitmap(imageBlob);
+      return imageBitmap.width === 1 && imageBitmap.height === 1;
+    } catch {
+      return !1;
+    }
+  }
+  checkImageBitmap().then((result) => {
+    self.postMessage(result);
+  });
+})();
+`;
+let WORKER_URL = null;
+class WorkerInstance {
+  constructor() {
+    WORKER_URL || (WORKER_URL = URL.createObjectURL(new Blob([WORKER_CODE], { type: "application/javascript" }))), this.worker = new Worker(WORKER_URL);
+  }
+}
+WorkerInstance.revokeObjectURL = function() {
+  WORKER_URL && (URL.revokeObjectURL(WORKER_URL), WORKER_URL = null);
+};
+
+//# sourceMappingURL=checkImageBitmap.worker.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/_virtual/loadImageBitmap.worker.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/_virtual/loadImageBitmap.worker.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ WorkerInstance)
+/* harmony export */ });
+const WORKER_CODE = `(function() {
+  "use strict";
+  async function loadImageBitmap(url) {
+    const response = await fetch(url);
+    if (!response.ok)
+      throw new Error(\`[WorkerManager.loadImageBitmap] Failed to fetch \${url}: \${response.status} \${response.statusText}\`);
+    const imageBlob = await response.blob();
+    return await createImageBitmap(imageBlob);
+  }
+  self.onmessage = async (event) => {
+    try {
+      const imageBitmap = await loadImageBitmap(event.data.data[0]);
+      self.postMessage({
+        data: imageBitmap,
+        uuid: event.data.uuid,
+        id: event.data.id
+      }, [imageBitmap]);
+    } catch (e) {
+      self.postMessage({
+        error: e,
+        uuid: event.data.uuid,
+        id: event.data.id
+      });
+    }
+  };
+})();
+`;
+let WORKER_URL = null;
+class WorkerInstance {
+  constructor() {
+    WORKER_URL || (WORKER_URL = URL.createObjectURL(new Blob([WORKER_CODE], { type: "application/javascript" }))), this.worker = new Worker(WORKER_URL);
+  }
+}
+WorkerInstance.revokeObjectURL = function() {
+  WORKER_URL && (URL.revokeObjectURL(WORKER_URL), WORKER_URL = null);
+};
+
+//# sourceMappingURL=loadImageBitmap.worker.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/Cache.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/Cache.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Cache: () => (/* binding */ Cache)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/index.mjs");
+/* harmony import */ var _utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/convertToList.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs");
+
+
+
+class CacheClass {
+  constructor() {
+    this._parsers = [], this._cache = /* @__PURE__ */ new Map(), this._cacheMap = /* @__PURE__ */ new Map();
+  }
+  /** Clear all entries. */
+  reset() {
+    this._cacheMap.clear(), this._cache.clear();
+  }
+  /**
+   * Check if the key exists
+   * @param key - The key to check
+   */
+  has(key) {
+    return this._cache.has(key);
+  }
+  /**
+   * Fetch entry by key
+   * @param key - The key of the entry to get
+   */
+  get(key) {
+    const result = this._cache.get(key);
+    return result || console.warn(`[Assets] Asset id ${key} was not found in the Cache`), result;
+  }
+  /**
+   * Set a value by key or keys name
+   * @param key - The key or keys to set
+   * @param value - The value to store in the cache or from which cacheable assets will be derived.
+   */
+  set(key, value) {
+    const keys = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_2__.convertToList)(key);
+    let cacheableAssets;
+    for (let i = 0; i < this.parsers.length; i++) {
+      const parser = this.parsers[i];
+      if (parser.test(value)) {
+        cacheableAssets = parser.getCacheableAssets(keys, value);
+        break;
+      }
+    }
+    cacheableAssets || (cacheableAssets = {}, keys.forEach((key2) => {
+      cacheableAssets[key2] = value;
+    }));
+    const cacheKeys = Object.keys(cacheableAssets), cachedAssets = {
+      cacheKeys,
+      keys
+    };
+    if (keys.forEach((key2) => {
+      this._cacheMap.set(key2, cachedAssets);
+    }), cacheKeys.forEach((key2) => {
+      const val = cacheableAssets ? cacheableAssets[key2] : value;
+      this._cache.has(key2) && this._cache.get(key2) !== val && console.warn("[Cache] already has key:", key2), this._cache.set(key2, cacheableAssets[key2]);
+    }), value instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture) {
+      const texture = value;
+      keys.forEach((key2) => {
+        texture.baseTexture !== _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.EMPTY.baseTexture && _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture.addToCache(texture.baseTexture, key2), _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.addToCache(texture, key2);
+      });
+    }
+  }
+  /**
+   * Remove entry by key
+   *
+   * This function will also remove any associated alias from the cache also.
+   * @param key - The key of the entry to remove
+   */
+  remove(key) {
+    if (!this._cacheMap.has(key)) {
+      console.warn(`[Assets] Asset id ${key} was not found in the Cache`);
+      return;
+    }
+    const cacheMap = this._cacheMap.get(key);
+    cacheMap.cacheKeys.forEach((key2) => {
+      this._cache.delete(key2);
+    }), cacheMap.keys.forEach((key2) => {
+      this._cacheMap.delete(key2);
+    });
+  }
+  /** All loader parsers registered */
+  get parsers() {
+    return this._parsers;
+  }
+}
+const Cache = new CacheClass();
+
+//# sourceMappingURL=Cache.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/CacheParser.mjs"
+/*!*******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/CacheParser.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+//# sourceMappingURL=CacheParser.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/index.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/index.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Cache: () => (/* reexport safe */ _Cache_mjs__WEBPACK_IMPORTED_MODULE_0__.Cache)
+/* harmony export */ });
+/* harmony import */ var _Cache_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Cache.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/Cache.mjs");
+/* harmony import */ var _CacheParser_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CacheParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/CacheParser.mjs");
+/* harmony import */ var _parsers_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/parsers/index.mjs");
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/parsers/cacheTextureArray.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/parsers/cacheTextureArray.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   cacheTextureArray: () => (/* binding */ cacheTextureArray)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+const cacheTextureArray = {
+  extension: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.CacheParser,
+  test: (asset) => Array.isArray(asset) && asset.every((t) => t instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture),
+  getCacheableAssets: (keys, asset) => {
+    const out = {};
+    return keys.forEach((key) => {
+      asset.forEach((item, i) => {
+        out[key + (i === 0 ? "" : i + 1)] = item;
+      });
+    }), out;
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(cacheTextureArray);
+
+//# sourceMappingURL=cacheTextureArray.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/parsers/index.mjs"
+/*!*********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/parsers/index.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   cacheTextureArray: () => (/* reexport safe */ _cacheTextureArray_mjs__WEBPACK_IMPORTED_MODULE_0__.cacheTextureArray)
+/* harmony export */ });
+/* harmony import */ var _cacheTextureArray_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cacheTextureArray.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/parsers/cacheTextureArray.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/index.mjs"
+/*!******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/index.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _parsers_index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/index.mjs");
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectAvif.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectAvif.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectAvif: () => (/* binding */ detectAvif)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_testImageFormat_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/testImageFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testImageFormat.mjs");
+
+
+const detectAvif = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser,
+    priority: 1
+  },
+  test: async () => (0,_utils_testImageFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.testImageFormat)(
+    // eslint-disable-next-line max-len
+    "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A="
+  ),
+  add: async (formats) => [...formats, "avif"],
+  remove: async (formats) => formats.filter((f) => f !== "avif")
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(detectAvif);
+
+//# sourceMappingURL=detectAvif.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectDefaults.mjs"
+/*!***********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectDefaults.mjs ***!
+  \***********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectDefaults: () => (/* binding */ detectDefaults)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+const imageFormats = ["png", "jpg", "jpeg"], detectDefaults = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser,
+    priority: -1
+  },
+  test: () => Promise.resolve(!0),
+  add: async (formats) => [...formats, ...imageFormats],
+  remove: async (formats) => formats.filter((f) => !imageFormats.includes(f))
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(detectDefaults);
+
+//# sourceMappingURL=detectDefaults.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectMp4.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectMp4.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectMp4: () => (/* binding */ detectMp4)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_testVideoFormat_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/testVideoFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testVideoFormat.mjs");
+
+
+const detectMp4 = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser,
+    priority: 0
+  },
+  test: async () => (0,_utils_testVideoFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.testVideoFormat)("video/mp4"),
+  add: async (formats) => [...formats, "mp4", "m4v"],
+  remove: async (formats) => formats.filter((f) => f !== "mp4" && f !== "m4v")
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(detectMp4);
+
+//# sourceMappingURL=detectMp4.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectOgv.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectOgv.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectOgv: () => (/* binding */ detectOgv)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_testVideoFormat_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/testVideoFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testVideoFormat.mjs");
+
+
+const detectOgv = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser,
+    priority: 0
+  },
+  test: async () => (0,_utils_testVideoFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.testVideoFormat)("video/ogg"),
+  add: async (formats) => [...formats, "ogv"],
+  remove: async (formats) => formats.filter((f) => f !== "ogv")
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(detectOgv);
+
+//# sourceMappingURL=detectOgv.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebm.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebm.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectWebm: () => (/* binding */ detectWebm)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_testVideoFormat_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/testVideoFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testVideoFormat.mjs");
+
+
+const detectWebm = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser,
+    priority: 0
+  },
+  test: async () => (0,_utils_testVideoFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.testVideoFormat)("video/webm"),
+  add: async (formats) => [...formats, "webm"],
+  remove: async (formats) => formats.filter((f) => f !== "webm")
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(detectWebm);
+
+//# sourceMappingURL=detectWebm.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebp.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebp.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectWebp: () => (/* binding */ detectWebp)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_testImageFormat_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/testImageFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testImageFormat.mjs");
+
+
+const detectWebp = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser,
+    priority: 0
+  },
+  test: async () => (0,_utils_testImageFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.testImageFormat)(
+    "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA="
+  ),
+  add: async (formats) => [...formats, "webp"],
+  remove: async (formats) => formats.filter((f) => f !== "webp")
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(detectWebp);
+
+//# sourceMappingURL=detectWebp.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/index.mjs"
+/*!**************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/index.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectAvif: () => (/* reexport safe */ _detectAvif_mjs__WEBPACK_IMPORTED_MODULE_0__.detectAvif),
+/* harmony export */   detectDefaults: () => (/* reexport safe */ _detectDefaults_mjs__WEBPACK_IMPORTED_MODULE_2__.detectDefaults),
+/* harmony export */   detectMp4: () => (/* reexport safe */ _detectMp4_mjs__WEBPACK_IMPORTED_MODULE_4__.detectMp4),
+/* harmony export */   detectOgv: () => (/* reexport safe */ _detectOgv_mjs__WEBPACK_IMPORTED_MODULE_5__.detectOgv),
+/* harmony export */   detectWebm: () => (/* reexport safe */ _detectWebm_mjs__WEBPACK_IMPORTED_MODULE_3__.detectWebm),
+/* harmony export */   detectWebp: () => (/* reexport safe */ _detectWebp_mjs__WEBPACK_IMPORTED_MODULE_1__.detectWebp)
+/* harmony export */ });
+/* harmony import */ var _detectAvif_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./detectAvif.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectAvif.mjs");
+/* harmony import */ var _detectWebp_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./detectWebp.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebp.mjs");
+/* harmony import */ var _detectDefaults_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./detectDefaults.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectDefaults.mjs");
+/* harmony import */ var _detectWebm_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./detectWebm.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebm.mjs");
+/* harmony import */ var _detectMp4_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./detectMp4.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectMp4.mjs");
+/* harmony import */ var _detectOgv_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./detectOgv.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectOgv.mjs");
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testImageFormat.mjs"
+/*!**********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testImageFormat.mjs ***!
+  \**********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   testImageFormat: () => (/* binding */ testImageFormat)
+/* harmony export */ });
+async function testImageFormat(imageData) {
+  if ("Image" in globalThis)
+    return new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => {
+        resolve(!0);
+      }, image.onerror = () => {
+        resolve(!1);
+      }, image.src = imageData;
+    });
+  if ("createImageBitmap" in globalThis && "fetch" in globalThis) {
+    try {
+      const blob = await (await fetch(imageData)).blob();
+      await createImageBitmap(blob);
+    } catch {
+      return !1;
+    }
+    return !0;
+  }
+  return !1;
+}
+;
+//# sourceMappingURL=testImageFormat.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testVideoFormat.mjs"
+/*!**********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/utils/testVideoFormat.mjs ***!
+  \**********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   testVideoFormat: () => (/* binding */ testVideoFormat)
+/* harmony export */ });
+const inWorker = "WorkerGlobalScope" in globalThis && globalThis instanceof globalThis.WorkerGlobalScope;
+function testVideoFormat(mimeType) {
+  return inWorker ? !1 : document.createElement("video").canPlayType(mimeType) !== "";
+}
+;
+//# sourceMappingURL=testVideoFormat.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/index.mjs"
+/*!*******************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/index.mjs ***!
+  \*******************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Assets: () => (/* reexport safe */ _Assets_mjs__WEBPACK_IMPORTED_MODULE_1__.Assets),
+/* harmony export */   AssetsClass: () => (/* reexport safe */ _Assets_mjs__WEBPACK_IMPORTED_MODULE_1__.AssetsClass),
+/* harmony export */   Cache: () => (/* reexport safe */ _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_8__.Cache),
+/* harmony export */   LoaderParserPriority: () => (/* reexport safe */ _loader_parsers_LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_16__.LoaderParserPriority),
+/* harmony export */   cacheTextureArray: () => (/* reexport safe */ _cache_parsers_cacheTextureArray_mjs__WEBPACK_IMPORTED_MODULE_9__.cacheTextureArray),
+/* harmony export */   checkDataUrl: () => (/* reexport safe */ _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_25__.checkDataUrl),
+/* harmony export */   checkExtension: () => (/* reexport safe */ _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_26__.checkExtension),
+/* harmony export */   convertToList: () => (/* reexport safe */ _utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_27__.convertToList),
+/* harmony export */   copySearchParams: () => (/* reexport safe */ _utils_copySearchParams_mjs__WEBPACK_IMPORTED_MODULE_28__.copySearchParams),
+/* harmony export */   createStringVariations: () => (/* reexport safe */ _utils_createStringVariations_mjs__WEBPACK_IMPORTED_MODULE_29__.createStringVariations),
+/* harmony export */   createTexture: () => (/* reexport safe */ _loader_parsers_textures_utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_23__.createTexture),
+/* harmony export */   detectAvif: () => (/* reexport safe */ _detections_parsers_detectAvif_mjs__WEBPACK_IMPORTED_MODULE_10__.detectAvif),
+/* harmony export */   detectDefaults: () => (/* reexport safe */ _detections_parsers_detectDefaults_mjs__WEBPACK_IMPORTED_MODULE_12__.detectDefaults),
+/* harmony export */   detectMp4: () => (/* reexport safe */ _detections_parsers_detectMp4_mjs__WEBPACK_IMPORTED_MODULE_14__.detectMp4),
+/* harmony export */   detectOgv: () => (/* reexport safe */ _detections_parsers_detectOgv_mjs__WEBPACK_IMPORTED_MODULE_15__.detectOgv),
+/* harmony export */   detectWebm: () => (/* reexport safe */ _detections_parsers_detectWebm_mjs__WEBPACK_IMPORTED_MODULE_13__.detectWebm),
+/* harmony export */   detectWebp: () => (/* reexport safe */ _detections_parsers_detectWebp_mjs__WEBPACK_IMPORTED_MODULE_11__.detectWebp),
+/* harmony export */   getFontFamilyName: () => (/* reexport safe */ _loader_parsers_loadWebFont_mjs__WEBPACK_IMPORTED_MODULE_19__.getFontFamilyName),
+/* harmony export */   isSingleItem: () => (/* reexport safe */ _utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_30__.isSingleItem),
+/* harmony export */   loadImageBitmap: () => (/* reexport safe */ _loader_parsers_textures_loadTextures_mjs__WEBPACK_IMPORTED_MODULE_21__.loadImageBitmap),
+/* harmony export */   loadJson: () => (/* reexport safe */ _loader_parsers_loadJson_mjs__WEBPACK_IMPORTED_MODULE_17__.loadJson),
+/* harmony export */   loadSVG: () => (/* reexport safe */ _loader_parsers_textures_loadSVG_mjs__WEBPACK_IMPORTED_MODULE_20__.loadSVG),
+/* harmony export */   loadTextures: () => (/* reexport safe */ _loader_parsers_textures_loadTextures_mjs__WEBPACK_IMPORTED_MODULE_21__.loadTextures),
+/* harmony export */   loadTxt: () => (/* reexport safe */ _loader_parsers_loadTxt_mjs__WEBPACK_IMPORTED_MODULE_18__.loadTxt),
+/* harmony export */   loadVideo: () => (/* reexport safe */ _loader_parsers_textures_loadVideo_mjs__WEBPACK_IMPORTED_MODULE_22__.loadVideo),
+/* harmony export */   loadWebFont: () => (/* reexport safe */ _loader_parsers_loadWebFont_mjs__WEBPACK_IMPORTED_MODULE_19__.loadWebFont),
+/* harmony export */   resolveTextureUrl: () => (/* reexport safe */ _resolver_parsers_resolveTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_24__.resolveTextureUrl)
+/* harmony export */ });
+/* harmony import */ var _AssetExtension_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AssetExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/AssetExtension.mjs");
+/* harmony import */ var _Assets_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Assets.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/Assets.mjs");
+/* harmony import */ var _cache_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./cache/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/index.mjs");
+/* harmony import */ var _detections_index_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./detections/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/index.mjs");
+/* harmony import */ var _loader_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./loader/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/index.mjs");
+/* harmony import */ var _resolver_index_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./resolver/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/index.mjs");
+/* harmony import */ var _types_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./types.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/types.mjs");
+/* harmony import */ var _utils_index_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/index.mjs");
+/* harmony import */ var _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./cache/Cache.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/Cache.mjs");
+/* harmony import */ var _cache_parsers_cacheTextureArray_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./cache/parsers/cacheTextureArray.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/parsers/cacheTextureArray.mjs");
+/* harmony import */ var _detections_parsers_detectAvif_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./detections/parsers/detectAvif.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectAvif.mjs");
+/* harmony import */ var _detections_parsers_detectWebp_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./detections/parsers/detectWebp.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebp.mjs");
+/* harmony import */ var _detections_parsers_detectDefaults_mjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./detections/parsers/detectDefaults.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectDefaults.mjs");
+/* harmony import */ var _detections_parsers_detectWebm_mjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./detections/parsers/detectWebm.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectWebm.mjs");
+/* harmony import */ var _detections_parsers_detectMp4_mjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./detections/parsers/detectMp4.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectMp4.mjs");
+/* harmony import */ var _detections_parsers_detectOgv_mjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./detections/parsers/detectOgv.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/detections/parsers/detectOgv.mjs");
+/* harmony import */ var _loader_parsers_LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./loader/parsers/LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+/* harmony import */ var _loader_parsers_loadJson_mjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./loader/parsers/loadJson.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadJson.mjs");
+/* harmony import */ var _loader_parsers_loadTxt_mjs__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./loader/parsers/loadTxt.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadTxt.mjs");
+/* harmony import */ var _loader_parsers_loadWebFont_mjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./loader/parsers/loadWebFont.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadWebFont.mjs");
+/* harmony import */ var _loader_parsers_textures_loadSVG_mjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./loader/parsers/textures/loadSVG.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadSVG.mjs");
+/* harmony import */ var _loader_parsers_textures_loadTextures_mjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./loader/parsers/textures/loadTextures.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadTextures.mjs");
+/* harmony import */ var _loader_parsers_textures_loadVideo_mjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./loader/parsers/textures/loadVideo.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadVideo.mjs");
+/* harmony import */ var _loader_parsers_textures_utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./loader/parsers/textures/utils/createTexture.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/createTexture.mjs");
+/* harmony import */ var _resolver_parsers_resolveTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./resolver/parsers/resolveTextureUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/parsers/resolveTextureUrl.mjs");
+/* harmony import */ var _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./utils/checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./utils/checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./utils/convertToList.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs");
+/* harmony import */ var _utils_copySearchParams_mjs__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ./utils/copySearchParams.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/copySearchParams.mjs");
+/* harmony import */ var _utils_createStringVariations_mjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ./utils/createStringVariations.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/createStringVariations.mjs");
+/* harmony import */ var _utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ./utils/isSingleItem.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/isSingleItem.mjs");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/Loader.mjs"
+/*!***************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/Loader.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Loader: () => (/* binding */ Loader)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/index.mjs");
+/* harmony import */ var _utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/isSingleItem.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/isSingleItem.mjs");
+/* harmony import */ var _utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/convertToList.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs");
+
+
+
+
+class Loader {
+  constructor() {
+    this._parsers = [], this._parsersValidated = !1, this.parsers = new Proxy(this._parsers, {
+      set: (target, key, value) => (this._parsersValidated = !1, target[key] = value, !0)
+    }), this.promiseCache = {};
+  }
+  /** function used for testing */
+  reset() {
+    this._parsersValidated = !1, this.promiseCache = {};
+  }
+  /**
+   * Used internally to generate a promise for the asset to be loaded.
+   * @param url - The URL to be loaded
+   * @param data - any custom additional information relevant to the asset being loaded
+   * @returns - a promise that will resolve to an Asset for example a Texture of a JSON object
+   */
+  _getLoadPromiseAndParser(url, data) {
+    const result = {
+      promise: null,
+      parser: null
+    };
+    return result.promise = (async () => {
+      let asset = null, parser = null;
+      if (data.loadParser && (parser = this._parserHash[data.loadParser], parser || console.warn(`[Assets] specified load parser "${data.loadParser}" not found while loading ${url}`)), !parser) {
+        for (let i = 0; i < this.parsers.length; i++) {
+          const parserX = this.parsers[i];
+          if (parserX.load && parserX.test?.(url, data, this)) {
+            parser = parserX;
+            break;
+          }
+        }
+        if (!parser)
+          return console.warn(`[Assets] ${url} could not be loaded as we don't know how to parse it, ensure the correct parser has been added`), null;
+      }
+      asset = await parser.load(url, data, this), result.parser = parser;
+      for (let i = 0; i < this.parsers.length; i++) {
+        const parser2 = this.parsers[i];
+        parser2.parse && parser2.parse && await parser2.testParse?.(asset, data, this) && (asset = await parser2.parse(asset, data, this) || asset, result.parser = parser2);
+      }
+      return asset;
+    })(), result;
+  }
+  async load(assetsToLoadIn, onProgress) {
+    this._parsersValidated || this._validateParsers();
+    let count = 0;
+    const assets = {}, singleAsset = (0,_utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_2__.isSingleItem)(assetsToLoadIn), assetsToLoad = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_3__.convertToList)(assetsToLoadIn, (item) => ({
+      alias: [item],
+      src: item
+    })), total = assetsToLoad.length, promises = assetsToLoad.map(async (asset) => {
+      const url = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.toAbsolute(asset.src);
+      if (!assets[asset.src])
+        try {
+          this.promiseCache[url] || (this.promiseCache[url] = this._getLoadPromiseAndParser(url, asset)), assets[asset.src] = await this.promiseCache[url].promise, onProgress && onProgress(++count / total);
+        } catch (e) {
+          throw delete this.promiseCache[url], delete assets[asset.src], new Error(`[Loader.load] Failed to load ${url}.
+${e}`);
+        }
+    });
+    return await Promise.all(promises), singleAsset ? assets[assetsToLoad[0].src] : assets;
+  }
+  /**
+   * Unloads one or more assets. Any unloaded assets will be destroyed, freeing up memory for your app.
+   * The parser that created the asset, will be the one that unloads it.
+   * @example
+   * // Single asset:
+   * const asset = await Loader.load('cool.png');
+   *
+   * await Loader.unload('cool.png');
+   *
+   * console.log(asset.destroyed); // true
+   * @param assetsToUnloadIn - urls that you want to unload, or a single one!
+   */
+  async unload(assetsToUnloadIn) {
+    const promises = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_3__.convertToList)(assetsToUnloadIn, (item) => ({
+      alias: [item],
+      src: item
+    })).map(async (asset) => {
+      const url = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.toAbsolute(asset.src), loadPromise = this.promiseCache[url];
+      if (loadPromise) {
+        const loadedAsset = await loadPromise.promise;
+        delete this.promiseCache[url], loadPromise.parser?.unload?.(loadedAsset, asset, this);
+      }
+    });
+    await Promise.all(promises);
+  }
+  /** validates our parsers, right now it only checks for name conflicts but we can add more here as required! */
+  _validateParsers() {
+    this._parsersValidated = !0, this._parserHash = this._parsers.filter((parser) => parser.name).reduce((hash, parser) => (hash[parser.name] && console.warn(`[Assets] loadParser name conflict "${parser.name}"`), { ...hash, [parser.name]: parser }), {});
+  }
+}
+;
+//# sourceMappingURL=Loader.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/index.mjs"
+/*!**************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/index.mjs ***!
+  \**************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _parsers_index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/index.mjs");
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   LoaderParserPriority: () => (/* binding */ LoaderParserPriority)
+/* harmony export */ });
+var LoaderParserPriority = /* @__PURE__ */ ((LoaderParserPriority2) => (LoaderParserPriority2[LoaderParserPriority2.Low = 0] = "Low", LoaderParserPriority2[LoaderParserPriority2.Normal = 1] = "Normal", LoaderParserPriority2[LoaderParserPriority2.High = 2] = "High", LoaderParserPriority2))(LoaderParserPriority || {});
+
+//# sourceMappingURL=LoaderParser.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/WorkerManager.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/WorkerManager.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   WorkerManager: () => (/* binding */ WorkerManager)
+/* harmony export */ });
+/* harmony import */ var _virtual_checkImageBitmap_worker_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../_virtual/checkImageBitmap.worker.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/_virtual/checkImageBitmap.worker.mjs");
+/* harmony import */ var _virtual_loadImageBitmap_worker_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../_virtual/loadImageBitmap.worker.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/_virtual/loadImageBitmap.worker.mjs");
+
+
+let UUID = 0, MAX_WORKERS;
+class WorkerManagerClass {
+  constructor() {
+    this._initialized = !1, this._createdWorkers = 0, this.workerPool = [], this.queue = [], this.resolveHash = {};
+  }
+  isImageBitmapSupported() {
+    return this._isImageBitmapSupported !== void 0 ? this._isImageBitmapSupported : (this._isImageBitmapSupported = new Promise((resolve) => {
+      const { worker } = new _virtual_checkImageBitmap_worker_mjs__WEBPACK_IMPORTED_MODULE_0__["default"]();
+      worker.addEventListener("message", (event) => {
+        worker.terminate(), _virtual_checkImageBitmap_worker_mjs__WEBPACK_IMPORTED_MODULE_0__["default"].revokeObjectURL(), resolve(event.data);
+      });
+    }), this._isImageBitmapSupported);
+  }
+  loadImageBitmap(src) {
+    return this._run("loadImageBitmap", [src]);
+  }
+  async _initWorkers() {
+    this._initialized || (this._initialized = !0);
+  }
+  getWorker() {
+    MAX_WORKERS === void 0 && (MAX_WORKERS = navigator.hardwareConcurrency || 4);
+    let worker = this.workerPool.pop();
+    return !worker && this._createdWorkers < MAX_WORKERS && (this._createdWorkers++, worker = new _virtual_loadImageBitmap_worker_mjs__WEBPACK_IMPORTED_MODULE_1__["default"]().worker, worker.addEventListener("message", (event) => {
+      this.complete(event.data), this.returnWorker(event.target), this.next();
+    })), worker;
+  }
+  returnWorker(worker) {
+    this.workerPool.push(worker);
+  }
+  complete(data) {
+    data.error !== void 0 ? this.resolveHash[data.uuid].reject(data.error) : this.resolveHash[data.uuid].resolve(data.data), this.resolveHash[data.uuid] = null;
+  }
+  async _run(id, args) {
+    await this._initWorkers();
+    const promise = new Promise((resolve, reject) => {
+      this.queue.push({ id, arguments: args, resolve, reject });
+    });
+    return this.next(), promise;
+  }
+  next() {
+    if (!this.queue.length)
+      return;
+    const worker = this.getWorker();
+    if (!worker)
+      return;
+    const toDo = this.queue.pop(), id = toDo.id;
+    this.resolveHash[UUID] = { resolve: toDo.resolve, reject: toDo.reject }, worker.postMessage({
+      data: toDo.arguments,
+      uuid: UUID++,
+      id
+    });
+  }
+}
+const WorkerManager = new WorkerManagerClass();
+
+//# sourceMappingURL=WorkerManager.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/index.mjs"
+/*!**********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/index.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   LoaderParserPriority: () => (/* reexport safe */ _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_0__.LoaderParserPriority),
+/* harmony export */   getFontFamilyName: () => (/* reexport safe */ _loadWebFont_mjs__WEBPACK_IMPORTED_MODULE_3__.getFontFamilyName),
+/* harmony export */   loadJson: () => (/* reexport safe */ _loadJson_mjs__WEBPACK_IMPORTED_MODULE_1__.loadJson),
+/* harmony export */   loadTxt: () => (/* reexport safe */ _loadTxt_mjs__WEBPACK_IMPORTED_MODULE_2__.loadTxt),
+/* harmony export */   loadWebFont: () => (/* reexport safe */ _loadWebFont_mjs__WEBPACK_IMPORTED_MODULE_3__.loadWebFont)
+/* harmony export */ });
+/* harmony import */ var _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+/* harmony import */ var _loadJson_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./loadJson.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadJson.mjs");
+/* harmony import */ var _loadTxt_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./loadTxt.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadTxt.mjs");
+/* harmony import */ var _loadWebFont_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./loadWebFont.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadWebFont.mjs");
+/* harmony import */ var _textures_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./textures/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/index.mjs");
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadJson.mjs"
+/*!*************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadJson.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadJson: () => (/* binding */ loadJson)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+
+
+
+
+const validJSONExtension = ".json", validJSONMIME = "application/json", loadJson = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser,
+    priority: _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__.LoaderParserPriority.Low
+  },
+  name: "loadJson",
+  test(url) {
+    return (0,_utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__.checkDataUrl)(url, validJSONMIME) || (0,_utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__.checkExtension)(url, validJSONExtension);
+  },
+  async load(url) {
+    return await (await _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.fetch(url)).json();
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(loadJson);
+
+//# sourceMappingURL=loadJson.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadTxt.mjs"
+/*!************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadTxt.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadTxt: () => (/* binding */ loadTxt)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+
+
+
+
+const validTXTExtension = ".txt", validTXTMIME = "text/plain", loadTxt = {
+  name: "loadTxt",
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser,
+    priority: _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__.LoaderParserPriority.Low
+  },
+  test(url) {
+    return (0,_utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__.checkDataUrl)(url, validTXTMIME) || (0,_utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__.checkExtension)(url, validTXTExtension);
+  },
+  async load(url) {
+    return await (await _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.fetch(url)).text();
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(loadTxt);
+
+//# sourceMappingURL=loadTxt.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadWebFont.mjs"
+/*!****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/loadWebFont.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getFontFamilyName: () => (/* binding */ getFontFamilyName),
+/* harmony export */   loadWebFont: () => (/* binding */ loadWebFont)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+
+
+
+
+const validWeights = [
+  "normal",
+  "bold",
+  "100",
+  "200",
+  "300",
+  "400",
+  "500",
+  "600",
+  "700",
+  "800",
+  "900"
+], validFontExtensions = [".ttf", ".otf", ".woff", ".woff2"], validFontMIMEs = [
+  "font/ttf",
+  "font/otf",
+  "font/woff",
+  "font/woff2"
+], CSS_IDENT_TOKEN_REGEX = /^(--|-?[A-Z_])[0-9A-Z_-]*$/i;
+function getFontFamilyName(url) {
+  const ext = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.extname(url), nameTokens = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.basename(url, ext).replace(/(-|_)/g, " ").toLowerCase().split(" ").map((word) => word.charAt(0).toUpperCase() + word.slice(1));
+  let valid = nameTokens.length > 0;
+  for (const token of nameTokens)
+    if (!token.match(CSS_IDENT_TOKEN_REGEX)) {
+      valid = !1;
+      break;
+    }
+  let fontFamilyName = nameTokens.join(" ");
+  return valid || (fontFamilyName = `"${fontFamilyName.replace(/[\\"]/g, "\\$&")}"`), fontFamilyName;
+}
+const validURICharactersRegex = /^[0-9A-Za-z%:/?#\[\]@!\$&'()\*\+,;=\-._~]*$/;
+function encodeURIWhenNeeded(uri) {
+  return validURICharactersRegex.test(uri) ? uri : encodeURI(uri);
+}
+const loadWebFont = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser,
+    priority: _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__.LoaderParserPriority.Low
+  },
+  name: "loadWebFont",
+  test(url) {
+    return (0,_utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__.checkDataUrl)(url, validFontMIMEs) || (0,_utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__.checkExtension)(url, validFontExtensions);
+  },
+  async load(url, options) {
+    const fonts = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.getFontFaceSet();
+    if (fonts) {
+      const fontFaces = [], name = options.data?.family ?? getFontFamilyName(url), weights = options.data?.weights?.filter((weight) => validWeights.includes(weight)) ?? ["normal"], data = options.data ?? {};
+      for (let i = 0; i < weights.length; i++) {
+        const weight = weights[i], font = new FontFace(name, `url(${encodeURIWhenNeeded(url)})`, {
+          ...data,
+          weight
+        });
+        await font.load(), fonts.add(font), fontFaces.push(font);
+      }
+      return fontFaces.length === 1 ? fontFaces[0] : fontFaces;
+    }
+    return console.warn("[loadWebFont] FontFace API is not supported. Skipping loading font"), null;
+  },
+  unload(font) {
+    (Array.isArray(font) ? font : [font]).forEach((t) => _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.getFontFaceSet().delete(t));
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(loadWebFont);
+
+//# sourceMappingURL=loadWebFont.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/index.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/index.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadImageBitmap: () => (/* reexport safe */ _loadTextures_mjs__WEBPACK_IMPORTED_MODULE_1__.loadImageBitmap),
+/* harmony export */   loadSVG: () => (/* reexport safe */ _loadSVG_mjs__WEBPACK_IMPORTED_MODULE_0__.loadSVG),
+/* harmony export */   loadTextures: () => (/* reexport safe */ _loadTextures_mjs__WEBPACK_IMPORTED_MODULE_1__.loadTextures),
+/* harmony export */   loadVideo: () => (/* reexport safe */ _loadVideo_mjs__WEBPACK_IMPORTED_MODULE_2__.loadVideo)
+/* harmony export */ });
+/* harmony import */ var _loadSVG_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./loadSVG.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadSVG.mjs");
+/* harmony import */ var _loadTextures_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./loadTextures.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadTextures.mjs");
+/* harmony import */ var _loadVideo_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./loadVideo.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadVideo.mjs");
+/* harmony import */ var _utils_index_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/index.mjs");
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadSVG.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadSVG.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadSVG: () => (/* binding */ loadSVG)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+/* harmony import */ var _loadTextures_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./loadTextures.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadTextures.mjs");
+/* harmony import */ var _utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./utils/createTexture.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/createTexture.mjs");
+
+
+
+
+
+
+const validSVGExtension = ".svg", validSVGMIME = "image/svg+xml", loadSVG = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser,
+    priority: _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__.LoaderParserPriority.High
+  },
+  name: "loadSVG",
+  test(url) {
+    return (0,_utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__.checkDataUrl)(url, validSVGMIME) || (0,_utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__.checkExtension)(url, validSVGExtension);
+  },
+  async testParse(data) {
+    return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.SVGResource.test(data);
+  },
+  async parse(asset, data, loader) {
+    const src = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.SVGResource(asset, data?.data?.resourceOptions);
+    await src.load();
+    const base = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture(src, {
+      resolution: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.getResolutionOfUrl(asset),
+      ...data?.data
+    });
+    return base.resource.src = data.src, (0,_utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_5__.createTexture)(base, loader, data.src);
+  },
+  async load(url, _options) {
+    return (await _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.fetch(url)).text();
+  },
+  unload: _loadTextures_mjs__WEBPACK_IMPORTED_MODULE_4__.loadTextures.unload
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(loadSVG);
+
+//# sourceMappingURL=loadSVG.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadTextures.mjs"
+/*!**************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadTextures.mjs ***!
+  \**************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadImageBitmap: () => (/* binding */ loadImageBitmap),
+/* harmony export */   loadTextures: () => (/* binding */ loadTextures)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+/* harmony import */ var _WorkerManager_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../WorkerManager.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/WorkerManager.mjs");
+/* harmony import */ var _utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./utils/createTexture.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/createTexture.mjs");
+
+
+
+
+
+
+const validImageExtensions = [".jpeg", ".jpg", ".png", ".webp", ".avif"], validImageMIMEs = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif"
+];
+async function loadImageBitmap(url) {
+  const response = await _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.fetch(url);
+  if (!response.ok)
+    throw new Error(`[loadImageBitmap] Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+  const imageBlob = await response.blob();
+  return await createImageBitmap(imageBlob);
+}
+const loadTextures = {
+  name: "loadTextures",
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser,
+    priority: _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__.LoaderParserPriority.High
+  },
+  config: {
+    preferWorkers: !0,
+    preferCreateImageBitmap: !0,
+    crossOrigin: "anonymous"
+  },
+  test(url) {
+    return (0,_utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__.checkDataUrl)(url, validImageMIMEs) || (0,_utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__.checkExtension)(url, validImageExtensions);
+  },
+  async load(url, asset, loader) {
+    const useImageBitmap = globalThis.createImageBitmap && this.config.preferCreateImageBitmap;
+    let src;
+    useImageBitmap ? this.config.preferWorkers && await _WorkerManager_mjs__WEBPACK_IMPORTED_MODULE_4__.WorkerManager.isImageBitmapSupported() ? src = await _WorkerManager_mjs__WEBPACK_IMPORTED_MODULE_4__.WorkerManager.loadImageBitmap(url) : src = await loadImageBitmap(url) : src = await new Promise((resolve, reject) => {
+      const src2 = new Image();
+      src2.crossOrigin = this.config.crossOrigin, src2.src = url, src2.complete ? resolve(src2) : (src2.onload = () => resolve(src2), src2.onerror = (e) => reject(e));
+    });
+    const options = { ...asset.data };
+    options.resolution ?? (options.resolution = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.getResolutionOfUrl(url)), useImageBitmap && options.resourceOptions?.ownsImageBitmap === void 0 && (options.resourceOptions = { ...options.resourceOptions }, options.resourceOptions.ownsImageBitmap = !0);
+    const base = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture(src, options);
+    return base.resource.src = url, (0,_utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_5__.createTexture)(base, loader, url);
+  },
+  unload(texture) {
+    texture.destroy(!0);
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(loadTextures);
+
+//# sourceMappingURL=loadTextures.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadVideo.mjs"
+/*!***********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadVideo.mjs ***!
+  \***********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadVideo: () => (/* binding */ loadVideo)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../LoaderParser.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/LoaderParser.mjs");
+/* harmony import */ var _utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils/createTexture.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/createTexture.mjs");
+
+
+
+
+
+const validVideoExtensions = [".mp4", ".m4v", ".webm", ".ogv"], validVideoMIMEs = [
+  "video/mp4",
+  "video/webm",
+  "video/ogg"
+], loadVideo = {
+  name: "loadVideo",
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.LoadParser,
+    priority: _LoaderParser_mjs__WEBPACK_IMPORTED_MODULE_3__.LoaderParserPriority.High
+  },
+  config: {
+    defaultAutoPlay: !0,
+    defaultUpdateFPS: 0,
+    defaultLoop: !1,
+    defaultMuted: !1,
+    defaultPlaysinline: !0
+  },
+  test(url) {
+    return (0,_utils_checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_1__.checkDataUrl)(url, validVideoMIMEs) || (0,_utils_checkExtension_mjs__WEBPACK_IMPORTED_MODULE_2__.checkExtension)(url, validVideoExtensions);
+  },
+  async load(url, loadAsset, loader) {
+    let texture;
+    const blob = await (await _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.fetch(url)).blob(), blobURL = URL.createObjectURL(blob);
+    try {
+      const options = {
+        autoPlay: this.config.defaultAutoPlay,
+        updateFPS: this.config.defaultUpdateFPS,
+        loop: this.config.defaultLoop,
+        muted: this.config.defaultMuted,
+        playsinline: this.config.defaultPlaysinline,
+        ...loadAsset?.data?.resourceOptions,
+        autoLoad: !0
+      }, src = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.VideoResource(blobURL, options);
+      await src.load();
+      const base = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture(src, {
+        alphaMode: await _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.detectVideoAlphaMode(),
+        resolution: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.getResolutionOfUrl(url),
+        ...loadAsset?.data
+      });
+      base.resource.src = url, texture = (0,_utils_createTexture_mjs__WEBPACK_IMPORTED_MODULE_4__.createTexture)(base, loader, url), texture.baseTexture.once("destroyed", () => {
+        URL.revokeObjectURL(blobURL);
+      });
+    } catch (e) {
+      throw URL.revokeObjectURL(blobURL), e;
+    }
+    return texture;
+  },
+  unload(texture) {
+    texture.destroy(!0);
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(loadVideo);
+
+//# sourceMappingURL=loadVideo.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/createTexture.mjs"
+/*!*********************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/createTexture.mjs ***!
+  \*********************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createTexture: () => (/* binding */ createTexture)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../cache/Cache.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/cache/Cache.mjs");
+
+
+function createTexture(base, loader, url) {
+  base.resource.internal = !0;
+  const texture = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture(base), unload = () => {
+    delete loader.promiseCache[url], _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_1__.Cache.has(url) && _cache_Cache_mjs__WEBPACK_IMPORTED_MODULE_1__.Cache.remove(url);
+  };
+  return texture.baseTexture.once("destroyed", () => {
+    url in loader.promiseCache && (console.warn("[Assets] A BaseTexture managed by Assets was destroyed instead of unloaded! Use Assets.unload() instead of destroying the BaseTexture."), unload());
+  }), texture.once("destroyed", () => {
+    base.destroyed || (console.warn("[Assets] A Texture managed by Assets was destroyed instead of unloaded! Use Assets.unload() instead of destroying the Texture."), unload());
+  }), texture;
+}
+;
+//# sourceMappingURL=createTexture.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/index.mjs"
+/*!*************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/index.mjs ***!
+  \*************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createTexture: () => (/* reexport safe */ _createTexture_mjs__WEBPACK_IMPORTED_MODULE_0__.createTexture)
+/* harmony export */ });
+/* harmony import */ var _createTexture_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./createTexture.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/utils/createTexture.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/Resolver.mjs"
+/*!*******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/Resolver.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Resolver: () => (/* binding */ Resolver)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/convertToList.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs");
+/* harmony import */ var _utils_createStringVariations_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/createStringVariations.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/createStringVariations.mjs");
+/* harmony import */ var _utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/isSingleItem.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/isSingleItem.mjs");
+
+
+
+
+class Resolver {
+  constructor() {
+    this._defaultBundleIdentifierOptions = {
+      connector: "-",
+      createBundleAssetId: (bundleId, assetId) => `${bundleId}${this._bundleIdConnector}${assetId}`,
+      extractAssetIdFromBundle: (bundleId, assetBundleId) => assetBundleId.replace(`${bundleId}${this._bundleIdConnector}`, "")
+    }, this._bundleIdConnector = this._defaultBundleIdentifierOptions.connector, this._createBundleAssetId = this._defaultBundleIdentifierOptions.createBundleAssetId, this._extractAssetIdFromBundle = this._defaultBundleIdentifierOptions.extractAssetIdFromBundle, this._assetMap = {}, this._preferredOrder = [], this._parsers = [], this._resolverHash = {}, this._bundles = {};
+  }
+  /**
+   * Override how the resolver deals with generating bundle ids.
+   * must be called before any bundles are added
+   * @param bundleIdentifier - the bundle identifier options
+   */
+  setBundleIdentifier(bundleIdentifier) {
+    if (this._bundleIdConnector = bundleIdentifier.connector ?? this._bundleIdConnector, this._createBundleAssetId = bundleIdentifier.createBundleAssetId ?? this._createBundleAssetId, this._extractAssetIdFromBundle = bundleIdentifier.extractAssetIdFromBundle ?? this._extractAssetIdFromBundle, this._extractAssetIdFromBundle("foo", this._createBundleAssetId("foo", "bar")) !== "bar")
+      throw new Error("[Resolver] GenerateBundleAssetId are not working correctly");
+  }
+  /**
+   * Let the resolver know which assets you prefer to use when resolving assets.
+   * Multiple prefer user defined rules can be added.
+   * @example
+   * resolver.prefer({
+   *     // first look for something with the correct format, and then then correct resolution
+   *     priority: ['format', 'resolution'],
+   *     params:{
+   *         format:'webp', // prefer webp images
+   *         resolution: 2, // prefer a resolution of 2
+   *     }
+   * })
+   * resolver.add('foo', ['bar@2x.webp', 'bar@2x.png', 'bar.webp', 'bar.png']);
+   * resolver.resolveUrl('foo') // => 'bar@2x.webp'
+   * @param preferOrders - the prefer options
+   */
+  prefer(...preferOrders) {
+    preferOrders.forEach((prefer) => {
+      this._preferredOrder.push(prefer), prefer.priority || (prefer.priority = Object.keys(prefer.params));
+    }), this._resolverHash = {};
+  }
+  /**
+   * Set the base path to prepend to all urls when resolving
+   * @example
+   * resolver.basePath = 'https://home.com/';
+   * resolver.add('foo', 'bar.ong');
+   * resolver.resolveUrl('foo', 'bar.png'); // => 'https://home.com/bar.png'
+   * @param basePath - the base path to use
+   */
+  set basePath(basePath) {
+    this._basePath = basePath;
+  }
+  get basePath() {
+    return this._basePath;
+  }
+  /**
+   * Set the root path for root-relative URLs. By default the `basePath`'s root is used. If no `basePath` is set, then the
+   * default value for browsers is `window.location.origin`
+   * @example
+   * // Application hosted on https://home.com/some-path/index.html
+   * resolver.basePath = 'https://home.com/some-path/';
+   * resolver.rootPath = 'https://home.com/';
+   * resolver.add('foo', '/bar.png');
+   * resolver.resolveUrl('foo', '/bar.png'); // => 'https://home.com/bar.png'
+   * @param rootPath - the root path to use
+   */
+  set rootPath(rootPath) {
+    this._rootPath = rootPath;
+  }
+  get rootPath() {
+    return this._rootPath;
+  }
+  /**
+   * All the active URL parsers that help the parser to extract information and create
+   * an asset object-based on parsing the URL itself.
+   *
+   * Can be added using the extensions API
+   * @example
+   * resolver.add('foo', [
+   *     {
+   *         resolution: 2,
+   *         format: 'png',
+   *         src: 'image@2x.png',
+   *     },
+   *     {
+   *         resolution:1,
+   *         format:'png',
+   *         src: 'image.png',
+   *     },
+   * ]);
+   *
+   * // With a url parser the information such as resolution and file format could extracted from the url itself:
+   * extensions.add({
+   *     extension: ExtensionType.ResolveParser,
+   *     test: loadTextures.test, // test if url ends in an image
+   *     parse: (value: string) =>
+   *     ({
+   *         resolution: parseFloat(settings.RETINA_PREFIX.exec(value)?.[1] ?? '1'),
+   *         format: value.split('.').pop(),
+   *         src: value,
+   *     }),
+   * });
+   *
+   * // Now resolution and format can be extracted from the url
+   * resolver.add('foo', [
+   *     'image@2x.png',
+   *     'image.png',
+   * ]);
+   */
+  get parsers() {
+    return this._parsers;
+  }
+  /** Used for testing, this resets the resolver to its initial state */
+  reset() {
+    this.setBundleIdentifier(this._defaultBundleIdentifierOptions), this._assetMap = {}, this._preferredOrder = [], this._resolverHash = {}, this._rootPath = null, this._basePath = null, this._manifest = null, this._bundles = {}, this._defaultSearchParams = null;
+  }
+  /**
+   * Sets the default URL search parameters for the URL resolver. The urls can be specified as a string or an object.
+   * @param searchParams - the default url parameters to append when resolving urls
+   */
+  setDefaultSearchParams(searchParams) {
+    if (typeof searchParams == "string")
+      this._defaultSearchParams = searchParams;
+    else {
+      const queryValues = searchParams;
+      this._defaultSearchParams = Object.keys(queryValues).map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(queryValues[key])}`).join("&");
+    }
+  }
+  /**
+   * Returns the aliases for a given asset
+   * @param asset - the asset to get the aliases for
+   */
+  getAlias(asset) {
+    const { alias, name, src, srcs } = asset;
+    return (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_1__.convertToList)(
+      alias || name || src || srcs,
+      (value) => typeof value == "string" ? value : Array.isArray(value) ? value.map((v) => v?.src ?? v?.srcs ?? v) : value?.src || value?.srcs ? value.src ?? value.srcs : value,
+      !0
+    );
+  }
+  /**
+   * Add a manifest to the asset resolver. This is a nice way to add all the asset information in one go.
+   * generally a manifest would be built using a tool.
+   * @param manifest - the manifest to add to the resolver
+   */
+  addManifest(manifest) {
+    this._manifest && console.warn("[Resolver] Manifest already exists, this will be overwritten"), this._manifest = manifest, manifest.bundles.forEach((bundle) => {
+      this.addBundle(bundle.name, bundle.assets);
+    });
+  }
+  /**
+   * This adds a bundle of assets in one go so that you can resolve them as a group.
+   * For example you could add a bundle for each screen in you pixi app
+   * @example
+   * resolver.addBundle('animals', {
+   *     bunny: 'bunny.png',
+   *     chicken: 'chicken.png',
+   *     thumper: 'thumper.png',
+   * });
+   *
+   * const resolvedAssets = await resolver.resolveBundle('animals');
+   * @param bundleId - The id of the bundle to add
+   * @param assets - A record of the asset or assets that will be chosen from when loading via the specified key
+   */
+  addBundle(bundleId, assets) {
+    const assetNames = [];
+    Array.isArray(assets) ? assets.forEach((asset) => {
+      const srcs = asset.src ?? asset.srcs, aliases = asset.alias ?? asset.name;
+      let ids;
+      if (typeof aliases == "string") {
+        const bundleAssetId = this._createBundleAssetId(bundleId, aliases);
+        assetNames.push(bundleAssetId), ids = [aliases, bundleAssetId];
+      } else {
+        const bundleIds = aliases.map((name) => this._createBundleAssetId(bundleId, name));
+        assetNames.push(...bundleIds), ids = [...aliases, ...bundleIds];
+      }
+      this.add({
+        ...asset,
+        alias: ids,
+        src: srcs
+      });
+    }) : Object.keys(assets).forEach((key) => {
+      const aliases = [key, this._createBundleAssetId(bundleId, key)];
+      if (typeof assets[key] == "string")
+        this.add({
+          alias: aliases,
+          src: assets[key]
+        });
+      else if (Array.isArray(assets[key]))
+        this.add({
+          alias: aliases,
+          src: assets[key]
+        });
+      else {
+        const asset = assets[key], assetSrc = asset.src ?? asset.srcs;
+        this.add({
+          ...asset,
+          alias: aliases,
+          src: Array.isArray(assetSrc) ? assetSrc : [assetSrc]
+        });
+      }
+      assetNames.push(...aliases);
+    }), this._bundles[bundleId] = assetNames;
+  }
+  add(aliases, srcs, data, format, loadParser) {
+    const assets = [];
+    typeof aliases == "string" || Array.isArray(aliases) && typeof aliases[0] == "string" ? (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.deprecation("7.2.0", `Assets.add now uses an object instead of individual parameters.
+Please use Assets.add({ alias, src, data, format, loadParser }) instead.`), assets.push({ alias: aliases, src: srcs, data, format, loadParser })) : Array.isArray(aliases) ? assets.push(...aliases) : assets.push(aliases);
+    let keyCheck;
+    keyCheck = (key) => {
+      this.hasKey(key) && console.warn(`[Resolver] already has key: ${key} overwriting`);
+    }, (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_1__.convertToList)(assets).forEach((asset) => {
+      const { src, srcs: srcs2 } = asset;
+      let { data: data2, format: format2, loadParser: loadParser2 } = asset;
+      const srcsToUse = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_1__.convertToList)(src || srcs2).map((src2) => typeof src2 == "string" ? (0,_utils_createStringVariations_mjs__WEBPACK_IMPORTED_MODULE_2__.createStringVariations)(src2) : Array.isArray(src2) ? src2 : [src2]), aliasesToUse = this.getAlias(asset);
+      Array.isArray(aliasesToUse) ? aliasesToUse.forEach(keyCheck) : keyCheck(aliasesToUse);
+      const resolvedAssets = [];
+      srcsToUse.forEach((srcs3) => {
+        srcs3.forEach((src2) => {
+          let formattedAsset = {};
+          if (typeof src2 != "object") {
+            formattedAsset.src = src2;
+            for (let i = 0; i < this._parsers.length; i++) {
+              const parser = this._parsers[i];
+              if (parser.test(src2)) {
+                formattedAsset = parser.parse(src2);
+                break;
+              }
+            }
+          } else
+            data2 = src2.data ?? data2, format2 = src2.format ?? format2, loadParser2 = src2.loadParser ?? loadParser2, formattedAsset = {
+              ...formattedAsset,
+              ...src2
+            };
+          if (!aliasesToUse)
+            throw new Error(`[Resolver] alias is undefined for this asset: ${formattedAsset.src}`);
+          formattedAsset = this.buildResolvedAsset(formattedAsset, {
+            aliases: aliasesToUse,
+            data: data2,
+            format: format2,
+            loadParser: loadParser2
+          }), resolvedAssets.push(formattedAsset);
+        });
+      }), aliasesToUse.forEach((alias) => {
+        this._assetMap[alias] = resolvedAssets;
+      });
+    });
+  }
+  // TODO: this needs an overload like load did in Assets
+  /**
+   * If the resolver has had a manifest set via setManifest, this will return the assets urls for
+   * a given bundleId or bundleIds.
+   * @example
+   * // Manifest Example
+   * const manifest = {
+   *     bundles: [
+   *         {
+   *             name: 'load-screen',
+   *             assets: [
+   *                 {
+   *                     alias: 'background',
+   *                     src: 'sunset.png',
+   *                 },
+   *                 {
+   *                     alias: 'bar',
+   *                     src: 'load-bar.{png,webp}',
+   *                 },
+   *             ],
+   *         },
+   *         {
+   *             name: 'game-screen',
+   *             assets: [
+   *                 {
+   *                     alias: 'character',
+   *                     src: 'robot.png',
+   *                 },
+   *                 {
+   *                     alias: 'enemy',
+   *                     src: 'bad-guy.png',
+   *                 },
+   *             ],
+   *         },
+   *     ]
+   * };
+   *
+   * resolver.setManifest(manifest);
+   * const resolved = resolver.resolveBundle('load-screen');
+   * @param bundleIds - The bundle ids to resolve
+   * @returns All the bundles assets or a hash of assets for each bundle specified
+   */
+  resolveBundle(bundleIds) {
+    const singleAsset = (0,_utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_3__.isSingleItem)(bundleIds);
+    bundleIds = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_1__.convertToList)(bundleIds);
+    const out = {};
+    return bundleIds.forEach((bundleId) => {
+      const assetNames = this._bundles[bundleId];
+      if (assetNames) {
+        const results = this.resolve(assetNames), assets = {};
+        for (const key in results) {
+          const asset = results[key];
+          assets[this._extractAssetIdFromBundle(bundleId, key)] = asset;
+        }
+        out[bundleId] = assets;
+      }
+    }), singleAsset ? out[bundleIds[0]] : out;
+  }
+  /**
+   * Does exactly what resolve does, but returns just the URL rather than the whole asset object
+   * @param key - The key or keys to resolve
+   * @returns - The URLs associated with the key(s)
+   */
+  resolveUrl(key) {
+    const result = this.resolve(key);
+    if (typeof key != "string") {
+      const out = {};
+      for (const i in result)
+        out[i] = result[i].src;
+      return out;
+    }
+    return result.src;
+  }
+  resolve(keys) {
+    const singleAsset = (0,_utils_isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_3__.isSingleItem)(keys);
+    keys = (0,_utils_convertToList_mjs__WEBPACK_IMPORTED_MODULE_1__.convertToList)(keys);
+    const result = {};
+    return keys.forEach((key) => {
+      if (!this._resolverHash[key])
+        if (this._assetMap[key]) {
+          let assets = this._assetMap[key];
+          const bestAsset = assets[0], preferredOrder = this._getPreferredOrder(assets);
+          preferredOrder?.priority.forEach((priorityKey) => {
+            preferredOrder.params[priorityKey].forEach((value) => {
+              const filteredAssets = assets.filter((asset) => asset[priorityKey] ? asset[priorityKey] === value : !1);
+              filteredAssets.length && (assets = filteredAssets);
+            });
+          }), this._resolverHash[key] = assets[0] ?? bestAsset;
+        } else
+          this._resolverHash[key] = this.buildResolvedAsset({
+            alias: [key],
+            src: key
+          }, {});
+      result[key] = this._resolverHash[key];
+    }), singleAsset ? result[keys[0]] : result;
+  }
+  /**
+   * Checks if an asset with a given key exists in the resolver
+   * @param key - The key of the asset
+   */
+  hasKey(key) {
+    return !!this._assetMap[key];
+  }
+  /**
+   * Checks if a bundle with the given key exists in the resolver
+   * @param key - The key of the bundle
+   */
+  hasBundle(key) {
+    return !!this._bundles[key];
+  }
+  /**
+   * Internal function for figuring out what prefer criteria an asset should use.
+   * @param assets
+   */
+  _getPreferredOrder(assets) {
+    for (let i = 0; i < assets.length; i++) {
+      const asset = assets[0], preferred = this._preferredOrder.find((preference) => preference.params.format.includes(asset.format));
+      if (preferred)
+        return preferred;
+    }
+    return this._preferredOrder[0];
+  }
+  /**
+   * Appends the default url parameters to the url
+   * @param url - The url to append the default parameters to
+   * @returns - The url with the default parameters appended
+   */
+  _appendDefaultSearchParams(url) {
+    if (!this._defaultSearchParams)
+      return url;
+    const paramConnector = /\?/.test(url) ? "&" : "?";
+    return `${url}${paramConnector}${this._defaultSearchParams}`;
+  }
+  buildResolvedAsset(formattedAsset, data) {
+    const { aliases, data: assetData, loadParser, format } = data;
+    return (this._basePath || this._rootPath) && (formattedAsset.src = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.toAbsolute(formattedAsset.src, this._basePath, this._rootPath)), formattedAsset.alias = aliases ?? formattedAsset.alias ?? [formattedAsset.src], formattedAsset.src = this._appendDefaultSearchParams(formattedAsset.src), formattedAsset.data = { ...assetData || {}, ...formattedAsset.data }, formattedAsset.loadParser = loadParser ?? formattedAsset.loadParser, formattedAsset.format = format ?? formattedAsset.format ?? _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.extname(formattedAsset.src).slice(1), formattedAsset.srcs = formattedAsset.src, formattedAsset.name = formattedAsset.alias, formattedAsset;
+  }
+}
+;
+//# sourceMappingURL=Resolver.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/index.mjs"
+/*!****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/index.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _parsers_index_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/parsers/index.mjs");
+/* harmony import */ var _types_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./types.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/types.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/parsers/index.mjs"
+/*!************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/parsers/index.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   resolveTextureUrl: () => (/* reexport safe */ _resolveTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_0__.resolveTextureUrl)
+/* harmony export */ });
+/* harmony import */ var _resolveTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./resolveTextureUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/parsers/resolveTextureUrl.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/parsers/resolveTextureUrl.mjs"
+/*!************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/parsers/resolveTextureUrl.mjs ***!
+  \************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   resolveTextureUrl: () => (/* binding */ resolveTextureUrl)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _loader_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../loader/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/index.mjs");
+/* harmony import */ var _loader_parsers_textures_loadTextures_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../loader/parsers/textures/loadTextures.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/loader/parsers/textures/loadTextures.mjs");
+
+
+
+const resolveTextureUrl = {
+  extension: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.ResolveParser,
+  test: _loader_parsers_textures_loadTextures_mjs__WEBPACK_IMPORTED_MODULE_2__.loadTextures.test,
+  parse: (value) => ({
+    resolution: parseFloat(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.RETINA_PREFIX.exec(value)?.[1] ?? "1"),
+    format: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.extname(value).slice(1),
+    src: value
+  })
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(resolveTextureUrl);
+
+//# sourceMappingURL=resolveTextureUrl.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/types.mjs"
+/*!****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/resolver/types.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+//# sourceMappingURL=types.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/types.mjs"
+/*!*******************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/types.mjs ***!
+  \*******************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+//# sourceMappingURL=types.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs"
+/*!********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   checkDataUrl: () => (/* binding */ checkDataUrl)
+/* harmony export */ });
+function checkDataUrl(url, mimes) {
+  if (Array.isArray(mimes)) {
+    for (const mime of mimes)
+      if (url.startsWith(`data:${mime}`))
+        return !0;
+    return !1;
+  }
+  return url.startsWith(`data:${mimes}`);
+}
+;
+//# sourceMappingURL=checkDataUrl.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs"
+/*!**********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   checkExtension: () => (/* binding */ checkExtension)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+function checkExtension(url, extension) {
+  const tempURL = url.split("?")[0], ext = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.extname(tempURL).toLowerCase();
+  return Array.isArray(extension) ? extension.includes(ext) : ext === extension;
+}
+;
+//# sourceMappingURL=checkExtension.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs"
+/*!*********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   convertToList: () => (/* binding */ convertToList)
+/* harmony export */ });
+const convertToList = (input, transform, forceTransform = !1) => (Array.isArray(input) || (input = [input]), transform ? input.map((item) => typeof item == "string" || forceTransform ? transform(item) : item) : input);
+
+//# sourceMappingURL=convertToList.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/copySearchParams.mjs"
+/*!************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/copySearchParams.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   copySearchParams: () => (/* binding */ copySearchParams)
+/* harmony export */ });
+const copySearchParams = (targetUrl, sourceUrl) => {
+  const searchParams = sourceUrl.split("?")[1];
+  return searchParams && (targetUrl += `?${searchParams}`), targetUrl;
+};
+
+//# sourceMappingURL=copySearchParams.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/createStringVariations.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/createStringVariations.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createStringVariations: () => (/* binding */ createStringVariations)
+/* harmony export */ });
+function processX(base, ids, depth, result, tags) {
+  const id = ids[depth];
+  for (let i = 0; i < id.length; i++) {
+    const value = id[i];
+    depth < ids.length - 1 ? processX(base.replace(result[depth], value), ids, depth + 1, result, tags) : tags.push(base.replace(result[depth], value));
+  }
+}
+function createStringVariations(string) {
+  const regex = /\{(.*?)\}/g, result = string.match(regex), tags = [];
+  if (result) {
+    const ids = [];
+    result.forEach((vars) => {
+      const split = vars.substring(1, vars.length - 1).split(",");
+      ids.push(split);
+    }), processX(string, ids, 0, result, tags);
+  } else
+    tags.push(string);
+  return tags;
+}
+;
+//# sourceMappingURL=createStringVariations.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/index.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/index.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   checkDataUrl: () => (/* reexport safe */ _checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_0__.checkDataUrl),
+/* harmony export */   checkExtension: () => (/* reexport safe */ _checkExtension_mjs__WEBPACK_IMPORTED_MODULE_1__.checkExtension),
+/* harmony export */   convertToList: () => (/* reexport safe */ _convertToList_mjs__WEBPACK_IMPORTED_MODULE_2__.convertToList),
+/* harmony export */   copySearchParams: () => (/* reexport safe */ _copySearchParams_mjs__WEBPACK_IMPORTED_MODULE_3__.copySearchParams),
+/* harmony export */   createStringVariations: () => (/* reexport safe */ _createStringVariations_mjs__WEBPACK_IMPORTED_MODULE_4__.createStringVariations),
+/* harmony export */   isSingleItem: () => (/* reexport safe */ _isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_5__.isSingleItem)
+/* harmony export */ });
+/* harmony import */ var _checkDataUrl_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./checkDataUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkDataUrl.mjs");
+/* harmony import */ var _checkExtension_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./checkExtension.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/checkExtension.mjs");
+/* harmony import */ var _convertToList_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./convertToList.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/convertToList.mjs");
+/* harmony import */ var _copySearchParams_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./copySearchParams.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/copySearchParams.mjs");
+/* harmony import */ var _createStringVariations_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./createStringVariations.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/createStringVariations.mjs");
+/* harmony import */ var _isSingleItem_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./isSingleItem.mjs */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/isSingleItem.mjs");
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/isSingleItem.mjs"
+/*!********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/assets/lib/utils/isSingleItem.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isSingleItem: () => (/* binding */ isSingleItem)
+/* harmony export */ });
+const isSingleItem = (item) => !Array.isArray(item);
+
+//# sourceMappingURL=isSingleItem.mjs.map
+
+
+/***/ },
+
 /***/ "../../frontend-common/game-core/node_modules/@pixi/color/lib/Color.mjs"
 /*!******************************************************************************!*\
   !*** ../../frontend-common/game-core/node_modules/@pixi/color/lib/Color.mjs ***!
@@ -92137,6 +97199,889 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 __webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
 /* harmony default export */ function __WEBPACK_DEFAULT_EXPORT__(e,f){var a={white:"#ffffff",bisque:"#ffe4c4",blue:"#0000ff",cadetblue:"#5f9ea0",chartreuse:"#7fff00",chocolate:"#d2691e",coral:"#ff7f50",antiquewhite:"#faebd7",aqua:"#00ffff",azure:"#f0ffff",whitesmoke:"#f5f5f5",papayawhip:"#ffefd5",plum:"#dda0dd",blanchedalmond:"#ffebcd",black:"#000000",gold:"#ffd700",goldenrod:"#daa520",gainsboro:"#dcdcdc",cornsilk:"#fff8dc",cornflowerblue:"#6495ed",burlywood:"#deb887",aquamarine:"#7fffd4",beige:"#f5f5dc",crimson:"#dc143c",cyan:"#00ffff",darkblue:"#00008b",darkcyan:"#008b8b",darkgoldenrod:"#b8860b",darkkhaki:"#bdb76b",darkgray:"#a9a9a9",darkgreen:"#006400",darkgrey:"#a9a9a9",peachpuff:"#ffdab9",darkmagenta:"#8b008b",darkred:"#8b0000",darkorchid:"#9932cc",darkorange:"#ff8c00",darkslateblue:"#483d8b",gray:"#808080",darkslategray:"#2f4f4f",darkslategrey:"#2f4f4f",deeppink:"#ff1493",deepskyblue:"#00bfff",wheat:"#f5deb3",firebrick:"#b22222",floralwhite:"#fffaf0",ghostwhite:"#f8f8ff",darkviolet:"#9400d3",magenta:"#ff00ff",green:"#008000",dodgerblue:"#1e90ff",grey:"#808080",honeydew:"#f0fff0",hotpink:"#ff69b4",blueviolet:"#8a2be2",forestgreen:"#228b22",lawngreen:"#7cfc00",indianred:"#cd5c5c",indigo:"#4b0082",fuchsia:"#ff00ff",brown:"#a52a2a",maroon:"#800000",mediumblue:"#0000cd",lightcoral:"#f08080",darkturquoise:"#00ced1",lightcyan:"#e0ffff",ivory:"#fffff0",lightyellow:"#ffffe0",lightsalmon:"#ffa07a",lightseagreen:"#20b2aa",linen:"#faf0e6",mediumaquamarine:"#66cdaa",lemonchiffon:"#fffacd",lime:"#00ff00",khaki:"#f0e68c",mediumseagreen:"#3cb371",limegreen:"#32cd32",mediumspringgreen:"#00fa9a",lightskyblue:"#87cefa",lightblue:"#add8e6",midnightblue:"#191970",lightpink:"#ffb6c1",mistyrose:"#ffe4e1",moccasin:"#ffe4b5",mintcream:"#f5fffa",lightslategray:"#778899",lightslategrey:"#778899",navajowhite:"#ffdead",navy:"#000080",mediumvioletred:"#c71585",powderblue:"#b0e0e6",palegoldenrod:"#eee8aa",oldlace:"#fdf5e6",paleturquoise:"#afeeee",mediumturquoise:"#48d1cc",mediumorchid:"#ba55d3",rebeccapurple:"#663399",lightsteelblue:"#b0c4de",mediumslateblue:"#7b68ee",thistle:"#d8bfd8",tan:"#d2b48c",orchid:"#da70d6",mediumpurple:"#9370db",purple:"#800080",pink:"#ffc0cb",skyblue:"#87ceeb",springgreen:"#00ff7f",palegreen:"#98fb98",red:"#ff0000",yellow:"#ffff00",slateblue:"#6a5acd",lavenderblush:"#fff0f5",peru:"#cd853f",palevioletred:"#db7093",violet:"#ee82ee",teal:"#008080",slategray:"#708090",slategrey:"#708090",aliceblue:"#f0f8ff",darkseagreen:"#8fbc8f",darkolivegreen:"#556b2f",greenyellow:"#adff2f",seagreen:"#2e8b57",seashell:"#fff5ee",tomato:"#ff6347",silver:"#c0c0c0",sienna:"#a0522d",lavender:"#e6e6fa",lightgreen:"#90ee90",orange:"#ffa500",orangered:"#ff4500",steelblue:"#4682b4",royalblue:"#4169e1",turquoise:"#40e0d0",yellowgreen:"#9acd32",salmon:"#fa8072",saddlebrown:"#8b4513",sandybrown:"#f4a460",rosybrown:"#bc8f8f",darksalmon:"#e9967a",lightgoldenrodyellow:"#fafad2",snow:"#fffafa",lightgrey:"#d3d3d3",lightgray:"#d3d3d3",dimgray:"#696969",dimgrey:"#696969",olivedrab:"#6b8e23",olive:"#808000"},r={};for(var d in a)r[a[d]]=d;var l={};e.prototype.toName=function(f){if(!(this.rgba.a||this.rgba.r||this.rgba.g||this.rgba.b))return"transparent";var d,i,n=r[this.toHex()];if(n)return n;if(null==f?void 0:f.closest){var o=this.toRgb(),t=1/0,b="black";if(!l.length)for(var c in a)l[c]=new e(a[c]).toRgb();for(var g in a){var u=(d=o,i=l[g],Math.pow(d.r-i.r,2)+Math.pow(d.g-i.g,2)+Math.pow(d.b-i.b,2));u<t&&(t=u,b=g)}return b}};f.string.push([function(f){var r=f.toLowerCase(),d="transparent"===r?"#0000":a[r];return d?new e(d).toRgb():null},"name"])}
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/const.mjs"
+/*!********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/const.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   INTERNAL_FORMATS: () => (/* binding */ INTERNAL_FORMATS),
+/* harmony export */   INTERNAL_FORMAT_TO_BYTES_PER_PIXEL: () => (/* binding */ INTERNAL_FORMAT_TO_BYTES_PER_PIXEL)
+/* harmony export */ });
+var INTERNAL_FORMATS = /* @__PURE__ */ ((INTERNAL_FORMATS2) => (INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB_S3TC_DXT1_EXT = 33776] = "COMPRESSED_RGB_S3TC_DXT1_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_S3TC_DXT1_EXT = 33777] = "COMPRESSED_RGBA_S3TC_DXT1_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_S3TC_DXT3_EXT = 33778] = "COMPRESSED_RGBA_S3TC_DXT3_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_S3TC_DXT5_EXT = 33779] = "COMPRESSED_RGBA_S3TC_DXT5_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT = 35917] = "COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB_ALPHA_S3TC_DXT3_EXT = 35918] = "COMPRESSED_SRGB_ALPHA_S3TC_DXT3_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT = 35919] = "COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB_S3TC_DXT1_EXT = 35916] = "COMPRESSED_SRGB_S3TC_DXT1_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_R11_EAC = 37488] = "COMPRESSED_R11_EAC", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SIGNED_R11_EAC = 37489] = "COMPRESSED_SIGNED_R11_EAC", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RG11_EAC = 37490] = "COMPRESSED_RG11_EAC", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SIGNED_RG11_EAC = 37491] = "COMPRESSED_SIGNED_RG11_EAC", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB8_ETC2 = 37492] = "COMPRESSED_RGB8_ETC2", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA8_ETC2_EAC = 37496] = "COMPRESSED_RGBA8_ETC2_EAC", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB8_ETC2 = 37493] = "COMPRESSED_SRGB8_ETC2", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB8_ALPHA8_ETC2_EAC = 37497] = "COMPRESSED_SRGB8_ALPHA8_ETC2_EAC", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2 = 37494] = "COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB8_PUNCHTHROUGH_ALPHA1_ETC2 = 37495] = "COMPRESSED_SRGB8_PUNCHTHROUGH_ALPHA1_ETC2", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB_PVRTC_4BPPV1_IMG = 35840] = "COMPRESSED_RGB_PVRTC_4BPPV1_IMG", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_PVRTC_4BPPV1_IMG = 35842] = "COMPRESSED_RGBA_PVRTC_4BPPV1_IMG", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB_PVRTC_2BPPV1_IMG = 35841] = "COMPRESSED_RGB_PVRTC_2BPPV1_IMG", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_PVRTC_2BPPV1_IMG = 35843] = "COMPRESSED_RGBA_PVRTC_2BPPV1_IMG", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB_ETC1_WEBGL = 36196] = "COMPRESSED_RGB_ETC1_WEBGL", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB_ATC_WEBGL = 35986] = "COMPRESSED_RGB_ATC_WEBGL", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_ATC_EXPLICIT_ALPHA_WEBGL = 35987] = "COMPRESSED_RGBA_ATC_EXPLICIT_ALPHA_WEBGL", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_ATC_INTERPOLATED_ALPHA_WEBGL = 34798] = "COMPRESSED_RGBA_ATC_INTERPOLATED_ALPHA_WEBGL", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_ASTC_4x4_KHR = 37808] = "COMPRESSED_RGBA_ASTC_4x4_KHR", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGBA_BPTC_UNORM_EXT = 36492] = "COMPRESSED_RGBA_BPTC_UNORM_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT = 36493] = "COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB_BPTC_SIGNED_FLOAT_EXT = 36494] = "COMPRESSED_RGB_BPTC_SIGNED_FLOAT_EXT", INTERNAL_FORMATS2[INTERNAL_FORMATS2.COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_EXT = 36495] = "COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_EXT", INTERNAL_FORMATS2))(INTERNAL_FORMATS || {});
+const INTERNAL_FORMAT_TO_BYTES_PER_PIXEL = {
+  // WEBGL_compressed_texture_s3tc
+  33776: 0.5,
+  33777: 0.5,
+  33778: 1,
+  33779: 1,
+  // WEBGL_compressed_texture_s3tc
+  35916: 0.5,
+  35917: 0.5,
+  35918: 1,
+  35919: 1,
+  // WEBGL_compressed_texture_etc
+  37488: 0.5,
+  37489: 0.5,
+  37490: 1,
+  37491: 1,
+  37492: 0.5,
+  37496: 1,
+  37493: 0.5,
+  37497: 1,
+  37494: 0.5,
+  // ~~
+  37495: 0.5,
+  // ~~
+  // WEBGL_compressed_texture_pvrtc
+  35840: 0.5,
+  35842: 0.5,
+  35841: 0.25,
+  35843: 0.25,
+  // WEBGL_compressed_texture_etc1
+  36196: 0.5,
+  // @see https://www.khronos.org/registry/OpenGL/extensions/AMD/AMD_compressed_ATC_texture.txt
+  // WEBGL_compressed_texture_atc
+  35986: 0.5,
+  35987: 1,
+  34798: 1,
+  // @see https://registry.khronos.org/OpenGL/extensions/KHR/KHR_texture_compression_astc_hdr.txt
+  // WEBGL_compressed_texture_astc
+  /* eslint-disable-next-line camelcase */
+  37808: 1,
+  // @see https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_bptc.txt
+  // EXT_texture_compression_bptc
+  36492: 1,
+  36493: 1,
+  36494: 1,
+  36495: 1
+};
+
+//# sourceMappingURL=const.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/index.mjs"
+/*!********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/index.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BlobResource: () => (/* reexport safe */ _resources_BlobResource_mjs__WEBPACK_IMPORTED_MODULE_10__.BlobResource),
+/* harmony export */   CompressedTextureResource: () => (/* reexport safe */ _resources_CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_11__.CompressedTextureResource),
+/* harmony export */   FORMATS_TO_COMPONENTS: () => (/* reexport safe */ _parsers_parseKTX_mjs__WEBPACK_IMPORTED_MODULE_9__.FORMATS_TO_COMPONENTS),
+/* harmony export */   INTERNAL_FORMATS: () => (/* reexport safe */ _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS),
+/* harmony export */   INTERNAL_FORMAT_TO_BYTES_PER_PIXEL: () => (/* reexport safe */ _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMAT_TO_BYTES_PER_PIXEL),
+/* harmony export */   TYPES_TO_BYTES_PER_COMPONENT: () => (/* reexport safe */ _parsers_parseKTX_mjs__WEBPACK_IMPORTED_MODULE_9__.TYPES_TO_BYTES_PER_COMPONENT),
+/* harmony export */   TYPES_TO_BYTES_PER_PIXEL: () => (/* reexport safe */ _parsers_parseKTX_mjs__WEBPACK_IMPORTED_MODULE_9__.TYPES_TO_BYTES_PER_PIXEL),
+/* harmony export */   detectCompressedTextures: () => (/* reexport safe */ _loaders_detectCompressedTextures_mjs__WEBPACK_IMPORTED_MODULE_4__.detectCompressedTextures),
+/* harmony export */   loadDDS: () => (/* reexport safe */ _loaders_loadDDS_mjs__WEBPACK_IMPORTED_MODULE_5__.loadDDS),
+/* harmony export */   loadKTX: () => (/* reexport safe */ _loaders_loadKTX_mjs__WEBPACK_IMPORTED_MODULE_6__.loadKTX),
+/* harmony export */   parseDDS: () => (/* reexport safe */ _parsers_parseDDS_mjs__WEBPACK_IMPORTED_MODULE_8__.parseDDS),
+/* harmony export */   parseKTX: () => (/* reexport safe */ _parsers_parseKTX_mjs__WEBPACK_IMPORTED_MODULE_9__.parseKTX),
+/* harmony export */   resolveCompressedTextureUrl: () => (/* reexport safe */ _loaders_resolveCompressedTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_7__.resolveCompressedTextureUrl)
+/* harmony export */ });
+/* harmony import */ var _const_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./const.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/const.mjs");
+/* harmony import */ var _loaders_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./loaders/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/index.mjs");
+/* harmony import */ var _parsers_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/index.mjs");
+/* harmony import */ var _resources_index_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./resources/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/index.mjs");
+/* harmony import */ var _loaders_detectCompressedTextures_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./loaders/detectCompressedTextures.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/detectCompressedTextures.mjs");
+/* harmony import */ var _loaders_loadDDS_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./loaders/loadDDS.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadDDS.mjs");
+/* harmony import */ var _loaders_loadKTX_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./loaders/loadKTX.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadKTX.mjs");
+/* harmony import */ var _loaders_resolveCompressedTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./loaders/resolveCompressedTextureUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/resolveCompressedTextureUrl.mjs");
+/* harmony import */ var _parsers_parseDDS_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./parsers/parseDDS.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseDDS.mjs");
+/* harmony import */ var _parsers_parseKTX_mjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./parsers/parseKTX.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseKTX.mjs");
+/* harmony import */ var _resources_BlobResource_mjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./resources/BlobResource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/BlobResource.mjs");
+/* harmony import */ var _resources_CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./resources/CompressedTextureResource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/CompressedTextureResource.mjs");
+
+
+
+
+
+
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/compressedTextureExtensions.mjs"
+/*!**************************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/compressedTextureExtensions.mjs ***!
+  \**************************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+//# sourceMappingURL=compressedTextureExtensions.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/detectCompressedTextures.mjs"
+/*!***********************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/detectCompressedTextures.mjs ***!
+  \***********************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectCompressedTextures: () => (/* binding */ detectCompressedTextures)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+let storedGl, extensions;
+function getCompressedTextureExtensions() {
+  extensions = {
+    bptc: storedGl.getExtension("EXT_texture_compression_bptc"),
+    astc: storedGl.getExtension("WEBGL_compressed_texture_astc"),
+    etc: storedGl.getExtension("WEBGL_compressed_texture_etc"),
+    s3tc: storedGl.getExtension("WEBGL_compressed_texture_s3tc"),
+    s3tc_sRGB: storedGl.getExtension("WEBGL_compressed_texture_s3tc_srgb"),
+    /* eslint-disable-line camelcase */
+    pvrtc: storedGl.getExtension("WEBGL_compressed_texture_pvrtc") || storedGl.getExtension("WEBKIT_WEBGL_compressed_texture_pvrtc"),
+    etc1: storedGl.getExtension("WEBGL_compressed_texture_etc1"),
+    atc: storedGl.getExtension("WEBGL_compressed_texture_atc")
+  };
+}
+const detectCompressedTextures = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.DetectionParser,
+    priority: 2
+  },
+  test: async () => {
+    const gl = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.createCanvas().getContext("webgl");
+    return gl ? (storedGl = gl, !0) : (console.warn("WebGL not available for compressed textures."), !1);
+  },
+  add: async (formats) => {
+    extensions || getCompressedTextureExtensions();
+    const textureFormats = [];
+    for (const extensionName in extensions)
+      extensions[extensionName] && textureFormats.push(extensionName);
+    return [...textureFormats, ...formats];
+  },
+  remove: async (formats) => (extensions || getCompressedTextureExtensions(), formats.filter((f) => !(f in extensions)))
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(detectCompressedTextures);
+
+//# sourceMappingURL=detectCompressedTextures.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/index.mjs"
+/*!****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/index.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   detectCompressedTextures: () => (/* reexport safe */ _detectCompressedTextures_mjs__WEBPACK_IMPORTED_MODULE_1__.detectCompressedTextures),
+/* harmony export */   loadDDS: () => (/* reexport safe */ _loadDDS_mjs__WEBPACK_IMPORTED_MODULE_2__.loadDDS),
+/* harmony export */   loadKTX: () => (/* reexport safe */ _loadKTX_mjs__WEBPACK_IMPORTED_MODULE_3__.loadKTX),
+/* harmony export */   resolveCompressedTextureUrl: () => (/* reexport safe */ _resolveCompressedTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_4__.resolveCompressedTextureUrl)
+/* harmony export */ });
+/* harmony import */ var _compressedTextureExtensions_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./compressedTextureExtensions.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/compressedTextureExtensions.mjs");
+/* harmony import */ var _detectCompressedTextures_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./detectCompressedTextures.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/detectCompressedTextures.mjs");
+/* harmony import */ var _loadDDS_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./loadDDS.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadDDS.mjs");
+/* harmony import */ var _loadKTX_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./loadKTX.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadKTX.mjs");
+/* harmony import */ var _resolveCompressedTextureUrl_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./resolveCompressedTextureUrl.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/resolveCompressedTextureUrl.mjs");
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadDDS.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadDDS.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadDDS: () => (/* binding */ loadDDS)
+/* harmony export */ });
+/* harmony import */ var _pixi_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/assets */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/index.mjs");
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _parsers_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/index.mjs");
+/* harmony import */ var _parsers_parseDDS_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../parsers/parseDDS.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseDDS.mjs");
+
+
+
+
+const loadDDS = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.ExtensionType.LoadParser,
+    priority: _pixi_assets__WEBPACK_IMPORTED_MODULE_0__.LoaderParserPriority.High
+  },
+  name: "loadDDS",
+  test(url) {
+    return (0,_pixi_assets__WEBPACK_IMPORTED_MODULE_0__.checkExtension)(url, ".dds");
+  },
+  async load(url, asset, loader) {
+    const arrayBuffer = await (await _pixi_core__WEBPACK_IMPORTED_MODULE_1__.settings.ADAPTER.fetch(url)).arrayBuffer(), textures = (0,_parsers_parseDDS_mjs__WEBPACK_IMPORTED_MODULE_3__.parseDDS)(arrayBuffer).map((resource) => {
+      const base = new _pixi_core__WEBPACK_IMPORTED_MODULE_1__.BaseTexture(resource, {
+        mipmap: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.MIPMAP_MODES.OFF,
+        alphaMode: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.ALPHA_MODES.NO_PREMULTIPLIED_ALPHA,
+        resolution: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.getResolutionOfUrl(url),
+        ...asset.data
+      });
+      return (0,_pixi_assets__WEBPACK_IMPORTED_MODULE_0__.createTexture)(base, loader, url);
+    });
+    return textures.length === 1 ? textures[0] : textures;
+  },
+  unload(texture) {
+    Array.isArray(texture) ? texture.forEach((t) => t.destroy(!0)) : texture.destroy(!0);
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_1__.extensions.add(loadDDS);
+
+//# sourceMappingURL=loadDDS.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadKTX.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/loadKTX.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadKTX: () => (/* binding */ loadKTX)
+/* harmony export */ });
+/* harmony import */ var _pixi_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/assets */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/index.mjs");
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _parsers_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../parsers/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/index.mjs");
+/* harmony import */ var _parsers_parseKTX_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../parsers/parseKTX.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseKTX.mjs");
+
+
+
+
+const loadKTX = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.ExtensionType.LoadParser,
+    priority: _pixi_assets__WEBPACK_IMPORTED_MODULE_0__.LoaderParserPriority.High
+  },
+  name: "loadKTX",
+  test(url) {
+    return (0,_pixi_assets__WEBPACK_IMPORTED_MODULE_0__.checkExtension)(url, ".ktx");
+  },
+  async load(url, asset, loader) {
+    const arrayBuffer = await (await _pixi_core__WEBPACK_IMPORTED_MODULE_1__.settings.ADAPTER.fetch(url)).arrayBuffer(), { compressed, uncompressed, kvData } = (0,_parsers_parseKTX_mjs__WEBPACK_IMPORTED_MODULE_3__.parseKTX)(url, arrayBuffer), resources = compressed ?? uncompressed, options = {
+      mipmap: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.MIPMAP_MODES.OFF,
+      alphaMode: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.ALPHA_MODES.NO_PREMULTIPLIED_ALPHA,
+      resolution: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.getResolutionOfUrl(url),
+      ...asset.data
+    }, textures = resources.map((resource) => {
+      resources === uncompressed && Object.assign(options, {
+        type: resource.type,
+        format: resource.format
+      });
+      const res = resource.resource ?? resource, base = new _pixi_core__WEBPACK_IMPORTED_MODULE_1__.BaseTexture(res, options);
+      return base.ktxKeyValueData = kvData, (0,_pixi_assets__WEBPACK_IMPORTED_MODULE_0__.createTexture)(base, loader, url);
+    });
+    return textures.length === 1 ? textures[0] : textures;
+  },
+  unload(texture) {
+    Array.isArray(texture) ? texture.forEach((t) => t.destroy(!0)) : texture.destroy(!0);
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_1__.extensions.add(loadKTX);
+
+//# sourceMappingURL=loadKTX.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/resolveCompressedTextureUrl.mjs"
+/*!**************************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/loaders/resolveCompressedTextureUrl.mjs ***!
+  \**************************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   resolveCompressedTextureUrl: () => (/* binding */ resolveCompressedTextureUrl)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+const knownFormats = ["s3tc", "s3tc_sRGB", "etc", "etc1", "pvrtc", "atc", "astc", "bptc"], resolveCompressedTextureUrl = {
+  extension: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.ResolveParser,
+  test: (value) => {
+    const extension = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.extname(value).slice(1);
+    return ["basis", "ktx", "dds"].includes(extension);
+  },
+  parse: (value) => {
+    const parts = value.split("."), extension = parts.pop();
+    if (["ktx", "dds"].includes(extension)) {
+      const textureFormat = parts.pop();
+      if (knownFormats.includes(textureFormat))
+        return {
+          resolution: parseFloat(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.RETINA_PREFIX.exec(value)?.[1] ?? "1"),
+          format: textureFormat,
+          src: value
+        };
+    }
+    return {
+      resolution: parseFloat(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.RETINA_PREFIX.exec(value)?.[1] ?? "1"),
+      format: extension,
+      src: value
+    };
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(resolveCompressedTextureUrl);
+
+//# sourceMappingURL=resolveCompressedTextureUrl.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/index.mjs"
+/*!****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/index.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FORMATS_TO_COMPONENTS: () => (/* reexport safe */ _parseKTX_mjs__WEBPACK_IMPORTED_MODULE_1__.FORMATS_TO_COMPONENTS),
+/* harmony export */   TYPES_TO_BYTES_PER_COMPONENT: () => (/* reexport safe */ _parseKTX_mjs__WEBPACK_IMPORTED_MODULE_1__.TYPES_TO_BYTES_PER_COMPONENT),
+/* harmony export */   TYPES_TO_BYTES_PER_PIXEL: () => (/* reexport safe */ _parseKTX_mjs__WEBPACK_IMPORTED_MODULE_1__.TYPES_TO_BYTES_PER_PIXEL),
+/* harmony export */   parseDDS: () => (/* reexport safe */ _parseDDS_mjs__WEBPACK_IMPORTED_MODULE_0__.parseDDS),
+/* harmony export */   parseKTX: () => (/* reexport safe */ _parseKTX_mjs__WEBPACK_IMPORTED_MODULE_1__.parseKTX)
+/* harmony export */ });
+/* harmony import */ var _parseDDS_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./parseDDS.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseDDS.mjs");
+/* harmony import */ var _parseKTX_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./parseKTX.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseKTX.mjs");
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseDDS.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseDDS.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   parseDDS: () => (/* binding */ parseDDS)
+/* harmony export */ });
+/* harmony import */ var _const_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../const.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/const.mjs");
+/* harmony import */ var _resources_index_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../resources/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/index.mjs");
+/* harmony import */ var _resources_CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../resources/CompressedTextureResource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/CompressedTextureResource.mjs");
+
+
+
+const DDS_MAGIC_SIZE = 4, DDS_HEADER_SIZE = 124, DDS_HEADER_PF_SIZE = 32, DDS_HEADER_DX10_SIZE = 20, DDS_MAGIC = 542327876, DDS_FIELDS = {
+  SIZE: 1,
+  FLAGS: 2,
+  HEIGHT: 3,
+  WIDTH: 4,
+  MIPMAP_COUNT: 7,
+  PIXEL_FORMAT: 19
+}, DDS_PF_FIELDS = {
+  SIZE: 0,
+  FLAGS: 1,
+  FOURCC: 2,
+  RGB_BITCOUNT: 3,
+  R_BIT_MASK: 4,
+  G_BIT_MASK: 5,
+  B_BIT_MASK: 6,
+  A_BIT_MASK: 7
+}, DDS_DX10_FIELDS = {
+  DXGI_FORMAT: 0,
+  RESOURCE_DIMENSION: 1,
+  MISC_FLAG: 2,
+  ARRAY_SIZE: 3,
+  MISC_FLAGS2: 4
+}, PF_FLAGS = 1, DDPF_ALPHA = 2, DDPF_FOURCC = 4, DDPF_RGB = 64, DDPF_YUV = 512, DDPF_LUMINANCE = 131072, FOURCC_DXT1 = 827611204, FOURCC_DXT3 = 861165636, FOURCC_DXT5 = 894720068, FOURCC_DX10 = 808540228, DDS_RESOURCE_MISC_TEXTURECUBE = 4, FOURCC_TO_FORMAT = {
+  [FOURCC_DXT1]: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT1_EXT,
+  [FOURCC_DXT3]: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT3_EXT,
+  [FOURCC_DXT5]: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT5_EXT
+}, DXGI_TO_FORMAT = {
+  // WEBGL_compressed_texture_s3tc
+  70: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT1_EXT,
+  71: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT1_EXT,
+  73: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT3_EXT,
+  74: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT3_EXT,
+  76: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT5_EXT,
+  77: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_S3TC_DXT5_EXT,
+  // WEBGL_compressed_texture_s3tc_srgb
+  72: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT,
+  75: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_SRGB_ALPHA_S3TC_DXT3_EXT,
+  78: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT,
+  // EXT_texture_compression_bptc
+  // BC6H
+  96: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGB_BPTC_SIGNED_FLOAT_EXT,
+  95: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_EXT,
+  // BC7
+  98: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_RGBA_BPTC_UNORM_EXT,
+  99: _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMATS.COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT
+};
+function parseDDS(arrayBuffer) {
+  const data = new Uint32Array(arrayBuffer);
+  if (data[0] !== DDS_MAGIC)
+    throw new Error("Invalid DDS file magic word");
+  const header = new Uint32Array(arrayBuffer, 0, DDS_HEADER_SIZE / Uint32Array.BYTES_PER_ELEMENT), height = header[DDS_FIELDS.HEIGHT], width = header[DDS_FIELDS.WIDTH], mipmapCount = header[DDS_FIELDS.MIPMAP_COUNT], pixelFormat = new Uint32Array(
+    arrayBuffer,
+    DDS_FIELDS.PIXEL_FORMAT * Uint32Array.BYTES_PER_ELEMENT,
+    DDS_HEADER_PF_SIZE / Uint32Array.BYTES_PER_ELEMENT
+  ), formatFlags = pixelFormat[PF_FLAGS];
+  if (formatFlags & DDPF_FOURCC) {
+    const fourCC = pixelFormat[DDS_PF_FIELDS.FOURCC];
+    if (fourCC !== FOURCC_DX10) {
+      const internalFormat2 = FOURCC_TO_FORMAT[fourCC], dataOffset2 = DDS_MAGIC_SIZE + DDS_HEADER_SIZE, texData = new Uint8Array(arrayBuffer, dataOffset2);
+      return [new _resources_CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_2__.CompressedTextureResource(texData, {
+        format: internalFormat2,
+        width,
+        height,
+        levels: mipmapCount
+        // CompressedTextureResource will separate the levelBuffers for us!
+      })];
+    }
+    const dx10Offset = DDS_MAGIC_SIZE + DDS_HEADER_SIZE, dx10Header = new Uint32Array(
+      data.buffer,
+      dx10Offset,
+      DDS_HEADER_DX10_SIZE / Uint32Array.BYTES_PER_ELEMENT
+    ), dxgiFormat = dx10Header[DDS_DX10_FIELDS.DXGI_FORMAT], resourceDimension = dx10Header[DDS_DX10_FIELDS.RESOURCE_DIMENSION], miscFlag = dx10Header[DDS_DX10_FIELDS.MISC_FLAG], arraySize = dx10Header[DDS_DX10_FIELDS.ARRAY_SIZE], internalFormat = DXGI_TO_FORMAT[dxgiFormat];
+    if (internalFormat === void 0)
+      throw new Error(`DDSParser cannot parse texture data with DXGI format ${dxgiFormat}`);
+    if (miscFlag === DDS_RESOURCE_MISC_TEXTURECUBE)
+      throw new Error("DDSParser does not support cubemap textures");
+    if (resourceDimension === 6)
+      throw new Error("DDSParser does not supported 3D texture data");
+    const imageBuffers = new Array(), dataOffset = DDS_MAGIC_SIZE + DDS_HEADER_SIZE + DDS_HEADER_DX10_SIZE;
+    if (arraySize === 1)
+      imageBuffers.push(new Uint8Array(arrayBuffer, dataOffset));
+    else {
+      const pixelSize = _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMAT_TO_BYTES_PER_PIXEL[internalFormat];
+      let imageSize = 0, levelWidth = width, levelHeight = height;
+      for (let i = 0; i < mipmapCount; i++) {
+        const alignedLevelWidth = Math.max(1, levelWidth + 3 & -4), alignedLevelHeight = Math.max(1, levelHeight + 3 & -4), levelSize = alignedLevelWidth * alignedLevelHeight * pixelSize;
+        imageSize += levelSize, levelWidth = levelWidth >>> 1, levelHeight = levelHeight >>> 1;
+      }
+      let imageOffset = dataOffset;
+      for (let i = 0; i < arraySize; i++)
+        imageBuffers.push(new Uint8Array(arrayBuffer, imageOffset, imageSize)), imageOffset += imageSize;
+    }
+    return imageBuffers.map((buffer) => new _resources_CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_2__.CompressedTextureResource(buffer, {
+      format: internalFormat,
+      width,
+      height,
+      levels: mipmapCount
+    }));
+  }
+  throw formatFlags & DDPF_RGB ? new Error("DDSParser does not support uncompressed texture data.") : formatFlags & DDPF_YUV ? new Error("DDSParser does not supported YUV uncompressed texture data.") : formatFlags & DDPF_LUMINANCE ? new Error("DDSParser does not support single-channel (lumninance) texture data!") : formatFlags & DDPF_ALPHA ? new Error("DDSParser does not support single-channel (alpha) texture data!") : new Error("DDSParser failed to load a texture file due to an unknown reason!");
+}
+;
+//# sourceMappingURL=parseDDS.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseKTX.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/parsers/parseKTX.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FORMATS_TO_COMPONENTS: () => (/* binding */ FORMATS_TO_COMPONENTS),
+/* harmony export */   TYPES_TO_BYTES_PER_COMPONENT: () => (/* binding */ TYPES_TO_BYTES_PER_COMPONENT),
+/* harmony export */   TYPES_TO_BYTES_PER_PIXEL: () => (/* binding */ TYPES_TO_BYTES_PER_PIXEL),
+/* harmony export */   parseKTX: () => (/* binding */ parseKTX)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _const_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../const.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/const.mjs");
+/* harmony import */ var _resources_index_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../resources/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/index.mjs");
+/* harmony import */ var _resources_CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../resources/CompressedTextureResource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/CompressedTextureResource.mjs");
+
+
+
+
+const FILE_IDENTIFIER = [171, 75, 84, 88, 32, 49, 49, 187, 13, 10, 26, 10], ENDIANNESS = 67305985, KTX_FIELDS = {
+  FILE_IDENTIFIER: 0,
+  ENDIANNESS: 12,
+  GL_TYPE: 16,
+  GL_TYPE_SIZE: 20,
+  GL_FORMAT: 24,
+  GL_INTERNAL_FORMAT: 28,
+  GL_BASE_INTERNAL_FORMAT: 32,
+  PIXEL_WIDTH: 36,
+  PIXEL_HEIGHT: 40,
+  PIXEL_DEPTH: 44,
+  NUMBER_OF_ARRAY_ELEMENTS: 48,
+  NUMBER_OF_FACES: 52,
+  NUMBER_OF_MIPMAP_LEVELS: 56,
+  BYTES_OF_KEY_VALUE_DATA: 60
+}, FILE_HEADER_SIZE = 64, TYPES_TO_BYTES_PER_COMPONENT = {
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_BYTE]: 1,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_SHORT]: 2,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.INT]: 4,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_INT]: 4,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.FLOAT]: 4,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.HALF_FLOAT]: 8
+}, FORMATS_TO_COMPONENTS = {
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RGBA]: 4,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RGB]: 3,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RG]: 2,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RED]: 1,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.LUMINANCE]: 1,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.LUMINANCE_ALPHA]: 2,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.ALPHA]: 1
+}, TYPES_TO_BYTES_PER_PIXEL = {
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_SHORT_4_4_4_4]: 2,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_SHORT_5_5_5_1]: 2,
+  [_pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_SHORT_5_6_5]: 2
+};
+function parseKTX(url, arrayBuffer, loadKeyValueData = !1) {
+  const dataView = new DataView(arrayBuffer);
+  if (!validate(url, dataView))
+    return null;
+  const littleEndian = dataView.getUint32(KTX_FIELDS.ENDIANNESS, !0) === ENDIANNESS, glType = dataView.getUint32(KTX_FIELDS.GL_TYPE, littleEndian), glFormat = dataView.getUint32(KTX_FIELDS.GL_FORMAT, littleEndian), glInternalFormat = dataView.getUint32(KTX_FIELDS.GL_INTERNAL_FORMAT, littleEndian), pixelWidth = dataView.getUint32(KTX_FIELDS.PIXEL_WIDTH, littleEndian), pixelHeight = dataView.getUint32(KTX_FIELDS.PIXEL_HEIGHT, littleEndian) || 1, pixelDepth = dataView.getUint32(KTX_FIELDS.PIXEL_DEPTH, littleEndian) || 1, numberOfArrayElements = dataView.getUint32(KTX_FIELDS.NUMBER_OF_ARRAY_ELEMENTS, littleEndian) || 1, numberOfFaces = dataView.getUint32(KTX_FIELDS.NUMBER_OF_FACES, littleEndian), numberOfMipmapLevels = dataView.getUint32(KTX_FIELDS.NUMBER_OF_MIPMAP_LEVELS, littleEndian), bytesOfKeyValueData = dataView.getUint32(KTX_FIELDS.BYTES_OF_KEY_VALUE_DATA, littleEndian);
+  if (pixelHeight === 0 || pixelDepth !== 1)
+    throw new Error("Only 2D textures are supported");
+  if (numberOfFaces !== 1)
+    throw new Error("CubeTextures are not supported by KTXLoader yet!");
+  if (numberOfArrayElements !== 1)
+    throw new Error("WebGL does not support array textures");
+  const blockWidth = 4, blockHeight = 4, alignedWidth = pixelWidth + 3 & -4, alignedHeight = pixelHeight + 3 & -4, imageBuffers = new Array(numberOfArrayElements);
+  let imagePixels = pixelWidth * pixelHeight;
+  glType === 0 && (imagePixels = alignedWidth * alignedHeight);
+  let imagePixelByteSize;
+  if (glType !== 0 ? TYPES_TO_BYTES_PER_COMPONENT[glType] ? imagePixelByteSize = TYPES_TO_BYTES_PER_COMPONENT[glType] * FORMATS_TO_COMPONENTS[glFormat] : imagePixelByteSize = TYPES_TO_BYTES_PER_PIXEL[glType] : imagePixelByteSize = _const_mjs__WEBPACK_IMPORTED_MODULE_1__.INTERNAL_FORMAT_TO_BYTES_PER_PIXEL[glInternalFormat], imagePixelByteSize === void 0)
+    throw new Error("Unable to resolve the pixel format stored in the *.ktx file!");
+  const kvData = loadKeyValueData ? parseKvData(dataView, bytesOfKeyValueData, littleEndian) : null;
+  let mipByteSize = imagePixels * imagePixelByteSize, mipWidth = pixelWidth, mipHeight = pixelHeight, alignedMipWidth = alignedWidth, alignedMipHeight = alignedHeight, imageOffset = FILE_HEADER_SIZE + bytesOfKeyValueData;
+  for (let mipmapLevel = 0; mipmapLevel < numberOfMipmapLevels; mipmapLevel++) {
+    const imageSize = dataView.getUint32(imageOffset, littleEndian);
+    let elementOffset = imageOffset + 4;
+    for (let arrayElement = 0; arrayElement < numberOfArrayElements; arrayElement++) {
+      let mips = imageBuffers[arrayElement];
+      mips || (mips = imageBuffers[arrayElement] = new Array(numberOfMipmapLevels)), mips[mipmapLevel] = {
+        levelID: mipmapLevel,
+        // don't align mipWidth when texture not compressed! (glType not zero)
+        levelWidth: numberOfMipmapLevels > 1 || glType !== 0 ? mipWidth : alignedMipWidth,
+        levelHeight: numberOfMipmapLevels > 1 || glType !== 0 ? mipHeight : alignedMipHeight,
+        levelBuffer: new Uint8Array(arrayBuffer, elementOffset, mipByteSize)
+      }, elementOffset += mipByteSize;
+    }
+    imageOffset += imageSize + 4, imageOffset = imageOffset % 4 !== 0 ? imageOffset + 4 - imageOffset % 4 : imageOffset, mipWidth = mipWidth >> 1 || 1, mipHeight = mipHeight >> 1 || 1, alignedMipWidth = mipWidth + blockWidth - 1 & ~(blockWidth - 1), alignedMipHeight = mipHeight + blockHeight - 1 & ~(blockHeight - 1), mipByteSize = alignedMipWidth * alignedMipHeight * imagePixelByteSize;
+  }
+  return glType !== 0 ? {
+    uncompressed: imageBuffers.map((levelBuffers) => {
+      let buffer = levelBuffers[0].levelBuffer, convertToInt = !1;
+      return glType === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.FLOAT ? buffer = new Float32Array(
+        levelBuffers[0].levelBuffer.buffer,
+        levelBuffers[0].levelBuffer.byteOffset,
+        levelBuffers[0].levelBuffer.byteLength / 4
+      ) : glType === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_INT ? (convertToInt = !0, buffer = new Uint32Array(
+        levelBuffers[0].levelBuffer.buffer,
+        levelBuffers[0].levelBuffer.byteOffset,
+        levelBuffers[0].levelBuffer.byteLength / 4
+      )) : glType === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.INT && (convertToInt = !0, buffer = new Int32Array(
+        levelBuffers[0].levelBuffer.buffer,
+        levelBuffers[0].levelBuffer.byteOffset,
+        levelBuffers[0].levelBuffer.byteLength / 4
+      )), {
+        resource: new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BufferResource(
+          buffer,
+          {
+            width: levelBuffers[0].levelWidth,
+            height: levelBuffers[0].levelHeight
+          }
+        ),
+        type: glType,
+        format: convertToInt ? convertFormatToInteger(glFormat) : glFormat
+      };
+    }),
+    kvData
+  } : {
+    compressed: imageBuffers.map((levelBuffers) => new _resources_CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_3__.CompressedTextureResource(null, {
+      format: glInternalFormat,
+      width: pixelWidth,
+      height: pixelHeight,
+      levels: numberOfMipmapLevels,
+      levelBuffers
+    })),
+    kvData
+  };
+}
+function validate(url, dataView) {
+  for (let i = 0; i < FILE_IDENTIFIER.length; i++)
+    if (dataView.getUint8(i) !== FILE_IDENTIFIER[i])
+      return console.error(`${url} is not a valid *.ktx file!`), !1;
+  return !0;
+}
+function convertFormatToInteger(format) {
+  switch (format) {
+    case _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RGBA:
+      return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RGBA_INTEGER;
+    case _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RGB:
+      return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RGB_INTEGER;
+    case _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RG:
+      return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RG_INTEGER;
+    case _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RED:
+      return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RED_INTEGER;
+    default:
+      return format;
+  }
+}
+function parseKvData(dataView, bytesOfKeyValueData, littleEndian) {
+  const kvData = /* @__PURE__ */ new Map();
+  let bytesIntoKeyValueData = 0;
+  for (; bytesIntoKeyValueData < bytesOfKeyValueData; ) {
+    const keyAndValueByteSize = dataView.getUint32(FILE_HEADER_SIZE + bytesIntoKeyValueData, littleEndian), keyAndValueByteOffset = FILE_HEADER_SIZE + bytesIntoKeyValueData + 4, valuePadding = 3 - (keyAndValueByteSize + 3) % 4;
+    if (keyAndValueByteSize === 0 || keyAndValueByteSize > bytesOfKeyValueData - bytesIntoKeyValueData) {
+      console.error("KTXLoader: keyAndValueByteSize out of bounds");
+      break;
+    }
+    let keyNulByte = 0;
+    for (; keyNulByte < keyAndValueByteSize && dataView.getUint8(keyAndValueByteOffset + keyNulByte) !== 0; keyNulByte++)
+      ;
+    if (keyNulByte === -1) {
+      console.error("KTXLoader: Failed to find null byte terminating kvData key");
+      break;
+    }
+    const key = new TextDecoder().decode(
+      new Uint8Array(dataView.buffer, keyAndValueByteOffset, keyNulByte)
+    ), value = new DataView(
+      dataView.buffer,
+      keyAndValueByteOffset + keyNulByte + 1,
+      keyAndValueByteSize - keyNulByte - 1
+    );
+    kvData.set(key, value), bytesIntoKeyValueData += 4 + keyAndValueByteSize + valuePadding;
+  }
+  return kvData;
+}
+;
+//# sourceMappingURL=parseKTX.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/BlobResource.mjs"
+/*!*************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/BlobResource.mjs ***!
+  \*************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BlobResource: () => (/* binding */ BlobResource)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+class BlobResource extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BufferResource {
+  /**
+   * @param source - The buffer/URL of the texture file.
+   * @param {PIXI.IBlobResourceOptions} [options]
+   * @param {boolean} [options.autoLoad=false] - Whether to fetch the data immediately;
+   *  you can fetch it later via {@link PIXI.BlobResource#load}.
+   * @param {number} [options.width=1] - The width in pixels.
+   * @param {number} [options.height=1] - The height in pixels.
+   * @param {1|2|4|8} [options.unpackAlignment=4] - The alignment of the pixel rows.
+   */
+  constructor(source, options = { width: 1, height: 1, autoLoad: !0 }) {
+    let origin, data;
+    typeof source == "string" ? (origin = source, data = new Uint8Array()) : (origin = null, data = source), super(data, options), this.origin = origin, this.buffer = data ? new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ViewableBuffer(data) : null, this._load = null, this.loaded = !1, this.origin !== null && options.autoLoad !== !1 && this.load(), this.origin === null && this.buffer && (this._load = Promise.resolve(this), this.loaded = !0, this.onBlobLoaded(this.buffer.rawBinaryData));
+  }
+  onBlobLoaded(_data) {
+  }
+  /** Loads the blob */
+  load() {
+    return this._load ? this._load : (this._load = fetch(this.origin).then((response) => response.blob()).then((blob) => blob.arrayBuffer()).then((arrayBuffer) => (this.data = new Uint32Array(arrayBuffer), this.buffer = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ViewableBuffer(arrayBuffer), this.loaded = !0, this.onBlobLoaded(arrayBuffer), this.update(), this)), this._load);
+  }
+}
+;
+//# sourceMappingURL=BlobResource.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/CompressedTextureResource.mjs"
+/*!**************************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/CompressedTextureResource.mjs ***!
+  \**************************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CompressedTextureResource: () => (/* binding */ CompressedTextureResource)
+/* harmony export */ });
+/* harmony import */ var _const_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../const.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/const.mjs");
+/* harmony import */ var _BlobResource_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BlobResource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/BlobResource.mjs");
+
+
+class CompressedTextureResource extends _BlobResource_mjs__WEBPACK_IMPORTED_MODULE_1__.BlobResource {
+  /**
+   * @param source - the buffer/URL holding the compressed texture data
+   * @param options
+   * @param {PIXI.INTERNAL_FORMATS} options.format - the compression format
+   * @param {number} options.width - the image width in pixels.
+   * @param {number} options.height - the image height in pixels.
+   * @param {number} [options.level=1] - the mipmap levels stored in the compressed texture, including level 0.
+   * @param {number} [options.levelBuffers] - the buffers for each mipmap level. `CompressedTextureResource` can allows you
+   *      to pass `null` for `source`, for cases where each level is stored in non-contiguous memory.
+   */
+  constructor(source, options) {
+    super(source, options), this.format = options.format, this.levels = options.levels || 1, this._width = options.width, this._height = options.height, this._extension = CompressedTextureResource._formatToExtension(this.format), (options.levelBuffers || this.buffer) && (this._levelBuffers = options.levelBuffers || CompressedTextureResource._createLevelBuffers(
+      source instanceof Uint8Array ? source : this.buffer.uint8View,
+      this.format,
+      this.levels,
+      4,
+      4,
+      // PVRTC has 8x4 blocks in 2bpp mode
+      this.width,
+      this.height
+    ));
+  }
+  /**
+   * @override
+   * @param renderer - A reference to the current renderer
+   * @param _texture - the texture
+   * @param _glTexture - texture instance for this webgl context
+   */
+  upload(renderer, _texture, _glTexture) {
+    const gl = renderer.gl;
+    if (!renderer.context.extensions[this._extension])
+      throw new Error(`${this._extension} textures are not supported on the current machine`);
+    if (!this._levelBuffers)
+      return !1;
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    for (let i = 0, j = this.levels; i < j; i++) {
+      const { levelID, levelWidth, levelHeight, levelBuffer } = this._levelBuffers[i];
+      gl.compressedTexImage2D(gl.TEXTURE_2D, levelID, this.format, levelWidth, levelHeight, 0, levelBuffer);
+    }
+    return !0;
+  }
+  /** @protected */
+  onBlobLoaded() {
+    this._levelBuffers = CompressedTextureResource._createLevelBuffers(
+      this.buffer.uint8View,
+      this.format,
+      this.levels,
+      4,
+      4,
+      // PVRTC has 8x4 blocks in 2bpp mode
+      this.width,
+      this.height
+    );
+  }
+  /**
+   * Returns the key (to ContextSystem#extensions) for the WebGL extension supporting the compression format
+   * @private
+   * @param format - the compression format to get the extension for.
+   */
+  static _formatToExtension(format) {
+    if (format >= 33776 && format <= 33779)
+      return "s3tc";
+    if (format >= 35916 && format <= 35919)
+      return "s3tc_sRGB";
+    if (format >= 37488 && format <= 37497)
+      return "etc";
+    if (format >= 35840 && format <= 35843)
+      return "pvrtc";
+    if (format === 36196)
+      return "etc1";
+    if (format === 35986 || format === 35987 || format === 34798)
+      return "atc";
+    if (format >= 36492 && format <= 36495)
+      return "bptc";
+    if (format === 37808)
+      return "astc";
+    throw new Error(`Invalid (compressed) texture format given: ${format}`);
+  }
+  /**
+   * Pre-creates buffer views for each mipmap level
+   * @private
+   * @param buffer -
+   * @param format - compression formats
+   * @param levels - mipmap levels
+   * @param blockWidth -
+   * @param blockHeight -
+   * @param imageWidth - width of the image in pixels
+   * @param imageHeight - height of the image in pixels
+   */
+  static _createLevelBuffers(buffer, format, levels, blockWidth, blockHeight, imageWidth, imageHeight) {
+    const buffers = new Array(levels);
+    let offset = buffer.byteOffset, levelWidth = imageWidth, levelHeight = imageHeight, alignedLevelWidth = levelWidth + blockWidth - 1 & ~(blockWidth - 1), alignedLevelHeight = levelHeight + blockHeight - 1 & ~(blockHeight - 1), levelSize = alignedLevelWidth * alignedLevelHeight * _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMAT_TO_BYTES_PER_PIXEL[format];
+    for (let i = 0; i < levels; i++)
+      buffers[i] = {
+        levelID: i,
+        levelWidth: levels > 1 ? levelWidth : alignedLevelWidth,
+        levelHeight: levels > 1 ? levelHeight : alignedLevelHeight,
+        levelBuffer: new Uint8Array(buffer.buffer, offset, levelSize)
+      }, offset += levelSize, levelWidth = levelWidth >> 1 || 1, levelHeight = levelHeight >> 1 || 1, alignedLevelWidth = levelWidth + blockWidth - 1 & ~(blockWidth - 1), alignedLevelHeight = levelHeight + blockHeight - 1 & ~(blockHeight - 1), levelSize = alignedLevelWidth * alignedLevelHeight * _const_mjs__WEBPACK_IMPORTED_MODULE_0__.INTERNAL_FORMAT_TO_BYTES_PER_PIXEL[format];
+    return buffers;
+  }
+}
+;
+//# sourceMappingURL=CompressedTextureResource.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/index.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/index.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BlobResource: () => (/* reexport safe */ _BlobResource_mjs__WEBPACK_IMPORTED_MODULE_0__.BlobResource),
+/* harmony export */   CompressedTextureResource: () => (/* reexport safe */ _CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_1__.CompressedTextureResource)
+/* harmony export */ });
+/* harmony import */ var _BlobResource_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BlobResource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/BlobResource.mjs");
+/* harmony import */ var _CompressedTextureResource_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CompressedTextureResource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/resources/CompressedTextureResource.mjs");
+
+
+
+//# sourceMappingURL=index.mjs.map
 
 
 /***/ },
@@ -103277,6 +109222,1877 @@ Object.defineProperties(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings, {
 
 /***/ },
 
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventBoundary.mjs"
+/*!***************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/EventBoundary.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EventBoundary: () => (/* binding */ EventBoundary)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EventTicker.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventTicker.mjs");
+/* harmony import */ var _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FederatedMouseEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedMouseEvent.mjs");
+/* harmony import */ var _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FederatedPointerEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedPointerEvent.mjs");
+/* harmony import */ var _FederatedWheelEvent_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./FederatedWheelEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedWheelEvent.mjs");
+
+
+
+
+
+const PROPAGATION_LIMIT = 2048, tempHitLocation = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), tempLocalMapping = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point();
+class EventBoundary {
+  /**
+   * @param rootTarget - The holder of the event boundary.
+   */
+  constructor(rootTarget) {
+    this.dispatch = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.EventEmitter(), this.moveOnAll = !1, this.enableGlobalMoveEvents = !0, this.mappingState = {
+      trackingData: {}
+    }, this.eventPool = /* @__PURE__ */ new Map(), this._allInteractiveElements = [], this._hitElements = [], this._isPointerMoveEvent = !1, this.rootTarget = rootTarget, this.hitPruneFn = this.hitPruneFn.bind(this), this.hitTestFn = this.hitTestFn.bind(this), this.mapPointerDown = this.mapPointerDown.bind(this), this.mapPointerMove = this.mapPointerMove.bind(this), this.mapPointerOut = this.mapPointerOut.bind(this), this.mapPointerOver = this.mapPointerOver.bind(this), this.mapPointerUp = this.mapPointerUp.bind(this), this.mapPointerUpOutside = this.mapPointerUpOutside.bind(this), this.mapWheel = this.mapWheel.bind(this), this.mappingTable = {}, this.addEventMapping("pointerdown", this.mapPointerDown), this.addEventMapping("pointermove", this.mapPointerMove), this.addEventMapping("pointerout", this.mapPointerOut), this.addEventMapping("pointerleave", this.mapPointerOut), this.addEventMapping("pointerover", this.mapPointerOver), this.addEventMapping("pointerup", this.mapPointerUp), this.addEventMapping("pointerupoutside", this.mapPointerUpOutside), this.addEventMapping("wheel", this.mapWheel);
+  }
+  /**
+   * Adds an event mapping for the event `type` handled by `fn`.
+   *
+   * Event mappings can be used to implement additional or custom events. They take an event
+   * coming from the upstream scene (or directly from the {@link PIXI.EventSystem}) and dispatch new downstream events
+   * generally trickling down and bubbling up to {@link PIXI.EventBoundary.rootTarget this.rootTarget}.
+   *
+   * To modify the semantics of existing events, the built-in mapping methods of EventBoundary should be overridden
+   * instead.
+   * @param type - The type of upstream event to map.
+   * @param fn - The mapping method. The context of this function must be bound manually, if desired.
+   */
+  addEventMapping(type, fn) {
+    this.mappingTable[type] || (this.mappingTable[type] = []), this.mappingTable[type].push({
+      fn,
+      priority: 0
+    }), this.mappingTable[type].sort((a, b) => a.priority - b.priority);
+  }
+  /**
+   * Dispatches the given event
+   * @param e
+   * @param type
+   */
+  dispatchEvent(e, type) {
+    e.propagationStopped = !1, e.propagationImmediatelyStopped = !1, this.propagate(e, type), this.dispatch.emit(type || e.type, e);
+  }
+  /**
+   * Maps the given upstream event through the event boundary and propagates it downstream.
+   * @param e
+   */
+  mapEvent(e) {
+    if (!this.rootTarget)
+      return;
+    const mappers = this.mappingTable[e.type];
+    if (mappers)
+      for (let i = 0, j = mappers.length; i < j; i++)
+        mappers[i].fn(e);
+    else
+      console.warn(`[EventBoundary]: Event mapping not defined for ${e.type}`);
+  }
+  /**
+   * Finds the DisplayObject that is the target of a event at the given coordinates.
+   *
+   * The passed (x,y) coordinates are in the world space above this event boundary.
+   * @param x
+   * @param y
+   */
+  hitTest(x, y) {
+    _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_1__.EventsTicker.pauseUpdate = !0;
+    const fn = this._isPointerMoveEvent && this.enableGlobalMoveEvents ? "hitTestMoveRecursive" : "hitTestRecursive", invertedPath = this[fn](
+      this.rootTarget,
+      this.rootTarget.eventMode,
+      tempHitLocation.set(x, y),
+      this.hitTestFn,
+      this.hitPruneFn
+    );
+    return invertedPath && invertedPath[0];
+  }
+  /**
+   * Propagate the passed event from from {@link PIXI.EventBoundary.rootTarget this.rootTarget} to its
+   * target {@code e.target}.
+   * @param e - The event to propagate.
+   * @param type
+   */
+  propagate(e, type) {
+    if (!e.target)
+      return;
+    const composedPath = e.composedPath();
+    e.eventPhase = e.CAPTURING_PHASE;
+    for (let i = 0, j = composedPath.length - 1; i < j; i++)
+      if (e.currentTarget = composedPath[i], this.notifyTarget(e, type), e.propagationStopped || e.propagationImmediatelyStopped)
+        return;
+    if (e.eventPhase = e.AT_TARGET, e.currentTarget = e.target, this.notifyTarget(e, type), !(e.propagationStopped || e.propagationImmediatelyStopped)) {
+      e.eventPhase = e.BUBBLING_PHASE;
+      for (let i = composedPath.length - 2; i >= 0; i--)
+        if (e.currentTarget = composedPath[i], this.notifyTarget(e, type), e.propagationStopped || e.propagationImmediatelyStopped)
+          return;
+    }
+  }
+  /**
+   * Emits the event {@code e} to all interactive display objects. The event is propagated in the bubbling phase always.
+   *
+   * This is used in the `globalpointermove` event.
+   * @param e - The emitted event.
+   * @param type - The listeners to notify.
+   * @param targets - The targets to notify.
+   */
+  all(e, type, targets = this._allInteractiveElements) {
+    if (targets.length === 0)
+      return;
+    e.eventPhase = e.BUBBLING_PHASE;
+    const events = Array.isArray(type) ? type : [type];
+    for (let i = targets.length - 1; i >= 0; i--)
+      events.forEach((event) => {
+        e.currentTarget = targets[i], this.notifyTarget(e, event);
+      });
+  }
+  /**
+   * Finds the propagation path from {@link PIXI.EventBoundary.rootTarget rootTarget} to the passed
+   * {@code target}. The last element in the path is {@code target}.
+   * @param target
+   */
+  propagationPath(target) {
+    const propagationPath = [target];
+    for (let i = 0; i < PROPAGATION_LIMIT && target !== this.rootTarget; i++) {
+      if (!target.parent)
+        throw new Error("Cannot find propagation path to disconnected target");
+      propagationPath.push(target.parent), target = target.parent;
+    }
+    return propagationPath.reverse(), propagationPath;
+  }
+  hitTestMoveRecursive(currentTarget, eventMode, location, testFn, pruneFn, ignore = !1) {
+    let shouldReturn = !1;
+    if (this._interactivePrune(currentTarget))
+      return null;
+    if ((currentTarget.eventMode === "dynamic" || eventMode === "dynamic") && (_EventTicker_mjs__WEBPACK_IMPORTED_MODULE_1__.EventsTicker.pauseUpdate = !1), currentTarget.interactiveChildren && currentTarget.children) {
+      const children = currentTarget.children;
+      for (let i = children.length - 1; i >= 0; i--) {
+        const child = children[i], nestedHit = this.hitTestMoveRecursive(
+          child,
+          this._isInteractive(eventMode) ? eventMode : child.eventMode,
+          location,
+          testFn,
+          pruneFn,
+          ignore || pruneFn(currentTarget, location)
+        );
+        if (nestedHit) {
+          if (nestedHit.length > 0 && !nestedHit[nestedHit.length - 1].parent)
+            continue;
+          const isInteractive = currentTarget.isInteractive();
+          (nestedHit.length > 0 || isInteractive) && (isInteractive && this._allInteractiveElements.push(currentTarget), nestedHit.push(currentTarget)), this._hitElements.length === 0 && (this._hitElements = nestedHit), shouldReturn = !0;
+        }
+      }
+    }
+    const isInteractiveMode = this._isInteractive(eventMode), isInteractiveTarget = currentTarget.isInteractive();
+    return isInteractiveMode && isInteractiveTarget && this._allInteractiveElements.push(currentTarget), ignore || this._hitElements.length > 0 ? null : shouldReturn ? this._hitElements : isInteractiveMode && !pruneFn(currentTarget, location) && testFn(currentTarget, location) ? isInteractiveTarget ? [currentTarget] : [] : null;
+  }
+  /**
+   * Recursive implementation for {@link PIXI.EventBoundary.hitTest hitTest}.
+   * @param currentTarget - The DisplayObject that is to be hit tested.
+   * @param eventMode - The event mode for the `currentTarget` or one of its parents.
+   * @param location - The location that is being tested for overlap.
+   * @param testFn - Callback that determines whether the target passes hit testing. This callback
+   *  can assume that `pruneFn` failed to prune the display object.
+   * @param pruneFn - Callback that determiness whether the target and all of its children
+   *  cannot pass the hit test. It is used as a preliminary optimization to prune entire subtrees
+   *  of the scene graph.
+   * @returns An array holding the hit testing target and all its ancestors in order. The first element
+   *  is the target itself and the last is {@link PIXI.EventBoundary.rootTarget rootTarget}. This is the opposite
+   *  order w.r.t. the propagation path. If no hit testing target is found, null is returned.
+   */
+  hitTestRecursive(currentTarget, eventMode, location, testFn, pruneFn) {
+    if (this._interactivePrune(currentTarget) || pruneFn(currentTarget, location))
+      return null;
+    if ((currentTarget.eventMode === "dynamic" || eventMode === "dynamic") && (_EventTicker_mjs__WEBPACK_IMPORTED_MODULE_1__.EventsTicker.pauseUpdate = !1), currentTarget.interactiveChildren && currentTarget.children) {
+      const children = currentTarget.children;
+      for (let i = children.length - 1; i >= 0; i--) {
+        const child = children[i], nestedHit = this.hitTestRecursive(
+          child,
+          this._isInteractive(eventMode) ? eventMode : child.eventMode,
+          location,
+          testFn,
+          pruneFn
+        );
+        if (nestedHit) {
+          if (nestedHit.length > 0 && !nestedHit[nestedHit.length - 1].parent)
+            continue;
+          const isInteractive = currentTarget.isInteractive();
+          return (nestedHit.length > 0 || isInteractive) && nestedHit.push(currentTarget), nestedHit;
+        }
+      }
+    }
+    const isInteractiveMode = this._isInteractive(eventMode), isInteractiveTarget = currentTarget.isInteractive();
+    return isInteractiveMode && testFn(currentTarget, location) ? isInteractiveTarget ? [currentTarget] : [] : null;
+  }
+  _isInteractive(int) {
+    return int === "static" || int === "dynamic";
+  }
+  _interactivePrune(displayObject) {
+    return !!(!displayObject || displayObject.isMask || !displayObject.visible || !displayObject.renderable || displayObject.eventMode === "none" || displayObject.eventMode === "passive" && !displayObject.interactiveChildren || displayObject.isMask);
+  }
+  /**
+   * Checks whether the display object or any of its children cannot pass the hit test at all.
+   *
+   * {@link PIXI.EventBoundary}'s implementation uses the {@link PIXI.DisplayObject.hitArea hitArea}
+   * and {@link PIXI.DisplayObject._mask} for pruning.
+   * @param displayObject
+   * @param location
+   */
+  hitPruneFn(displayObject, location) {
+    if (displayObject.hitArea && (displayObject.worldTransform.applyInverse(location, tempLocalMapping), !displayObject.hitArea.contains(tempLocalMapping.x, tempLocalMapping.y)))
+      return !0;
+    if (displayObject._mask) {
+      const maskObject = displayObject._mask.isMaskData ? displayObject._mask.maskObject : displayObject._mask;
+      if (maskObject && !maskObject.containsPoint?.(location))
+        return !0;
+    }
+    return !1;
+  }
+  /**
+   * Checks whether the display object passes hit testing for the given location.
+   * @param displayObject
+   * @param location
+   * @returns - Whether `displayObject` passes hit testing for `location`.
+   */
+  hitTestFn(displayObject, location) {
+    return displayObject.eventMode === "passive" ? !1 : displayObject.hitArea ? !0 : displayObject.containsPoint ? displayObject.containsPoint(location) : !1;
+  }
+  /**
+   * Notify all the listeners to the event's `currentTarget`.
+   *
+   * If the `currentTarget` contains the property `on<type>`, then it is called here,
+   * simulating the behavior from version 6.x and prior.
+   * @param e - The event passed to the target.
+   * @param type
+   */
+  notifyTarget(e, type) {
+    type = type ?? e.type;
+    const handlerKey = `on${type}`;
+    e.currentTarget[handlerKey]?.(e);
+    const key = e.eventPhase === e.CAPTURING_PHASE || e.eventPhase === e.AT_TARGET ? `${type}capture` : type;
+    this.notifyListeners(e, key), e.eventPhase === e.AT_TARGET && this.notifyListeners(e, type);
+  }
+  /**
+   * Maps the upstream `pointerdown` events to a downstream `pointerdown` event.
+   *
+   * `touchstart`, `rightdown`, `mousedown` events are also dispatched for specific pointer types.
+   * @param from
+   */
+  mapPointerDown(from) {
+    if (!(from instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent)) {
+      console.warn("EventBoundary cannot map a non-pointer event as a pointer event");
+      return;
+    }
+    const e = this.createPointerEvent(from);
+    if (this.dispatchEvent(e, "pointerdown"), e.pointerType === "touch")
+      this.dispatchEvent(e, "touchstart");
+    else if (e.pointerType === "mouse" || e.pointerType === "pen") {
+      const isRightButton = e.button === 2;
+      this.dispatchEvent(e, isRightButton ? "rightdown" : "mousedown");
+    }
+    const trackingData = this.trackingData(from.pointerId);
+    trackingData.pressTargetsByButton[from.button] = e.composedPath(), this.freeEvent(e);
+  }
+  /**
+   * Maps the upstream `pointermove` to downstream `pointerout`, `pointerover`, and `pointermove` events, in that order.
+   *
+   * The tracking data for the specific pointer has an updated `overTarget`. `mouseout`, `mouseover`,
+   * `mousemove`, and `touchmove` events are fired as well for specific pointer types.
+   * @param from - The upstream `pointermove` event.
+   */
+  mapPointerMove(from) {
+    if (!(from instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent)) {
+      console.warn("EventBoundary cannot map a non-pointer event as a pointer event");
+      return;
+    }
+    this._allInteractiveElements.length = 0, this._hitElements.length = 0, this._isPointerMoveEvent = !0;
+    const e = this.createPointerEvent(from);
+    this._isPointerMoveEvent = !1;
+    const isMouse = e.pointerType === "mouse" || e.pointerType === "pen", trackingData = this.trackingData(from.pointerId), outTarget = this.findMountedTarget(trackingData.overTargets);
+    if (trackingData.overTargets?.length > 0 && outTarget !== e.target) {
+      const outType = from.type === "mousemove" ? "mouseout" : "pointerout", outEvent = this.createPointerEvent(from, outType, outTarget);
+      if (this.dispatchEvent(outEvent, "pointerout"), isMouse && this.dispatchEvent(outEvent, "mouseout"), !e.composedPath().includes(outTarget)) {
+        const leaveEvent = this.createPointerEvent(from, "pointerleave", outTarget);
+        for (leaveEvent.eventPhase = leaveEvent.AT_TARGET; leaveEvent.target && !e.composedPath().includes(leaveEvent.target); )
+          leaveEvent.currentTarget = leaveEvent.target, this.notifyTarget(leaveEvent), isMouse && this.notifyTarget(leaveEvent, "mouseleave"), leaveEvent.target = leaveEvent.target.parent;
+        this.freeEvent(leaveEvent);
+      }
+      this.freeEvent(outEvent);
+    }
+    if (outTarget !== e.target) {
+      const overType = from.type === "mousemove" ? "mouseover" : "pointerover", overEvent = this.clonePointerEvent(e, overType);
+      this.dispatchEvent(overEvent, "pointerover"), isMouse && this.dispatchEvent(overEvent, "mouseover");
+      let overTargetAncestor = outTarget?.parent;
+      for (; overTargetAncestor && overTargetAncestor !== this.rootTarget.parent && overTargetAncestor !== e.target; )
+        overTargetAncestor = overTargetAncestor.parent;
+      if (!overTargetAncestor || overTargetAncestor === this.rootTarget.parent) {
+        const enterEvent = this.clonePointerEvent(e, "pointerenter");
+        for (enterEvent.eventPhase = enterEvent.AT_TARGET; enterEvent.target && enterEvent.target !== outTarget && enterEvent.target !== this.rootTarget.parent; )
+          enterEvent.currentTarget = enterEvent.target, this.notifyTarget(enterEvent), isMouse && this.notifyTarget(enterEvent, "mouseenter"), enterEvent.target = enterEvent.target.parent;
+        this.freeEvent(enterEvent);
+      }
+      this.freeEvent(overEvent);
+    }
+    const allMethods = [], allowGlobalPointerEvents = this.enableGlobalMoveEvents ?? !0;
+    this.moveOnAll ? allMethods.push("pointermove") : this.dispatchEvent(e, "pointermove"), allowGlobalPointerEvents && allMethods.push("globalpointermove"), e.pointerType === "touch" && (this.moveOnAll ? allMethods.splice(1, 0, "touchmove") : this.dispatchEvent(e, "touchmove"), allowGlobalPointerEvents && allMethods.push("globaltouchmove")), isMouse && (this.moveOnAll ? allMethods.splice(1, 0, "mousemove") : this.dispatchEvent(e, "mousemove"), allowGlobalPointerEvents && allMethods.push("globalmousemove"), this.cursor = e.target?.cursor), allMethods.length > 0 && this.all(e, allMethods), this._allInteractiveElements.length = 0, this._hitElements.length = 0, trackingData.overTargets = e.composedPath(), this.freeEvent(e);
+  }
+  /**
+   * Maps the upstream `pointerover` to downstream `pointerover` and `pointerenter` events, in that order.
+   *
+   * The tracking data for the specific pointer gets a new `overTarget`.
+   * @param from - The upstream `pointerover` event.
+   */
+  mapPointerOver(from) {
+    if (!(from instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent)) {
+      console.warn("EventBoundary cannot map a non-pointer event as a pointer event");
+      return;
+    }
+    const trackingData = this.trackingData(from.pointerId), e = this.createPointerEvent(from), isMouse = e.pointerType === "mouse" || e.pointerType === "pen";
+    this.dispatchEvent(e, "pointerover"), isMouse && this.dispatchEvent(e, "mouseover"), e.pointerType === "mouse" && (this.cursor = e.target?.cursor);
+    const enterEvent = this.clonePointerEvent(e, "pointerenter");
+    for (enterEvent.eventPhase = enterEvent.AT_TARGET; enterEvent.target && enterEvent.target !== this.rootTarget.parent; )
+      enterEvent.currentTarget = enterEvent.target, this.notifyTarget(enterEvent), isMouse && this.notifyTarget(enterEvent, "mouseenter"), enterEvent.target = enterEvent.target.parent;
+    trackingData.overTargets = e.composedPath(), this.freeEvent(e), this.freeEvent(enterEvent);
+  }
+  /**
+   * Maps the upstream `pointerout` to downstream `pointerout`, `pointerleave` events, in that order.
+   *
+   * The tracking data for the specific pointer is cleared of a `overTarget`.
+   * @param from - The upstream `pointerout` event.
+   */
+  mapPointerOut(from) {
+    if (!(from instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent)) {
+      console.warn("EventBoundary cannot map a non-pointer event as a pointer event");
+      return;
+    }
+    const trackingData = this.trackingData(from.pointerId);
+    if (trackingData.overTargets) {
+      const isMouse = from.pointerType === "mouse" || from.pointerType === "pen", outTarget = this.findMountedTarget(trackingData.overTargets), outEvent = this.createPointerEvent(from, "pointerout", outTarget);
+      this.dispatchEvent(outEvent), isMouse && this.dispatchEvent(outEvent, "mouseout");
+      const leaveEvent = this.createPointerEvent(from, "pointerleave", outTarget);
+      for (leaveEvent.eventPhase = leaveEvent.AT_TARGET; leaveEvent.target && leaveEvent.target !== this.rootTarget.parent; )
+        leaveEvent.currentTarget = leaveEvent.target, this.notifyTarget(leaveEvent), isMouse && this.notifyTarget(leaveEvent, "mouseleave"), leaveEvent.target = leaveEvent.target.parent;
+      trackingData.overTargets = null, this.freeEvent(outEvent), this.freeEvent(leaveEvent);
+    }
+    this.cursor = null;
+  }
+  /**
+   * Maps the upstream `pointerup` event to downstream `pointerup`, `pointerupoutside`,
+   * and `click`/`rightclick`/`pointertap` events, in that order.
+   *
+   * The `pointerupoutside` event bubbles from the original `pointerdown` target to the most specific
+   * ancestor of the `pointerdown` and `pointerup` targets, which is also the `click` event's target. `touchend`,
+   * `rightup`, `mouseup`, `touchendoutside`, `rightupoutside`, `mouseupoutside`, and `tap` are fired as well for
+   * specific pointer types.
+   * @param from - The upstream `pointerup` event.
+   */
+  mapPointerUp(from) {
+    if (!(from instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent)) {
+      console.warn("EventBoundary cannot map a non-pointer event as a pointer event");
+      return;
+    }
+    const now = performance.now(), e = this.createPointerEvent(from);
+    if (this.dispatchEvent(e, "pointerup"), e.pointerType === "touch")
+      this.dispatchEvent(e, "touchend");
+    else if (e.pointerType === "mouse" || e.pointerType === "pen") {
+      const isRightButton = e.button === 2;
+      this.dispatchEvent(e, isRightButton ? "rightup" : "mouseup");
+    }
+    const trackingData = this.trackingData(from.pointerId), pressTarget = this.findMountedTarget(trackingData.pressTargetsByButton[from.button]);
+    let clickTarget = pressTarget;
+    if (pressTarget && !e.composedPath().includes(pressTarget)) {
+      let currentTarget = pressTarget;
+      for (; currentTarget && !e.composedPath().includes(currentTarget); ) {
+        if (e.currentTarget = currentTarget, this.notifyTarget(e, "pointerupoutside"), e.pointerType === "touch")
+          this.notifyTarget(e, "touchendoutside");
+        else if (e.pointerType === "mouse" || e.pointerType === "pen") {
+          const isRightButton = e.button === 2;
+          this.notifyTarget(e, isRightButton ? "rightupoutside" : "mouseupoutside");
+        }
+        currentTarget = currentTarget.parent;
+      }
+      delete trackingData.pressTargetsByButton[from.button], clickTarget = currentTarget;
+    }
+    if (clickTarget) {
+      const clickEvent = this.clonePointerEvent(e, "click");
+      clickEvent.target = clickTarget, clickEvent.path = null, trackingData.clicksByButton[from.button] || (trackingData.clicksByButton[from.button] = {
+        clickCount: 0,
+        target: clickEvent.target,
+        timeStamp: now
+      });
+      const clickHistory = trackingData.clicksByButton[from.button];
+      if (clickHistory.target === clickEvent.target && now - clickHistory.timeStamp < 200 ? ++clickHistory.clickCount : clickHistory.clickCount = 1, clickHistory.target = clickEvent.target, clickHistory.timeStamp = now, clickEvent.detail = clickHistory.clickCount, clickEvent.pointerType === "mouse") {
+        const isRightButton = clickEvent.button === 2;
+        this.dispatchEvent(clickEvent, isRightButton ? "rightclick" : "click");
+      } else
+        clickEvent.pointerType === "touch" && this.dispatchEvent(clickEvent, "tap");
+      this.dispatchEvent(clickEvent, "pointertap"), this.freeEvent(clickEvent);
+    }
+    this.freeEvent(e);
+  }
+  /**
+   * Maps the upstream `pointerupoutside` event to a downstream `pointerupoutside` event, bubbling from the original
+   * `pointerdown` target to `rootTarget`.
+   *
+   * (The most specific ancestor of the `pointerdown` event and the `pointerup` event must the
+   * `{@link PIXI.EventBoundary}'s root because the `pointerup` event occurred outside of the boundary.)
+   *
+   * `touchendoutside`, `mouseupoutside`, and `rightupoutside` events are fired as well for specific pointer
+   * types. The tracking data for the specific pointer is cleared of a `pressTarget`.
+   * @param from - The upstream `pointerupoutside` event.
+   */
+  mapPointerUpOutside(from) {
+    if (!(from instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent)) {
+      console.warn("EventBoundary cannot map a non-pointer event as a pointer event");
+      return;
+    }
+    const trackingData = this.trackingData(from.pointerId), pressTarget = this.findMountedTarget(trackingData.pressTargetsByButton[from.button]), e = this.createPointerEvent(from);
+    if (pressTarget) {
+      let currentTarget = pressTarget;
+      for (; currentTarget; )
+        e.currentTarget = currentTarget, this.notifyTarget(e, "pointerupoutside"), e.pointerType === "touch" ? this.notifyTarget(e, "touchendoutside") : (e.pointerType === "mouse" || e.pointerType === "pen") && this.notifyTarget(e, e.button === 2 ? "rightupoutside" : "mouseupoutside"), currentTarget = currentTarget.parent;
+      delete trackingData.pressTargetsByButton[from.button];
+    }
+    this.freeEvent(e);
+  }
+  /**
+   * Maps the upstream `wheel` event to a downstream `wheel` event.
+   * @param from - The upstream `wheel` event.
+   */
+  mapWheel(from) {
+    if (!(from instanceof _FederatedWheelEvent_mjs__WEBPACK_IMPORTED_MODULE_4__.FederatedWheelEvent)) {
+      console.warn("EventBoundary cannot map a non-wheel event as a wheel event");
+      return;
+    }
+    const wheelEvent = this.createWheelEvent(from);
+    this.dispatchEvent(wheelEvent), this.freeEvent(wheelEvent);
+  }
+  /**
+   * Finds the most specific event-target in the given propagation path that is still mounted in the scene graph.
+   *
+   * This is used to find the correct `pointerup` and `pointerout` target in the case that the original `pointerdown`
+   * or `pointerover` target was unmounted from the scene graph.
+   * @param propagationPath - The propagation path was valid in the past.
+   * @returns - The most specific event-target still mounted at the same location in the scene graph.
+   */
+  findMountedTarget(propagationPath) {
+    if (!propagationPath)
+      return null;
+    let currentTarget = propagationPath[0];
+    for (let i = 1; i < propagationPath.length && propagationPath[i].parent === currentTarget; i++)
+      currentTarget = propagationPath[i];
+    return currentTarget;
+  }
+  /**
+   * Creates an event whose {@code originalEvent} is {@code from}, with an optional `type` and `target` override.
+   *
+   * The event is allocated using {@link PIXI.EventBoundary#allocateEvent this.allocateEvent}.
+   * @param from - The {@code originalEvent} for the returned event.
+   * @param [type=from.type] - The type of the returned event.
+   * @param target - The target of the returned event.
+   */
+  createPointerEvent(from, type, target) {
+    const event = this.allocateEvent(_FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent);
+    return this.copyPointerData(from, event), this.copyMouseData(from, event), this.copyData(from, event), event.nativeEvent = from.nativeEvent, event.originalEvent = from, event.target = target ?? this.hitTest(event.global.x, event.global.y) ?? this._hitElements[0], typeof type == "string" && (event.type = type), event;
+  }
+  /**
+   * Creates a wheel event whose {@code originalEvent} is {@code from}.
+   *
+   * The event is allocated using {@link PIXI.EventBoundary#allocateEvent this.allocateEvent}.
+   * @param from - The upstream wheel event.
+   */
+  createWheelEvent(from) {
+    const event = this.allocateEvent(_FederatedWheelEvent_mjs__WEBPACK_IMPORTED_MODULE_4__.FederatedWheelEvent);
+    return this.copyWheelData(from, event), this.copyMouseData(from, event), this.copyData(from, event), event.nativeEvent = from.nativeEvent, event.originalEvent = from, event.target = this.hitTest(event.global.x, event.global.y), event;
+  }
+  /**
+   * Clones the event {@code from}, with an optional {@code type} override.
+   *
+   * The event is allocated using {@link PIXI.EventBoundary#allocateEvent this.allocateEvent}.
+   * @param from - The event to clone.
+   * @param [type=from.type] - The type of the returned event.
+   */
+  clonePointerEvent(from, type) {
+    const event = this.allocateEvent(_FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent);
+    return event.nativeEvent = from.nativeEvent, event.originalEvent = from.originalEvent, this.copyPointerData(from, event), this.copyMouseData(from, event), this.copyData(from, event), event.target = from.target, event.path = from.composedPath().slice(), event.type = type ?? event.type, event;
+  }
+  /**
+   * Copies wheel {@link PIXI.FederatedWheelEvent} data from {@code from} into {@code to}.
+   *
+   * The following properties are copied:
+   * + deltaMode
+   * + deltaX
+   * + deltaY
+   * + deltaZ
+   * @param from
+   * @param to
+   */
+  copyWheelData(from, to) {
+    to.deltaMode = from.deltaMode, to.deltaX = from.deltaX, to.deltaY = from.deltaY, to.deltaZ = from.deltaZ;
+  }
+  /**
+   * Copies pointer {@link PIXI.FederatedPointerEvent} data from {@code from} into {@code to}.
+   *
+   * The following properties are copied:
+   * + pointerId
+   * + width
+   * + height
+   * + isPrimary
+   * + pointerType
+   * + pressure
+   * + tangentialPressure
+   * + tiltX
+   * + tiltY
+   * @param from
+   * @param to
+   */
+  copyPointerData(from, to) {
+    from instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent && to instanceof _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent && (to.pointerId = from.pointerId, to.width = from.width, to.height = from.height, to.isPrimary = from.isPrimary, to.pointerType = from.pointerType, to.pressure = from.pressure, to.tangentialPressure = from.tangentialPressure, to.tiltX = from.tiltX, to.tiltY = from.tiltY, to.twist = from.twist);
+  }
+  /**
+   * Copies mouse {@link PIXI.FederatedMouseEvent} data from {@code from} to {@code to}.
+   *
+   * The following properties are copied:
+   * + altKey
+   * + button
+   * + buttons
+   * + clientX
+   * + clientY
+   * + metaKey
+   * + movementX
+   * + movementY
+   * + pageX
+   * + pageY
+   * + x
+   * + y
+   * + screen
+   * + shiftKey
+   * + global
+   * @param from
+   * @param to
+   */
+  copyMouseData(from, to) {
+    from instanceof _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_2__.FederatedMouseEvent && to instanceof _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_2__.FederatedMouseEvent && (to.altKey = from.altKey, to.button = from.button, to.buttons = from.buttons, to.client.copyFrom(from.client), to.ctrlKey = from.ctrlKey, to.metaKey = from.metaKey, to.movement.copyFrom(from.movement), to.screen.copyFrom(from.screen), to.shiftKey = from.shiftKey, to.global.copyFrom(from.global));
+  }
+  /**
+   * Copies base {@link PIXI.FederatedEvent} data from {@code from} into {@code to}.
+   *
+   * The following properties are copied:
+   * + isTrusted
+   * + srcElement
+   * + timeStamp
+   * + type
+   * @param from - The event to copy data from.
+   * @param to - The event to copy data into.
+   */
+  copyData(from, to) {
+    to.isTrusted = from.isTrusted, to.srcElement = from.srcElement, to.timeStamp = performance.now(), to.type = from.type, to.detail = from.detail, to.view = from.view, to.which = from.which, to.layer.copyFrom(from.layer), to.page.copyFrom(from.page);
+  }
+  /**
+   * @param id - The pointer ID.
+   * @returns The tracking data stored for the given pointer. If no data exists, a blank
+   *  state will be created.
+   */
+  trackingData(id) {
+    return this.mappingState.trackingData[id] || (this.mappingState.trackingData[id] = {
+      pressTargetsByButton: {},
+      clicksByButton: {},
+      overTarget: null
+    }), this.mappingState.trackingData[id];
+  }
+  /**
+   * Allocate a specific type of event from {@link PIXI.EventBoundary#eventPool this.eventPool}.
+   *
+   * This allocation is constructor-agnostic, as long as it only takes one argument - this event
+   * boundary.
+   * @param constructor - The event's constructor.
+   */
+  allocateEvent(constructor) {
+    this.eventPool.has(constructor) || this.eventPool.set(constructor, []);
+    const event = this.eventPool.get(constructor).pop() || new constructor(this);
+    return event.eventPhase = event.NONE, event.currentTarget = null, event.path = null, event.target = null, event;
+  }
+  /**
+   * Frees the event and puts it back into the event pool.
+   *
+   * It is illegal to reuse the event until it is allocated again, using `this.allocateEvent`.
+   *
+   * It is also advised that events not allocated from {@link PIXI.EventBoundary#allocateEvent this.allocateEvent}
+   * not be freed. This is because of the possibility that the same event is freed twice, which can cause
+   * it to be allocated twice & result in overwriting.
+   * @param event - The event to be freed.
+   * @throws Error if the event is managed by another event boundary.
+   */
+  freeEvent(event) {
+    if (event.manager !== this)
+      throw new Error("It is illegal to free an event not managed by this EventBoundary!");
+    const constructor = event.constructor;
+    this.eventPool.has(constructor) || this.eventPool.set(constructor, []), this.eventPool.get(constructor).push(event);
+  }
+  /**
+   * Similar to {@link PIXI.EventEmitter.emit}, except it stops if the `propagationImmediatelyStopped` flag
+   * is set on the event.
+   * @param e - The event to call each listener with.
+   * @param type - The event key.
+   */
+  notifyListeners(e, type) {
+    const listeners = e.currentTarget._events[type];
+    if (listeners && e.currentTarget.isInteractive())
+      if ("fn" in listeners)
+        listeners.once && e.currentTarget.removeListener(type, listeners.fn, void 0, !0), listeners.fn.call(listeners.context, e);
+      else
+        for (let i = 0, j = listeners.length; i < j && !e.propagationImmediatelyStopped; i++)
+          listeners[i].once && e.currentTarget.removeListener(type, listeners[i].fn, void 0, !0), listeners[i].fn.call(listeners[i].context, e);
+  }
+}
+;
+//# sourceMappingURL=EventBoundary.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventSystem.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/EventSystem.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EventSystem: () => (/* binding */ EventSystem)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _EventBoundary_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EventBoundary.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventBoundary.mjs");
+/* harmony import */ var _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./EventTicker.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventTicker.mjs");
+/* harmony import */ var _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FederatedPointerEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedPointerEvent.mjs");
+/* harmony import */ var _FederatedWheelEvent_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./FederatedWheelEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedWheelEvent.mjs");
+
+
+
+
+
+const MOUSE_POINTER_ID = 1, TOUCH_TO_POINTER = {
+  touchstart: "pointerdown",
+  touchend: "pointerup",
+  touchendoutside: "pointerupoutside",
+  touchmove: "pointermove",
+  touchcancel: "pointercancel"
+}, _EventSystem = class _EventSystem2 {
+  /**
+   * @param {PIXI.Renderer} renderer
+   */
+  constructor(renderer) {
+    this.supportsTouchEvents = "ontouchstart" in globalThis, this.supportsPointerEvents = !!globalThis.PointerEvent, this.domElement = null, this.resolution = 1, this.renderer = renderer, this.rootBoundary = new _EventBoundary_mjs__WEBPACK_IMPORTED_MODULE_1__.EventBoundary(null), _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_2__.EventsTicker.init(this), this.autoPreventDefault = !0, this.eventsAdded = !1, this.rootPointerEvent = new _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedPointerEvent(null), this.rootWheelEvent = new _FederatedWheelEvent_mjs__WEBPACK_IMPORTED_MODULE_4__.FederatedWheelEvent(null), this.cursorStyles = {
+      default: "inherit",
+      pointer: "pointer"
+    }, this.features = new Proxy({ ..._EventSystem2.defaultEventFeatures }, {
+      set: (target, key, value) => (key === "globalMove" && (this.rootBoundary.enableGlobalMoveEvents = value), target[key] = value, !0)
+    }), this.onPointerDown = this.onPointerDown.bind(this), this.onPointerMove = this.onPointerMove.bind(this), this.onPointerUp = this.onPointerUp.bind(this), this.onPointerOverOut = this.onPointerOverOut.bind(this), this.onWheel = this.onWheel.bind(this);
+  }
+  /**
+   * The default interaction mode for all display objects.
+   * @see PIXI.DisplayObject.eventMode
+   * @type {PIXI.EventMode}
+   * @readonly
+   * @since 7.2.0
+   */
+  static get defaultEventMode() {
+    return this._defaultEventMode;
+  }
+  /**
+   * Runner init called, view is available at this point.
+   * @ignore
+   */
+  init(options) {
+    const { view, resolution } = this.renderer;
+    this.setTargetElement(view), this.resolution = resolution, _EventSystem2._defaultEventMode = options.eventMode ?? "auto", Object.assign(this.features, options.eventFeatures ?? {}), this.rootBoundary.enableGlobalMoveEvents = this.features.globalMove;
+  }
+  /**
+   * Handle changing resolution.
+   * @ignore
+   */
+  resolutionChange(resolution) {
+    this.resolution = resolution;
+  }
+  /** Destroys all event listeners and detaches the renderer. */
+  destroy() {
+    this.setTargetElement(null), this.renderer = null;
+  }
+  /**
+   * Sets the current cursor mode, handling any callbacks or CSS style changes.
+   * @param mode - cursor mode, a key from the cursorStyles dictionary
+   */
+  setCursor(mode) {
+    mode = mode || "default";
+    let applyStyles = !0;
+    if (globalThis.OffscreenCanvas && this.domElement instanceof OffscreenCanvas && (applyStyles = !1), this.currentCursor === mode)
+      return;
+    this.currentCursor = mode;
+    const style = this.cursorStyles[mode];
+    if (style)
+      switch (typeof style) {
+        case "string":
+          applyStyles && (this.domElement.style.cursor = style);
+          break;
+        case "function":
+          style(mode);
+          break;
+        case "object":
+          applyStyles && Object.assign(this.domElement.style, style);
+          break;
+      }
+    else
+      applyStyles && typeof mode == "string" && !Object.prototype.hasOwnProperty.call(this.cursorStyles, mode) && (this.domElement.style.cursor = mode);
+  }
+  /**
+   * The global pointer event.
+   * Useful for getting the pointer position without listening to events.
+   * @since 7.2.0
+   */
+  get pointer() {
+    return this.rootPointerEvent;
+  }
+  /**
+   * Event handler for pointer down events on {@link PIXI.EventSystem#domElement this.domElement}.
+   * @param nativeEvent - The native mouse/pointer/touch event.
+   */
+  onPointerDown(nativeEvent) {
+    if (!this.features.click)
+      return;
+    this.rootBoundary.rootTarget = this.renderer.lastObjectRendered;
+    const events = this.normalizeToPointerData(nativeEvent);
+    this.autoPreventDefault && events[0].isNormalized && (nativeEvent.cancelable || !("cancelable" in nativeEvent)) && nativeEvent.preventDefault();
+    for (let i = 0, j = events.length; i < j; i++) {
+      const nativeEvent2 = events[i], federatedEvent = this.bootstrapEvent(this.rootPointerEvent, nativeEvent2);
+      this.rootBoundary.mapEvent(federatedEvent);
+    }
+    this.setCursor(this.rootBoundary.cursor);
+  }
+  /**
+   * Event handler for pointer move events on on {@link PIXI.EventSystem#domElement this.domElement}.
+   * @param nativeEvent - The native mouse/pointer/touch events.
+   */
+  onPointerMove(nativeEvent) {
+    if (!this.features.move)
+      return;
+    this.rootBoundary.rootTarget = this.renderer.lastObjectRendered, _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_2__.EventsTicker.pointerMoved();
+    const normalizedEvents = this.normalizeToPointerData(nativeEvent);
+    for (let i = 0, j = normalizedEvents.length; i < j; i++) {
+      const event = this.bootstrapEvent(this.rootPointerEvent, normalizedEvents[i]);
+      this.rootBoundary.mapEvent(event);
+    }
+    this.setCursor(this.rootBoundary.cursor);
+  }
+  /**
+   * Event handler for pointer up events on {@link PIXI.EventSystem#domElement this.domElement}.
+   * @param nativeEvent - The native mouse/pointer/touch event.
+   */
+  onPointerUp(nativeEvent) {
+    if (!this.features.click)
+      return;
+    this.rootBoundary.rootTarget = this.renderer.lastObjectRendered;
+    let target = nativeEvent.target;
+    nativeEvent.composedPath && nativeEvent.composedPath().length > 0 && (target = nativeEvent.composedPath()[0]);
+    const outside = target !== this.domElement ? "outside" : "", normalizedEvents = this.normalizeToPointerData(nativeEvent);
+    for (let i = 0, j = normalizedEvents.length; i < j; i++) {
+      const event = this.bootstrapEvent(this.rootPointerEvent, normalizedEvents[i]);
+      event.type += outside, this.rootBoundary.mapEvent(event);
+    }
+    this.setCursor(this.rootBoundary.cursor);
+  }
+  /**
+   * Event handler for pointer over & out events on {@link PIXI.EventSystem#domElement this.domElement}.
+   * @param nativeEvent - The native mouse/pointer/touch event.
+   */
+  onPointerOverOut(nativeEvent) {
+    if (!this.features.click)
+      return;
+    this.rootBoundary.rootTarget = this.renderer.lastObjectRendered;
+    const normalizedEvents = this.normalizeToPointerData(nativeEvent);
+    for (let i = 0, j = normalizedEvents.length; i < j; i++) {
+      const event = this.bootstrapEvent(this.rootPointerEvent, normalizedEvents[i]);
+      this.rootBoundary.mapEvent(event);
+    }
+    this.setCursor(this.rootBoundary.cursor);
+  }
+  /**
+   * Passive handler for `wheel` events on {@link PIXI.EventSystem.domElement this.domElement}.
+   * @param nativeEvent - The native wheel event.
+   */
+  onWheel(nativeEvent) {
+    if (!this.features.wheel)
+      return;
+    const wheelEvent = this.normalizeWheelEvent(nativeEvent);
+    this.rootBoundary.rootTarget = this.renderer.lastObjectRendered, this.rootBoundary.mapEvent(wheelEvent);
+  }
+  /**
+   * Sets the {@link PIXI.EventSystem#domElement domElement} and binds event listeners.
+   *
+   * To deregister the current DOM element without setting a new one, pass {@code null}.
+   * @param element - The new DOM element.
+   */
+  setTargetElement(element) {
+    this.removeEvents(), this.domElement = element, _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_2__.EventsTicker.domElement = element, this.addEvents();
+  }
+  /** Register event listeners on {@link PIXI.Renderer#domElement this.domElement}. */
+  addEvents() {
+    if (this.eventsAdded || !this.domElement)
+      return;
+    _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_2__.EventsTicker.addTickerListener();
+    const style = this.domElement.style;
+    style && (globalThis.navigator.msPointerEnabled ? (style.msContentZooming = "none", style.msTouchAction = "none") : this.supportsPointerEvents && (style.touchAction = "none")), this.supportsPointerEvents ? (globalThis.document.addEventListener("pointermove", this.onPointerMove, !0), this.domElement.addEventListener("pointerdown", this.onPointerDown, !0), this.domElement.addEventListener("pointerleave", this.onPointerOverOut, !0), this.domElement.addEventListener("pointerover", this.onPointerOverOut, !0), globalThis.addEventListener("pointerup", this.onPointerUp, !0)) : (globalThis.document.addEventListener("mousemove", this.onPointerMove, !0), this.domElement.addEventListener("mousedown", this.onPointerDown, !0), this.domElement.addEventListener("mouseout", this.onPointerOverOut, !0), this.domElement.addEventListener("mouseover", this.onPointerOverOut, !0), globalThis.addEventListener("mouseup", this.onPointerUp, !0), this.supportsTouchEvents && (this.domElement.addEventListener("touchstart", this.onPointerDown, !0), this.domElement.addEventListener("touchend", this.onPointerUp, !0), this.domElement.addEventListener("touchmove", this.onPointerMove, !0))), this.domElement.addEventListener("wheel", this.onWheel, {
+      passive: !0,
+      capture: !0
+    }), this.eventsAdded = !0;
+  }
+  /** Unregister event listeners on {@link PIXI.EventSystem#domElement this.domElement}. */
+  removeEvents() {
+    if (!this.eventsAdded || !this.domElement)
+      return;
+    _EventTicker_mjs__WEBPACK_IMPORTED_MODULE_2__.EventsTicker.removeTickerListener();
+    const style = this.domElement.style;
+    globalThis.navigator.msPointerEnabled ? (style.msContentZooming = "", style.msTouchAction = "") : this.supportsPointerEvents && (style.touchAction = ""), this.supportsPointerEvents ? (globalThis.document.removeEventListener("pointermove", this.onPointerMove, !0), this.domElement.removeEventListener("pointerdown", this.onPointerDown, !0), this.domElement.removeEventListener("pointerleave", this.onPointerOverOut, !0), this.domElement.removeEventListener("pointerover", this.onPointerOverOut, !0), globalThis.removeEventListener("pointerup", this.onPointerUp, !0)) : (globalThis.document.removeEventListener("mousemove", this.onPointerMove, !0), this.domElement.removeEventListener("mousedown", this.onPointerDown, !0), this.domElement.removeEventListener("mouseout", this.onPointerOverOut, !0), this.domElement.removeEventListener("mouseover", this.onPointerOverOut, !0), globalThis.removeEventListener("mouseup", this.onPointerUp, !0), this.supportsTouchEvents && (this.domElement.removeEventListener("touchstart", this.onPointerDown, !0), this.domElement.removeEventListener("touchend", this.onPointerUp, !0), this.domElement.removeEventListener("touchmove", this.onPointerMove, !0))), this.domElement.removeEventListener("wheel", this.onWheel, !0), this.domElement = null, this.eventsAdded = !1;
+  }
+  /**
+   * Maps x and y coords from a DOM object and maps them correctly to the PixiJS view. The
+   * resulting value is stored in the point. This takes into account the fact that the DOM
+   * element could be scaled and positioned anywhere on the screen.
+   * @param  {PIXI.IPointData} point - the point that the result will be stored in
+   * @param  {number} x - the x coord of the position to map
+   * @param  {number} y - the y coord of the position to map
+   */
+  mapPositionToPoint(point, x, y) {
+    const rect = this.domElement.isConnected ? this.domElement.getBoundingClientRect() : {
+      x: 0,
+      y: 0,
+      width: this.domElement.width,
+      height: this.domElement.height,
+      left: 0,
+      top: 0
+    }, resolutionMultiplier = 1 / this.resolution;
+    point.x = (x - rect.left) * (this.domElement.width / rect.width) * resolutionMultiplier, point.y = (y - rect.top) * (this.domElement.height / rect.height) * resolutionMultiplier;
+  }
+  /**
+   * Ensures that the original event object contains all data that a regular pointer event would have
+   * @param event - The original event data from a touch or mouse event
+   * @returns An array containing a single normalized pointer event, in the case of a pointer
+   *  or mouse event, or a multiple normalized pointer events if there are multiple changed touches
+   */
+  normalizeToPointerData(event) {
+    const normalizedEvents = [];
+    if (this.supportsTouchEvents && event instanceof TouchEvent)
+      for (let i = 0, li = event.changedTouches.length; i < li; i++) {
+        const touch = event.changedTouches[i];
+        typeof touch.button > "u" && (touch.button = 0), typeof touch.buttons > "u" && (touch.buttons = 1), typeof touch.isPrimary > "u" && (touch.isPrimary = event.touches.length === 1 && event.type === "touchstart"), typeof touch.width > "u" && (touch.width = touch.radiusX || 1), typeof touch.height > "u" && (touch.height = touch.radiusY || 1), typeof touch.tiltX > "u" && (touch.tiltX = 0), typeof touch.tiltY > "u" && (touch.tiltY = 0), typeof touch.pointerType > "u" && (touch.pointerType = "touch"), typeof touch.pointerId > "u" && (touch.pointerId = touch.identifier || 0), typeof touch.pressure > "u" && (touch.pressure = touch.force || 0.5), typeof touch.twist > "u" && (touch.twist = 0), typeof touch.tangentialPressure > "u" && (touch.tangentialPressure = 0), typeof touch.layerX > "u" && (touch.layerX = touch.offsetX = touch.clientX), typeof touch.layerY > "u" && (touch.layerY = touch.offsetY = touch.clientY), touch.isNormalized = !0, touch.type = event.type, normalizedEvents.push(touch);
+      }
+    else if (!globalThis.MouseEvent || event instanceof MouseEvent && (!this.supportsPointerEvents || !(event instanceof globalThis.PointerEvent))) {
+      const tempEvent = event;
+      typeof tempEvent.isPrimary > "u" && (tempEvent.isPrimary = !0), typeof tempEvent.width > "u" && (tempEvent.width = 1), typeof tempEvent.height > "u" && (tempEvent.height = 1), typeof tempEvent.tiltX > "u" && (tempEvent.tiltX = 0), typeof tempEvent.tiltY > "u" && (tempEvent.tiltY = 0), typeof tempEvent.pointerType > "u" && (tempEvent.pointerType = "mouse"), typeof tempEvent.pointerId > "u" && (tempEvent.pointerId = MOUSE_POINTER_ID), typeof tempEvent.pressure > "u" && (tempEvent.pressure = 0.5), typeof tempEvent.twist > "u" && (tempEvent.twist = 0), typeof tempEvent.tangentialPressure > "u" && (tempEvent.tangentialPressure = 0), tempEvent.isNormalized = !0, normalizedEvents.push(tempEvent);
+    } else
+      normalizedEvents.push(event);
+    return normalizedEvents;
+  }
+  /**
+   * Normalizes the native {@link https://w3c.github.io/uievents/#interface-wheelevent WheelEvent}.
+   *
+   * The returned {@link PIXI.FederatedWheelEvent} is a shared instance. It will not persist across
+   * multiple native wheel events.
+   * @param nativeEvent - The native wheel event that occurred on the canvas.
+   * @returns A federated wheel event.
+   */
+  normalizeWheelEvent(nativeEvent) {
+    const event = this.rootWheelEvent;
+    return this.transferMouseData(event, nativeEvent), event.deltaX = nativeEvent.deltaX, event.deltaY = nativeEvent.deltaY, event.deltaZ = nativeEvent.deltaZ, event.deltaMode = nativeEvent.deltaMode, this.mapPositionToPoint(event.screen, nativeEvent.clientX, nativeEvent.clientY), event.global.copyFrom(event.screen), event.offset.copyFrom(event.screen), event.nativeEvent = nativeEvent, event.type = nativeEvent.type, event;
+  }
+  /**
+   * Normalizes the `nativeEvent` into a federateed {@link PIXI.FederatedPointerEvent}.
+   * @param event
+   * @param nativeEvent
+   */
+  bootstrapEvent(event, nativeEvent) {
+    return event.originalEvent = null, event.nativeEvent = nativeEvent, event.pointerId = nativeEvent.pointerId, event.width = nativeEvent.width, event.height = nativeEvent.height, event.isPrimary = nativeEvent.isPrimary, event.pointerType = nativeEvent.pointerType, event.pressure = nativeEvent.pressure, event.tangentialPressure = nativeEvent.tangentialPressure, event.tiltX = nativeEvent.tiltX, event.tiltY = nativeEvent.tiltY, event.twist = nativeEvent.twist, this.transferMouseData(event, nativeEvent), this.mapPositionToPoint(event.screen, nativeEvent.clientX, nativeEvent.clientY), event.global.copyFrom(event.screen), event.offset.copyFrom(event.screen), event.isTrusted = nativeEvent.isTrusted, event.type === "pointerleave" && (event.type = "pointerout"), event.type.startsWith("mouse") && (event.type = event.type.replace("mouse", "pointer")), event.type.startsWith("touch") && (event.type = TOUCH_TO_POINTER[event.type] || event.type), event;
+  }
+  /**
+   * Transfers base & mouse event data from the {@code nativeEvent} to the federated event.
+   * @param event
+   * @param nativeEvent
+   */
+  transferMouseData(event, nativeEvent) {
+    event.isTrusted = nativeEvent.isTrusted, event.srcElement = nativeEvent.srcElement, event.timeStamp = performance.now(), event.type = nativeEvent.type, event.altKey = nativeEvent.altKey, event.button = nativeEvent.button, event.buttons = nativeEvent.buttons, event.client.x = nativeEvent.clientX, event.client.y = nativeEvent.clientY, event.ctrlKey = nativeEvent.ctrlKey, event.metaKey = nativeEvent.metaKey, event.movement.x = nativeEvent.movementX, event.movement.y = nativeEvent.movementY, event.page.x = nativeEvent.pageX, event.page.y = nativeEvent.pageY, event.relatedTarget = null, event.shiftKey = nativeEvent.shiftKey;
+  }
+};
+_EventSystem.extension = {
+  name: "events",
+  type: [
+    _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.RendererSystem,
+    _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.CanvasRendererSystem
+  ]
+}, /**
+* The event features that are enabled by the EventSystem
+* This option only is available when using **@pixi/events** package
+* (included in the **pixi.js** and **pixi.js-legacy** bundle), otherwise it will be ignored.
+* @since 7.2.0
+*/
+_EventSystem.defaultEventFeatures = {
+  move: !0,
+  globalMove: !0,
+  click: !0,
+  wheel: !0
+};
+let EventSystem = _EventSystem;
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(EventSystem);
+
+//# sourceMappingURL=EventSystem.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventTicker.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/EventTicker.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EventsTicker: () => (/* binding */ EventsTicker)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+class EventsTickerClass {
+  constructor() {
+    this.interactionFrequency = 10, this._deltaTime = 0, this._didMove = !1, this.tickerAdded = !1, this._pauseUpdate = !0;
+  }
+  /**
+   * Initializes the event ticker.
+   * @param events - The event system.
+   */
+  init(events) {
+    this.removeTickerListener(), this.events = events, this.interactionFrequency = 10, this._deltaTime = 0, this._didMove = !1, this.tickerAdded = !1, this._pauseUpdate = !0;
+  }
+  /** Whether to pause the update checks or not. */
+  get pauseUpdate() {
+    return this._pauseUpdate;
+  }
+  set pauseUpdate(paused) {
+    this._pauseUpdate = paused;
+  }
+  /** Adds the ticker listener. */
+  addTickerListener() {
+    this.tickerAdded || !this.domElement || (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.system.add(this.tickerUpdate, this, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.UPDATE_PRIORITY.INTERACTION), this.tickerAdded = !0);
+  }
+  /** Removes the ticker listener. */
+  removeTickerListener() {
+    this.tickerAdded && (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.system.remove(this.tickerUpdate, this), this.tickerAdded = !1);
+  }
+  /** Sets flag to not fire extra events when the user has already moved there mouse */
+  pointerMoved() {
+    this._didMove = !0;
+  }
+  /** Updates the state of interactive objects. */
+  update() {
+    if (!this.domElement || this._pauseUpdate)
+      return;
+    if (this._didMove) {
+      this._didMove = !1;
+      return;
+    }
+    const rootPointerEvent = this.events.rootPointerEvent;
+    this.events.supportsTouchEvents && rootPointerEvent.pointerType === "touch" || globalThis.document.dispatchEvent(new PointerEvent("pointermove", {
+      clientX: rootPointerEvent.clientX,
+      clientY: rootPointerEvent.clientY
+    }));
+  }
+  /**
+   * Updates the state of interactive objects if at least {@link PIXI.EventsTicker#interactionFrequency}
+   * milliseconds have passed since the last invocation.
+   *
+   * Invoked by a throttled ticker update from {@link PIXI.Ticker.system}.
+   * @param deltaTime - time delta since the last call
+   */
+  tickerUpdate(deltaTime) {
+    this._deltaTime += deltaTime, !(this._deltaTime < this.interactionFrequency) && (this._deltaTime = 0, this.update());
+  }
+}
+const EventsTicker = new EventsTickerClass();
+
+//# sourceMappingURL=EventTicker.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEvent.mjs"
+/*!****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEvent.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FederatedEvent: () => (/* binding */ FederatedEvent)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+class FederatedEvent {
+  /**
+   * @param manager - The event boundary which manages this event. Propagation can only occur
+   *  within the boundary's jurisdiction.
+   */
+  constructor(manager) {
+    this.bubbles = !0, this.cancelBubble = !0, this.cancelable = !1, this.composed = !1, this.defaultPrevented = !1, this.eventPhase = FederatedEvent.prototype.NONE, this.propagationStopped = !1, this.propagationImmediatelyStopped = !1, this.layer = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), this.page = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), this.NONE = 0, this.CAPTURING_PHASE = 1, this.AT_TARGET = 2, this.BUBBLING_PHASE = 3, this.manager = manager;
+  }
+  /** @readonly */
+  get layerX() {
+    return this.layer.x;
+  }
+  /** @readonly */
+  get layerY() {
+    return this.layer.y;
+  }
+  /** @readonly */
+  get pageX() {
+    return this.page.x;
+  }
+  /** @readonly */
+  get pageY() {
+    return this.page.y;
+  }
+  /**
+   * Fallback for the deprecated @code{PIXI.InteractionEvent.data}.
+   * @deprecated since 7.0.0
+   */
+  get data() {
+    return this;
+  }
+  /** The propagation path for this event. Alias for {@link PIXI.EventBoundary.propagationPath}. */
+  composedPath() {
+    return this.manager && (!this.path || this.path[this.path.length - 1] !== this.target) && (this.path = this.target ? this.manager.propagationPath(this.target) : []), this.path;
+  }
+  /**
+   * Unimplemented method included for implementing the DOM interface {@code Event}. It will throw an {@code Error}.
+   * @deprecated
+   * @param _type
+   * @param _bubbles
+   * @param _cancelable
+   */
+  initEvent(_type, _bubbles, _cancelable) {
+    throw new Error("initEvent() is a legacy DOM API. It is not implemented in the Federated Events API.");
+  }
+  /**
+   * Unimplemented method included for implementing the DOM interface {@code UIEvent}. It will throw an {@code Error}.
+   * @deprecated
+   * @param _typeArg
+   * @param _bubblesArg
+   * @param _cancelableArg
+   * @param _viewArg
+   * @param _detailArg
+   */
+  initUIEvent(_typeArg, _bubblesArg, _cancelableArg, _viewArg, _detailArg) {
+    throw new Error("initUIEvent() is a legacy DOM API. It is not implemented in the Federated Events API.");
+  }
+  /** Prevent default behavior of PixiJS and the user agent. */
+  preventDefault() {
+    this.nativeEvent instanceof Event && this.nativeEvent.cancelable && this.nativeEvent.preventDefault(), this.defaultPrevented = !0;
+  }
+  /**
+   * Stop this event from propagating to any addition listeners, including on the
+   * {@link PIXI.FederatedEventTarget.currentTarget currentTarget} and also the following
+   * event targets on the propagation path.
+   */
+  stopImmediatePropagation() {
+    this.propagationImmediatelyStopped = !0;
+  }
+  /**
+   * Stop this event from propagating to the next {@link PIXI.FederatedEventTarget}. The rest of the listeners
+   * on the {@link PIXI.FederatedEventTarget.currentTarget currentTarget} will still be notified.
+   */
+  stopPropagation() {
+    this.propagationStopped = !0;
+  }
+}
+;
+//# sourceMappingURL=FederatedEvent.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEventMap.mjs"
+/*!*******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEventMap.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+//# sourceMappingURL=FederatedEventMap.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEventTarget.mjs"
+/*!**********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEventTarget.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FederatedDisplayObject: () => (/* binding */ FederatedDisplayObject)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+/* harmony import */ var _EventSystem_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./EventSystem.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventSystem.mjs");
+/* harmony import */ var _FederatedEvent_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FederatedEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEvent.mjs");
+
+
+
+
+function convertEventModeToInteractiveMode(mode) {
+  return mode === "dynamic" || mode === "static";
+}
+const FederatedDisplayObject = {
+  /**
+   * Property-based event handler for the `click` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onclick = (event) => {
+   *  //some function here that happens on click
+   * }
+   */
+  onclick: null,
+  /**
+   * Property-based event handler for the `mousedown` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmousedown = (event) => {
+   *  //some function here that happens on mousedown
+   * }
+   */
+  onmousedown: null,
+  /**
+   * Property-based event handler for the `mouseenter` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmouseenter = (event) => {
+   *  //some function here that happens on mouseenter
+   * }
+   */
+  onmouseenter: null,
+  /**
+   * Property-based event handler for the `mouseleave` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmouseleave = (event) => {
+   *  //some function here that happens on mouseleave
+   * }
+   */
+  onmouseleave: null,
+  /**
+   * Property-based event handler for the `mousemove` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmousemove = (event) => {
+   *  //some function here that happens on mousemove
+   * }
+   */
+  onmousemove: null,
+  /**
+   * Property-based event handler for the `globalmousemove` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onglobalmousemove = (event) => {
+   *  //some function here that happens on globalmousemove
+   * }
+   */
+  onglobalmousemove: null,
+  /**
+   * Property-based event handler for the `mouseout` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmouseout = (event) => {
+   *  //some function here that happens on mouseout
+   * }
+   */
+  onmouseout: null,
+  /**
+   * Property-based event handler for the `mouseover` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmouseover = (event) => {
+   *  //some function here that happens on mouseover
+   * }
+   */
+  onmouseover: null,
+  /**
+   * Property-based event handler for the `mouseup` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmouseup = (event) => {
+   *  //some function here that happens on mouseup
+   * }
+   */
+  onmouseup: null,
+  /**
+   * Property-based event handler for the `mouseupoutside` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onmouseupoutside = (event) => {
+   *  //some function here that happens on mouseupoutside
+   * }
+   */
+  onmouseupoutside: null,
+  /**
+   * Property-based event handler for the `pointercancel` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointercancel = (event) => {
+   *  //some function here that happens on pointercancel
+   * }
+   */
+  onpointercancel: null,
+  /**
+   * Property-based event handler for the `pointerdown` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointerdown = (event) => {
+   *  //some function here that happens on pointerdown
+   * }
+   */
+  onpointerdown: null,
+  /**
+   * Property-based event handler for the `pointerenter` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointerenter = (event) => {
+   *  //some function here that happens on pointerenter
+   * }
+   */
+  onpointerenter: null,
+  /**
+   * Property-based event handler for the `pointerleave` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointerleave = (event) => {
+   *  //some function here that happens on pointerleave
+   * }
+   */
+  onpointerleave: null,
+  /**
+   * Property-based event handler for the `pointermove` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointermove = (event) => {
+   *  //some function here that happens on pointermove
+   * }
+   */
+  onpointermove: null,
+  /**
+   * Property-based event handler for the `globalpointermove` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onglobalpointermove = (event) => {
+   *  //some function here that happens on globalpointermove
+   * }
+   */
+  onglobalpointermove: null,
+  /**
+   * Property-based event handler for the `pointerout` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointerout = (event) => {
+   *  //some function here that happens on pointerout
+   * }
+   */
+  onpointerout: null,
+  /**
+   * Property-based event handler for the `pointerover` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointerover = (event) => {
+   *  //some function here that happens on pointerover
+   * }
+   */
+  onpointerover: null,
+  /**
+   * Property-based event handler for the `pointertap` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointertap = (event) => {
+   *  //some function here that happens on pointertap
+   * }
+   */
+  onpointertap: null,
+  /**
+   * Property-based event handler for the `pointerup` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointerup = (event) => {
+   *  //some function here that happens on pointerup
+   * }
+   */
+  onpointerup: null,
+  /**
+   * Property-based event handler for the `pointerupoutside` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onpointerupoutside = (event) => {
+   *  //some function here that happens on pointerupoutside
+   * }
+   */
+  onpointerupoutside: null,
+  /**
+   * Property-based event handler for the `rightclick` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onrightclick = (event) => {
+   *  //some function here that happens on rightclick
+   * }
+   */
+  onrightclick: null,
+  /**
+   * Property-based event handler for the `rightdown` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onrightdown = (event) => {
+   *  //some function here that happens on rightdown
+   * }
+   */
+  onrightdown: null,
+  /**
+   * Property-based event handler for the `rightup` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onrightup = (event) => {
+   *  //some function here that happens on rightup
+   * }
+   */
+  onrightup: null,
+  /**
+   * Property-based event handler for the `rightupoutside` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onrightupoutside = (event) => {
+   *  //some function here that happens on rightupoutside
+   * }
+   */
+  onrightupoutside: null,
+  /**
+   * Property-based event handler for the `tap` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.ontap = (event) => {
+   *  //some function here that happens on tap
+   * }
+   */
+  ontap: null,
+  /**
+   * Property-based event handler for the `touchcancel` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.ontouchcancel = (event) => {
+   *  //some function here that happens on touchcancel
+   * }
+   */
+  ontouchcancel: null,
+  /**
+   * Property-based event handler for the `touchend` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.ontouchend = (event) => {
+   *  //some function here that happens on touchend
+   * }
+   */
+  ontouchend: null,
+  /**
+   * Property-based event handler for the `touchendoutside` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.ontouchendoutside = (event) => {
+   *  //some function here that happens on touchendoutside
+   * }
+   */
+  ontouchendoutside: null,
+  /**
+   * Property-based event handler for the `touchmove` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.ontouchmove = (event) => {
+   *  //some function here that happens on touchmove
+   * }
+   */
+  ontouchmove: null,
+  /**
+   * Property-based event handler for the `globaltouchmove` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onglobaltouchmove = (event) => {
+   *  //some function here that happens on globaltouchmove
+   * }
+   */
+  onglobaltouchmove: null,
+  /**
+   * Property-based event handler for the `touchstart` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.ontouchstart = (event) => {
+   *  //some function here that happens on touchstart
+   * }
+   */
+  ontouchstart: null,
+  /**
+   * Property-based event handler for the `wheel` event.
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   * @example
+   * this.onwheel = (event) => {
+   *  //some function here that happens on wheel
+   * }
+   */
+  onwheel: null,
+  /**
+   * @ignore
+   */
+  _internalInteractive: void 0,
+  /**
+   * Enable interaction events for the DisplayObject. Touch, pointer and mouse
+   * @memberof PIXI.DisplayObject#
+   */
+  get interactive() {
+    return this._internalInteractive ?? convertEventModeToInteractiveMode(_EventSystem_mjs__WEBPACK_IMPORTED_MODULE_2__.EventSystem.defaultEventMode);
+  },
+  set interactive(value) {
+    _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.deprecation(
+      "7.2.0",
+      // eslint-disable-next-line max-len
+      "Setting interactive is deprecated, use eventMode = 'none'/'passive'/'auto'/'static'/'dynamic' instead."
+    ), this._internalInteractive = value, this.eventMode = value ? "static" : "auto";
+  },
+  /**
+   * @ignore
+   */
+  _internalEventMode: void 0,
+  /**
+   * Enable interaction events for the DisplayObject. Touch, pointer and mouse.
+   * This now replaces the `interactive` property.
+   * There are 5 types of interaction settings:
+   * - `'none'`: Ignores all interaction events, even on its children.
+   * - `'passive'`: Does not emit events and ignores all hit testing on itself and non-interactive children.
+   * Interactive children will still emit events.
+   * - `'auto'`: Does not emit events but is hit tested if parent is interactive. Same as `interactive = false` in v7
+   * - `'static'`: Emit events and is hit tested. Same as `interaction = true` in v7
+   * - `'dynamic'`: Emits events and is hit tested but will also receive mock interaction events fired from a ticker to
+   * allow for interaction when the mouse isn't moving
+   * @example
+   * import { Sprite } from 'pixi.js';
+   *
+   * const sprite = new Sprite(texture);
+   * sprite.eventMode = 'static';
+   * sprite.on('tap', (event) => {
+   *     // Handle event
+   * });
+   * @memberof PIXI.DisplayObject#
+   * @since 7.2.0
+   */
+  get eventMode() {
+    return this._internalEventMode ?? _EventSystem_mjs__WEBPACK_IMPORTED_MODULE_2__.EventSystem.defaultEventMode;
+  },
+  set eventMode(value) {
+    this._internalInteractive = convertEventModeToInteractiveMode(value), this._internalEventMode = value;
+  },
+  /**
+   * Determines if the displayObject is interactive or not
+   * @returns {boolean} Whether the displayObject is interactive or not
+   * @memberof PIXI.DisplayObject#
+   * @since 7.2.0
+   * @example
+   * import { Sprite } from 'pixi.js';
+   * const sprite = new Sprite(texture);
+   * sprite.eventMode = 'static';
+   * sprite.isInteractive(); // true
+   *
+   * sprite.eventMode = 'dynamic';
+   * sprite.isInteractive(); // true
+   *
+   * sprite.eventMode = 'none';
+   * sprite.isInteractive(); // false
+   *
+   * sprite.eventMode = 'passive';
+   * sprite.isInteractive(); // false
+   *
+   * sprite.eventMode = 'auto';
+   * sprite.isInteractive(); // false
+   */
+  isInteractive() {
+    return this.eventMode === "static" || this.eventMode === "dynamic";
+  },
+  /**
+   * Determines if the children to the displayObject can be clicked/touched
+   * Setting this to false allows PixiJS to bypass a recursive `hitTest` function
+   * @memberof PIXI.Container#
+   */
+  interactiveChildren: !0,
+  /**
+   * Interaction shape. Children will be hit first, then this shape will be checked.
+   * Setting this will cause this shape to be checked in hit tests rather than the displayObject's bounds.
+   * @example
+   * import { Rectangle, Sprite } from 'pixi.js';
+   *
+   * const sprite = new Sprite(texture);
+   * sprite.interactive = true;
+   * sprite.hitArea = new Rectangle(0, 0, 100, 100);
+   * @member {PIXI.IHitArea}
+   * @memberof PIXI.DisplayObject#
+   */
+  hitArea: null,
+  /**
+   * Unlike `on` or `addListener` which are methods from EventEmitter, `addEventListener`
+   * seeks to be compatible with the DOM's `addEventListener` with support for options.
+   * **IMPORTANT:** _Only_ available if using the `@pixi/events` package.
+   * @memberof PIXI.DisplayObject
+   * @param type - The type of event to listen to.
+   * @param listener - The listener callback or object.
+   * @param options - Listener options, used for capture phase.
+   * @example
+   * // Tell the user whether they did a single, double, triple, or nth click.
+   * button.addEventListener('click', {
+   *     handleEvent(e): {
+   *         let prefix;
+   *
+   *         switch (e.detail) {
+   *             case 1: prefix = 'single'; break;
+   *             case 2: prefix = 'double'; break;
+   *             case 3: prefix = 'triple'; break;
+   *             default: prefix = e.detail + 'th'; break;
+   *         }
+   *
+   *         console.log('That was a ' + prefix + 'click');
+   *     }
+   * });
+   *
+   * // But skip the first click!
+   * button.parent.addEventListener('click', function blockClickOnce(e) {
+   *     e.stopImmediatePropagation();
+   *     button.parent.removeEventListener('click', blockClickOnce, true);
+   * }, {
+   *     capture: true,
+   * });
+   */
+  addEventListener(type, listener, options) {
+    const capture = typeof options == "boolean" && options || typeof options == "object" && options.capture, signal = typeof options == "object" ? options.signal : void 0, once = typeof options == "object" ? options.once === !0 : !1, context = typeof listener == "function" ? void 0 : listener;
+    type = capture ? `${type}capture` : type;
+    const listenerFn = typeof listener == "function" ? listener : listener.handleEvent, emitter = this;
+    signal && signal.addEventListener("abort", () => {
+      emitter.off(type, listenerFn, context);
+    }), once ? emitter.once(type, listenerFn, context) : emitter.on(type, listenerFn, context);
+  },
+  /**
+   * Unlike `off` or `removeListener` which are methods from EventEmitter, `removeEventListener`
+   * seeks to be compatible with the DOM's `removeEventListener` with support for options.
+   * **IMPORTANT:** _Only_ available if using the `@pixi/events` package.
+   * @memberof PIXI.DisplayObject
+   * @param type - The type of event the listener is bound to.
+   * @param listener - The listener callback or object.
+   * @param options - The original listener options. This is required to deregister a capture phase listener.
+   */
+  removeEventListener(type, listener, options) {
+    const capture = typeof options == "boolean" && options || typeof options == "object" && options.capture, context = typeof listener == "function" ? void 0 : listener;
+    type = capture ? `${type}capture` : type, listener = typeof listener == "function" ? listener : listener.handleEvent, this.off(type, listener, context);
+  },
+  /**
+   * Dispatch the event on this {@link PIXI.DisplayObject} using the event's {@link PIXI.EventBoundary}.
+   *
+   * The target of the event is set to `this` and the `defaultPrevented` flag is cleared before dispatch.
+   *
+   * **IMPORTANT:** _Only_ available if using the `@pixi/events` package.
+   * @memberof PIXI.DisplayObject
+   * @param e - The event to dispatch.
+   * @returns Whether the {@link PIXI.FederatedEvent.preventDefault preventDefault}() method was not invoked.
+   * @example
+   * // Reuse a click event!
+   * button.dispatchEvent(clickEvent);
+   */
+  dispatchEvent(e) {
+    if (!(e instanceof _FederatedEvent_mjs__WEBPACK_IMPORTED_MODULE_3__.FederatedEvent))
+      throw new Error("DisplayObject cannot propagate events outside of the Federated Events API");
+    return e.defaultPrevented = !1, e.path = null, e.target = this, e.manager.dispatchEvent(e), !e.defaultPrevented;
+  }
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.mixin(FederatedDisplayObject);
+
+//# sourceMappingURL=FederatedEventTarget.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedMouseEvent.mjs"
+/*!*********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedMouseEvent.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FederatedMouseEvent: () => (/* binding */ FederatedMouseEvent)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _FederatedEvent_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FederatedEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEvent.mjs");
+
+
+class FederatedMouseEvent extends _FederatedEvent_mjs__WEBPACK_IMPORTED_MODULE_1__.FederatedEvent {
+  constructor() {
+    super(...arguments), this.client = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), this.movement = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), this.offset = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), this.global = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), this.screen = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point();
+  }
+  /** @readonly */
+  get clientX() {
+    return this.client.x;
+  }
+  /** @readonly */
+  get clientY() {
+    return this.client.y;
+  }
+  /**
+   * Alias for {@link PIXI.FederatedMouseEvent.clientX this.clientX}.
+   * @readonly
+   */
+  get x() {
+    return this.clientX;
+  }
+  /**
+   * Alias for {@link PIXI.FederatedMouseEvent.clientY this.clientY}.
+   * @readonly
+   */
+  get y() {
+    return this.clientY;
+  }
+  /** @readonly */
+  get movementX() {
+    return this.movement.x;
+  }
+  /** @readonly */
+  get movementY() {
+    return this.movement.y;
+  }
+  /** @readonly */
+  get offsetX() {
+    return this.offset.x;
+  }
+  /** @readonly */
+  get offsetY() {
+    return this.offset.y;
+  }
+  /** @readonly */
+  get globalX() {
+    return this.global.x;
+  }
+  /** @readonly */
+  get globalY() {
+    return this.global.y;
+  }
+  /**
+   * The pointer coordinates in the renderer's screen. Alias for {@code screen.x}.
+   * @readonly
+   */
+  get screenX() {
+    return this.screen.x;
+  }
+  /**
+   * The pointer coordinates in the renderer's screen. Alias for {@code screen.y}.
+   * @readonly
+   */
+  get screenY() {
+    return this.screen.y;
+  }
+  /**
+   * This will return the local coordinates of the specified displayObject for this InteractionData
+   * @param {PIXI.DisplayObject} displayObject - The DisplayObject that you would like the local
+   *  coords off
+   * @param {PIXI.IPointData} point - A Point object in which to store the value, optional (otherwise
+   *  will create a new point)
+   * @param {PIXI.IPointData} globalPos - A Point object containing your custom global coords, optional
+   *  (otherwise will use the current global coords)
+   * @returns - A point containing the coordinates of the InteractionData position relative
+   *  to the DisplayObject
+   */
+  getLocalPosition(displayObject, point, globalPos) {
+    return displayObject.worldTransform.applyInverse(globalPos || this.global, point);
+  }
+  /**
+   * Whether the modifier key was pressed when this event natively occurred.
+   * @param key - The modifier key.
+   */
+  getModifierState(key) {
+    return "getModifierState" in this.nativeEvent && this.nativeEvent.getModifierState(key);
+  }
+  /**
+   * Not supported.
+   * @param _typeArg
+   * @param _canBubbleArg
+   * @param _cancelableArg
+   * @param _viewArg
+   * @param _detailArg
+   * @param _screenXArg
+   * @param _screenYArg
+   * @param _clientXArg
+   * @param _clientYArg
+   * @param _ctrlKeyArg
+   * @param _altKeyArg
+   * @param _shiftKeyArg
+   * @param _metaKeyArg
+   * @param _buttonArg
+   * @param _relatedTargetArg
+   * @deprecated since 7.0.0
+   */
+  // eslint-disable-next-line max-params
+  initMouseEvent(_typeArg, _canBubbleArg, _cancelableArg, _viewArg, _detailArg, _screenXArg, _screenYArg, _clientXArg, _clientYArg, _ctrlKeyArg, _altKeyArg, _shiftKeyArg, _metaKeyArg, _buttonArg, _relatedTargetArg) {
+    throw new Error("Method not implemented.");
+  }
+}
+;
+//# sourceMappingURL=FederatedMouseEvent.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedPointerEvent.mjs"
+/*!***********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedPointerEvent.mjs ***!
+  \***********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FederatedPointerEvent: () => (/* binding */ FederatedPointerEvent)
+/* harmony export */ });
+/* harmony import */ var _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FederatedMouseEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedMouseEvent.mjs");
+
+class FederatedPointerEvent extends _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_0__.FederatedMouseEvent {
+  constructor() {
+    super(...arguments), this.width = 0, this.height = 0, this.isPrimary = !1;
+  }
+  // Only included for completeness for now
+  getCoalescedEvents() {
+    return this.type === "pointermove" || this.type === "mousemove" || this.type === "touchmove" ? [this] : [];
+  }
+  // Only included for completeness for now
+  getPredictedEvents() {
+    throw new Error("getPredictedEvents is not supported!");
+  }
+}
+;
+//# sourceMappingURL=FederatedPointerEvent.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedWheelEvent.mjs"
+/*!*********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedWheelEvent.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FederatedWheelEvent: () => (/* binding */ FederatedWheelEvent)
+/* harmony export */ });
+/* harmony import */ var _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FederatedMouseEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedMouseEvent.mjs");
+
+class FederatedWheelEvent extends _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_0__.FederatedMouseEvent {
+  constructor() {
+    super(...arguments), this.DOM_DELTA_PIXEL = 0, this.DOM_DELTA_LINE = 1, this.DOM_DELTA_PAGE = 2;
+  }
+}
+FederatedWheelEvent.DOM_DELTA_PIXEL = 0, /** Units specified in lines. */
+FederatedWheelEvent.DOM_DELTA_LINE = 1, /** Units specified in pages. */
+FederatedWheelEvent.DOM_DELTA_PAGE = 2;
+
+//# sourceMappingURL=FederatedWheelEvent.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/events/lib/index.mjs"
+/*!*******************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/events/lib/index.mjs ***!
+  \*******************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EventBoundary: () => (/* reexport safe */ _EventBoundary_mjs__WEBPACK_IMPORTED_MODULE_0__.EventBoundary),
+/* harmony export */   EventSystem: () => (/* reexport safe */ _EventSystem_mjs__WEBPACK_IMPORTED_MODULE_1__.EventSystem),
+/* harmony export */   FederatedDisplayObject: () => (/* reexport safe */ _FederatedEventTarget_mjs__WEBPACK_IMPORTED_MODULE_4__.FederatedDisplayObject),
+/* harmony export */   FederatedEvent: () => (/* reexport safe */ _FederatedEvent_mjs__WEBPACK_IMPORTED_MODULE_2__.FederatedEvent),
+/* harmony export */   FederatedMouseEvent: () => (/* reexport safe */ _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_5__.FederatedMouseEvent),
+/* harmony export */   FederatedPointerEvent: () => (/* reexport safe */ _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_6__.FederatedPointerEvent),
+/* harmony export */   FederatedWheelEvent: () => (/* reexport safe */ _FederatedWheelEvent_mjs__WEBPACK_IMPORTED_MODULE_7__.FederatedWheelEvent)
+/* harmony export */ });
+/* harmony import */ var _EventBoundary_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EventBoundary.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventBoundary.mjs");
+/* harmony import */ var _EventSystem_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EventSystem.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/EventSystem.mjs");
+/* harmony import */ var _FederatedEvent_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FederatedEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEvent.mjs");
+/* harmony import */ var _FederatedEventMap_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FederatedEventMap.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEventMap.mjs");
+/* harmony import */ var _FederatedEventTarget_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./FederatedEventTarget.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedEventTarget.mjs");
+/* harmony import */ var _FederatedMouseEvent_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./FederatedMouseEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedMouseEvent.mjs");
+/* harmony import */ var _FederatedPointerEvent_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./FederatedPointerEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedPointerEvent.mjs");
+/* harmony import */ var _FederatedWheelEvent_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./FederatedWheelEvent.mjs */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/FederatedWheelEvent.mjs");
+
+
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
 /***/ "../../frontend-common/game-core/node_modules/@pixi/extensions/lib/index.mjs"
 /*!***********************************************************************************!*\
   !*** ../../frontend-common/game-core/node_modules/@pixi/extensions/lib/index.mjs ***!
@@ -103385,6 +111201,2291 @@ const normalizeExtension = (ext) => {
 };
 
 //# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/extract/lib/Extract.mjs"
+/*!**********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/extract/lib/Extract.mjs ***!
+  \**********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Extract: () => (/* binding */ Extract)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+const TEMP_RECT = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(), BYTES_PER_PIXEL = 4, _Extract = class _Extract2 {
+  /**
+   * @param renderer - A reference to the current renderer
+   */
+  constructor(renderer) {
+    this.renderer = renderer, this._rendererPremultipliedAlpha = !1;
+  }
+  contextChange() {
+    const attributes = this.renderer?.gl.getContextAttributes();
+    this._rendererPremultipliedAlpha = !!(attributes && attributes.alpha && attributes.premultipliedAlpha);
+  }
+  /**
+   * Will return a HTML Image of the target
+   * @param target - A displayObject or renderTexture
+   *  to convert. If left empty will use the main renderer
+   * @param format - Image format, e.g. "image/jpeg" or "image/webp".
+   * @param quality - JPEG or Webp compression from 0 to 1. Default is 0.92.
+   * @param frame - The frame the extraction is restricted to.
+   * @returns - HTML Image of the target
+   */
+  async image(target, format, quality, frame) {
+    const image = new Image();
+    return image.src = await this.base64(target, format, quality, frame), image;
+  }
+  /**
+   * Will return a base64 encoded string of this target. It works by calling
+   *  `Extract.canvas` and then running toDataURL on that.
+   * @param target - A displayObject or renderTexture
+   *  to convert. If left empty will use the main renderer
+   * @param format - Image format, e.g. "image/jpeg" or "image/webp".
+   * @param quality - JPEG or Webp compression from 0 to 1. Default is 0.92.
+   * @param frame - The frame the extraction is restricted to.
+   * @returns - A base64 encoded string of the texture.
+   */
+  async base64(target, format, quality, frame) {
+    const canvas = this.canvas(target, frame);
+    if (canvas.toBlob !== void 0)
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            reject(new Error("ICanvas.toBlob failed!"));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result), reader.onerror = reject, reader.readAsDataURL(blob);
+        }, format, quality);
+      });
+    if (canvas.toDataURL !== void 0)
+      return canvas.toDataURL(format, quality);
+    if (canvas.convertToBlob !== void 0) {
+      const blob = await canvas.convertToBlob({ type: format, quality });
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result), reader.onerror = reject, reader.readAsDataURL(blob);
+      });
+    }
+    throw new Error("Extract.base64() requires ICanvas.toDataURL, ICanvas.toBlob, or ICanvas.convertToBlob to be implemented");
+  }
+  /**
+   * Creates a Canvas element, renders this target to it and then returns it.
+   * @param target - A displayObject or renderTexture
+   *  to convert. If left empty will use the main renderer
+   * @param frame - The frame the extraction is restricted to.
+   * @returns - A Canvas element with the texture rendered on.
+   */
+  canvas(target, frame) {
+    const { pixels, width, height, flipY, premultipliedAlpha } = this._rawPixels(target, frame);
+    flipY && _Extract2._flipY(pixels, width, height), premultipliedAlpha && _Extract2._unpremultiplyAlpha(pixels);
+    const canvasBuffer = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.CanvasRenderTarget(width, height, 1), imageData = new ImageData(new Uint8ClampedArray(pixels.buffer), width, height);
+    return canvasBuffer.context.putImageData(imageData, 0, 0), canvasBuffer.canvas;
+  }
+  /**
+   * Will return a one-dimensional array containing the pixel data of the entire texture in RGBA
+   * order, with integer values between 0 and 255 (included).
+   * @param target - A displayObject or renderTexture
+   *  to convert. If left empty will use the main renderer
+   * @param frame - The frame the extraction is restricted to.
+   * @returns - One-dimensional array containing the pixel data of the entire texture
+   */
+  pixels(target, frame) {
+    const { pixels, width, height, flipY, premultipliedAlpha } = this._rawPixels(target, frame);
+    return flipY && _Extract2._flipY(pixels, width, height), premultipliedAlpha && _Extract2._unpremultiplyAlpha(pixels), pixels;
+  }
+  _rawPixels(target, frame) {
+    const renderer = this.renderer;
+    if (!renderer)
+      throw new Error("The Extract has already been destroyed");
+    let resolution, flipY = !1, premultipliedAlpha = !1, renderTexture, generated = !1;
+    target && (target instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.RenderTexture ? renderTexture = target : (renderTexture = renderer.generateTexture(target, {
+      region: frame,
+      resolution: renderer.resolution,
+      multisample: renderer.multisample
+    }), generated = !0, frame && (TEMP_RECT.width = frame.width, TEMP_RECT.height = frame.height, frame = TEMP_RECT)));
+    const gl = renderer.gl;
+    if (renderTexture) {
+      if (resolution = renderTexture.baseTexture.resolution, frame = frame ?? renderTexture.frame, flipY = !1, premultipliedAlpha = renderTexture.baseTexture.alphaMode > 0 && renderTexture.baseTexture.format === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.FORMATS.RGBA, !generated) {
+        renderer.renderTexture.bind(renderTexture);
+        const fbo = renderTexture.framebuffer.glFramebuffers[renderer.CONTEXT_UID];
+        fbo.blitFramebuffer && renderer.framebuffer.bind(fbo.blitFramebuffer);
+      }
+    } else
+      resolution = renderer.resolution, frame || (frame = TEMP_RECT, frame.width = renderer.width / resolution, frame.height = renderer.height / resolution), flipY = !0, premultipliedAlpha = this._rendererPremultipliedAlpha, renderer.renderTexture.bind();
+    const width = Math.max(Math.round(frame.width * resolution), 1), height = Math.max(Math.round(frame.height * resolution), 1), pixels = new Uint8Array(BYTES_PER_PIXEL * width * height);
+    return gl.readPixels(
+      Math.round(frame.x * resolution),
+      Math.round(frame.y * resolution),
+      width,
+      height,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      pixels
+    ), generated && renderTexture?.destroy(!0), { pixels, width, height, flipY, premultipliedAlpha };
+  }
+  /** Destroys the extract. */
+  destroy() {
+    this.renderer = null;
+  }
+  static _flipY(pixels, width, height) {
+    const w = width << 2, h = height >> 1, temp = new Uint8Array(w);
+    for (let y = 0; y < h; y++) {
+      const t = y * w, b = (height - y - 1) * w;
+      temp.set(pixels.subarray(t, t + w)), pixels.copyWithin(t, b, b + w), pixels.set(temp, b);
+    }
+  }
+  static _unpremultiplyAlpha(pixels) {
+    pixels instanceof Uint8ClampedArray && (pixels = new Uint8Array(pixels.buffer));
+    const n = pixels.length;
+    for (let i = 0; i < n; i += 4) {
+      const alpha = pixels[i + 3];
+      if (alpha !== 0) {
+        const a = 255.001 / alpha;
+        pixels[i] = pixels[i] * a + 0.5, pixels[i + 1] = pixels[i + 1] * a + 0.5, pixels[i + 2] = pixels[i + 2] * a + 0.5;
+      }
+    }
+  }
+};
+_Extract.extension = {
+  name: "extract",
+  type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.RendererSystem
+};
+let Extract = _Extract;
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(Extract);
+
+//# sourceMappingURL=Extract.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/extract/lib/index.mjs"
+/*!********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/extract/lib/index.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Extract: () => (/* reexport safe */ _Extract_mjs__WEBPACK_IMPORTED_MODULE_0__.Extract)
+/* harmony export */ });
+/* harmony import */ var _Extract_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Extract.mjs */ "../../frontend-common/game-core/node_modules/@pixi/extract/lib/Extract.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/AlphaFilter.mjs"
+/*!*******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/AlphaFilter.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AlphaFilter: () => (/* binding */ AlphaFilter)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _alpha_frag_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./alpha.frag.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/alpha.frag.mjs");
+
+
+class AlphaFilter extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter {
+  /**
+   * @param alpha - Amount of alpha from 0 to 1, where 0 is transparent
+   */
+  constructor(alpha = 1) {
+    super(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.defaultVertex, _alpha_frag_mjs__WEBPACK_IMPORTED_MODULE_1__["default"], { uAlpha: 1 }), this.alpha = alpha;
+  }
+  /**
+   * Coefficient for alpha multiplication
+   * @default 1
+   */
+  get alpha() {
+    return this.uniforms.uAlpha;
+  }
+  set alpha(value) {
+    this.uniforms.uAlpha = value;
+  }
+}
+;
+//# sourceMappingURL=AlphaFilter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/alpha.frag.mjs"
+/*!******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/alpha.frag.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ fragment)
+/* harmony export */ });
+var fragment = `varying vec2 vTextureCoord;
+
+uniform sampler2D uSampler;
+uniform float uAlpha;
+
+void main(void)
+{
+   gl_FragColor = texture2D(uSampler, vTextureCoord) * uAlpha;
+}
+`;
+
+//# sourceMappingURL=alpha.frag.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/index.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/index.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AlphaFilter: () => (/* reexport safe */ _AlphaFilter_mjs__WEBPACK_IMPORTED_MODULE_0__.AlphaFilter)
+/* harmony export */ });
+/* harmony import */ var _AlphaFilter_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AlphaFilter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/AlphaFilter.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/BlurFilter.mjs"
+/*!*****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/BlurFilter.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BlurFilter: () => (/* binding */ BlurFilter)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _BlurFilterPass_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BlurFilterPass.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/BlurFilterPass.mjs");
+
+
+class BlurFilter extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter {
+  /**
+   * @param strength - The strength of the blur filter.
+   * @param quality - The quality of the blur filter.
+   * @param {number|null} [resolution=PIXI.Filter.defaultResolution] - The resolution of the blur filter.
+   * @param kernelSize - The kernelSize of the blur filter.Options: 5, 7, 9, 11, 13, 15.
+   */
+  constructor(strength = 8, quality = 4, resolution = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter.defaultResolution, kernelSize = 5) {
+    super(), this._repeatEdgePixels = !1, this.blurXFilter = new _BlurFilterPass_mjs__WEBPACK_IMPORTED_MODULE_1__.BlurFilterPass(!0, strength, quality, resolution, kernelSize), this.blurYFilter = new _BlurFilterPass_mjs__WEBPACK_IMPORTED_MODULE_1__.BlurFilterPass(!1, strength, quality, resolution, kernelSize), this.resolution = resolution, this.quality = quality, this.blur = strength, this.repeatEdgePixels = !1;
+  }
+  /**
+   * Applies the filter.
+   * @param filterManager - The manager.
+   * @param input - The input target.
+   * @param output - The output target.
+   * @param clearMode - How to clear
+   */
+  apply(filterManager, input, output, clearMode) {
+    const xStrength = Math.abs(this.blurXFilter.strength), yStrength = Math.abs(this.blurYFilter.strength);
+    if (xStrength && yStrength) {
+      const renderTarget = filterManager.getFilterTexture();
+      this.blurXFilter.apply(filterManager, input, renderTarget, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.CLEAR_MODES.CLEAR), this.blurYFilter.apply(filterManager, renderTarget, output, clearMode), filterManager.returnFilterTexture(renderTarget);
+    } else
+      yStrength ? this.blurYFilter.apply(filterManager, input, output, clearMode) : this.blurXFilter.apply(filterManager, input, output, clearMode);
+  }
+  updatePadding() {
+    this._repeatEdgePixels ? this.padding = 0 : this.padding = Math.max(Math.abs(this.blurXFilter.strength), Math.abs(this.blurYFilter.strength)) * 2;
+  }
+  /**
+   * Sets the strength of both the blurX and blurY properties simultaneously
+   * @default 2
+   */
+  get blur() {
+    return this.blurXFilter.blur;
+  }
+  set blur(value) {
+    this.blurXFilter.blur = this.blurYFilter.blur = value, this.updatePadding();
+  }
+  /**
+   * Sets the number of passes for blur. More passes means higher quality bluring.
+   * @default 1
+   */
+  get quality() {
+    return this.blurXFilter.quality;
+  }
+  set quality(value) {
+    this.blurXFilter.quality = this.blurYFilter.quality = value;
+  }
+  /**
+   * Sets the strength of the blurX property
+   * @default 2
+   */
+  get blurX() {
+    return this.blurXFilter.blur;
+  }
+  set blurX(value) {
+    this.blurXFilter.blur = value, this.updatePadding();
+  }
+  /**
+   * Sets the strength of the blurY property
+   * @default 2
+   */
+  get blurY() {
+    return this.blurYFilter.blur;
+  }
+  set blurY(value) {
+    this.blurYFilter.blur = value, this.updatePadding();
+  }
+  /**
+   * Sets the blendmode of the filter
+   * @default PIXI.BLEND_MODES.NORMAL
+   */
+  get blendMode() {
+    return this.blurYFilter.blendMode;
+  }
+  set blendMode(value) {
+    this.blurYFilter.blendMode = value;
+  }
+  /**
+   * If set to true the edge of the target will be clamped
+   * @default false
+   */
+  get repeatEdgePixels() {
+    return this._repeatEdgePixels;
+  }
+  set repeatEdgePixels(value) {
+    this._repeatEdgePixels = value, this.updatePadding();
+  }
+}
+;
+//# sourceMappingURL=BlurFilter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/BlurFilterPass.mjs"
+/*!*********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/BlurFilterPass.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BlurFilterPass: () => (/* binding */ BlurFilterPass)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _generateBlurFragSource_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./generateBlurFragSource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/generateBlurFragSource.mjs");
+/* harmony import */ var _generateBlurVertSource_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./generateBlurVertSource.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/generateBlurVertSource.mjs");
+
+
+
+class BlurFilterPass extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter {
+  /**
+   * @param horizontal - Do pass along the x-axis (`true`) or y-axis (`false`).
+   * @param strength - The strength of the blur filter.
+   * @param quality - The quality of the blur filter.
+   * @param {number|null} [resolution=PIXI.Filter.defaultResolution] - The resolution of the blur filter.
+   * @param kernelSize - The kernelSize of the blur filter.Options: 5, 7, 9, 11, 13, 15.
+   */
+  constructor(horizontal, strength = 8, quality = 4, resolution = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter.defaultResolution, kernelSize = 5) {
+    const vertSrc = (0,_generateBlurVertSource_mjs__WEBPACK_IMPORTED_MODULE_2__.generateBlurVertSource)(kernelSize, horizontal), fragSrc = (0,_generateBlurFragSource_mjs__WEBPACK_IMPORTED_MODULE_1__.generateBlurFragSource)(kernelSize);
+    super(
+      // vertex shader
+      vertSrc,
+      // fragment shader
+      fragSrc
+    ), this.horizontal = horizontal, this.resolution = resolution, this._quality = 0, this.quality = quality, this.blur = strength;
+  }
+  /**
+   * Applies the filter.
+   * @param filterManager - The manager.
+   * @param input - The input target.
+   * @param output - The output target.
+   * @param clearMode - How to clear
+   */
+  apply(filterManager, input, output, clearMode) {
+    if (output ? this.horizontal ? this.uniforms.strength = 1 / output.width * (output.width / input.width) : this.uniforms.strength = 1 / output.height * (output.height / input.height) : this.horizontal ? this.uniforms.strength = 1 / filterManager.renderer.width * (filterManager.renderer.width / input.width) : this.uniforms.strength = 1 / filterManager.renderer.height * (filterManager.renderer.height / input.height), this.uniforms.strength *= this.strength, this.uniforms.strength /= this.passes, this.passes === 1)
+      filterManager.applyFilter(this, input, output, clearMode);
+    else {
+      const renderTarget = filterManager.getFilterTexture(), renderer = filterManager.renderer;
+      let flip = input, flop = renderTarget;
+      this.state.blend = !1, filterManager.applyFilter(this, flip, flop, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.CLEAR_MODES.CLEAR);
+      for (let i = 1; i < this.passes - 1; i++) {
+        filterManager.bindAndClear(flip, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.CLEAR_MODES.BLIT), this.uniforms.uSampler = flop;
+        const temp = flop;
+        flop = flip, flip = temp, renderer.shader.bind(this), renderer.geometry.draw(5);
+      }
+      this.state.blend = !0, filterManager.applyFilter(this, flop, output, clearMode), filterManager.returnFilterTexture(renderTarget);
+    }
+  }
+  /**
+   * Sets the strength of both the blur.
+   * @default 16
+   */
+  get blur() {
+    return this.strength;
+  }
+  set blur(value) {
+    this.padding = 1 + Math.abs(value) * 2, this.strength = value;
+  }
+  /**
+   * Sets the quality of the blur by modifying the number of passes. More passes means higher
+   * quality bluring but the lower the performance.
+   * @default 4
+   */
+  get quality() {
+    return this._quality;
+  }
+  set quality(value) {
+    this._quality = value, this.passes = value;
+  }
+}
+;
+//# sourceMappingURL=BlurFilterPass.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/generateBlurFragSource.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/generateBlurFragSource.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   generateBlurFragSource: () => (/* binding */ generateBlurFragSource)
+/* harmony export */ });
+const GAUSSIAN_VALUES = {
+  5: [0.153388, 0.221461, 0.250301],
+  7: [0.071303, 0.131514, 0.189879, 0.214607],
+  9: [0.028532, 0.067234, 0.124009, 0.179044, 0.20236],
+  11: [93e-4, 0.028002, 0.065984, 0.121703, 0.175713, 0.198596],
+  13: [2406e-6, 9255e-6, 0.027867, 0.065666, 0.121117, 0.174868, 0.197641],
+  15: [489e-6, 2403e-6, 9246e-6, 0.02784, 0.065602, 0.120999, 0.174697, 0.197448]
+}, fragTemplate = [
+  "varying vec2 vBlurTexCoords[%size%];",
+  "uniform sampler2D uSampler;",
+  "void main(void)",
+  "{",
+  "    gl_FragColor = vec4(0.0);",
+  "    %blur%",
+  "}"
+].join(`
+`);
+function generateBlurFragSource(kernelSize) {
+  const kernel = GAUSSIAN_VALUES[kernelSize], halfLength = kernel.length;
+  let fragSource = fragTemplate, blurLoop = "";
+  const template = "gl_FragColor += texture2D(uSampler, vBlurTexCoords[%index%]) * %value%;";
+  let value;
+  for (let i = 0; i < kernelSize; i++) {
+    let blur = template.replace("%index%", i.toString());
+    value = i, i >= halfLength && (value = kernelSize - i - 1), blur = blur.replace("%value%", kernel[value].toString()), blurLoop += blur, blurLoop += `
+`;
+  }
+  return fragSource = fragSource.replace("%blur%", blurLoop), fragSource = fragSource.replace("%size%", kernelSize.toString()), fragSource;
+}
+;
+//# sourceMappingURL=generateBlurFragSource.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/generateBlurVertSource.mjs"
+/*!*****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/generateBlurVertSource.mjs ***!
+  \*****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   generateBlurVertSource: () => (/* binding */ generateBlurVertSource)
+/* harmony export */ });
+const vertTemplate = `
+    attribute vec2 aVertexPosition;
+
+    uniform mat3 projectionMatrix;
+
+    uniform float strength;
+
+    varying vec2 vBlurTexCoords[%size%];
+
+    uniform vec4 inputSize;
+    uniform vec4 outputFrame;
+
+    vec4 filterVertexPosition( void )
+    {
+        vec2 position = aVertexPosition * max(outputFrame.zw, vec2(0.)) + outputFrame.xy;
+
+        return vec4((projectionMatrix * vec3(position, 1.0)).xy, 0.0, 1.0);
+    }
+
+    vec2 filterTextureCoord( void )
+    {
+        return aVertexPosition * (outputFrame.zw * inputSize.zw);
+    }
+
+    void main(void)
+    {
+        gl_Position = filterVertexPosition();
+
+        vec2 textureCoord = filterTextureCoord();
+        %blur%
+    }`;
+function generateBlurVertSource(kernelSize, x) {
+  const halfLength = Math.ceil(kernelSize / 2);
+  let vertSource = vertTemplate, blurLoop = "", template;
+  x ? template = "vBlurTexCoords[%index%] =  textureCoord + vec2(%sampleIndex% * strength, 0.0);" : template = "vBlurTexCoords[%index%] =  textureCoord + vec2(0.0, %sampleIndex% * strength);";
+  for (let i = 0; i < kernelSize; i++) {
+    let blur = template.replace("%index%", i.toString());
+    blur = blur.replace("%sampleIndex%", `${i - (halfLength - 1)}.0`), blurLoop += blur, blurLoop += `
+`;
+  }
+  return vertSource = vertSource.replace("%blur%", blurLoop), vertSource = vertSource.replace("%size%", kernelSize.toString()), vertSource;
+}
+;
+//# sourceMappingURL=generateBlurVertSource.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/index.mjs"
+/*!************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/index.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BlurFilter: () => (/* reexport safe */ _BlurFilter_mjs__WEBPACK_IMPORTED_MODULE_0__.BlurFilter),
+/* harmony export */   BlurFilterPass: () => (/* reexport safe */ _BlurFilterPass_mjs__WEBPACK_IMPORTED_MODULE_1__.BlurFilterPass)
+/* harmony export */ });
+/* harmony import */ var _BlurFilter_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BlurFilter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/BlurFilter.mjs");
+/* harmony import */ var _BlurFilterPass_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BlurFilterPass.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/BlurFilterPass.mjs");
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-color-gradient/dist/filter-color-gradient.mjs"
+/*!***************************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-color-gradient/dist/filter-color-gradient.mjs ***!
+  \***************************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ColorGradientFilter: () => (/* binding */ b)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/*!
+ * @pixi/filter-color-gradient - v5.3.0
+ * Compiled Thu, 15 Feb 2024 16:39:05 UTC
+ *
+ * @pixi/filter-color-gradient is licensed under the MIT License.
+ * http://www.opensource.org/licenses/mit-license
+ */var Q=`const float PI = 3.1415926538;
+const float PI_2 = PI*2.;
+
+varying vec2 vTextureCoord;
+varying vec2 vFilterCoord;
+uniform sampler2D uSampler;
+
+const int TYPE_LINEAR = 0;
+const int TYPE_RADIAL = 1;
+const int TYPE_CONIC = 2;
+const int MAX_STOPS = 32;
+
+uniform int uNumStops;
+uniform float uAlphas[3*MAX_STOPS];
+uniform vec3 uColors[MAX_STOPS];
+uniform float uOffsets[MAX_STOPS];
+uniform int uType;
+uniform float uAngle;
+uniform float uAlpha;
+uniform int uMaxColors;
+uniform bool uReplace;
+
+struct ColorStop {
+    float offset;
+    vec3 color;
+    float alpha;
+};
+
+mat2 rotate2d(float angle){
+    return mat2(cos(angle), -sin(angle),
+    sin(angle), cos(angle));
+}
+
+float projectLinearPosition(vec2 pos, float angle){
+    vec2 center = vec2(0.5);
+    vec2 result = pos - center;
+    result = rotate2d(angle) * result;
+    result = result + center;
+    return clamp(result.x, 0., 1.);
+}
+
+float projectRadialPosition(vec2 pos) {
+    float r = distance(vFilterCoord, vec2(0.5));
+    return clamp(2.*r, 0., 1.);
+}
+
+float projectAnglePosition(vec2 pos, float angle) {
+    vec2 center = pos - vec2(0.5);
+    float polarAngle=atan(-center.y, center.x);
+    return mod(polarAngle + angle, PI_2) / PI_2;
+}
+
+float projectPosition(vec2 pos, int type, float angle) {
+    if (type == TYPE_LINEAR) {
+        return projectLinearPosition(pos, angle);
+    } else if (type == TYPE_RADIAL) {
+        return projectRadialPosition(pos);
+    } else if (type == TYPE_CONIC) {
+        return projectAnglePosition(pos, angle);
+    }
+
+    return pos.y;
+}
+
+void main(void) {
+    // current/original color
+    vec4 currentColor = texture2D(uSampler, vTextureCoord);
+
+    // skip calculations if gradient alpha is 0
+    if (0.0 == uAlpha) {
+        gl_FragColor = currentColor;
+        return;
+    }
+
+    // project position
+    float y = projectPosition(vFilterCoord, uType, radians(uAngle));
+
+    // check gradient bounds
+    float offsetMin = uOffsets[0];
+    float offsetMax = 0.0;
+
+    for (int i = 0; i < MAX_STOPS; i++) {
+        if (i == uNumStops-1){ // last index
+            offsetMax = uOffsets[i];
+        }
+    }
+
+    if (y  < offsetMin || y > offsetMax) {
+        gl_FragColor = currentColor;
+        return;
+    }
+
+    // limit colors
+    if (uMaxColors > 0) {
+        float stepSize = 1./float(uMaxColors);
+        float stepNumber = float(floor(y/stepSize));
+        y = stepSize * (stepNumber + 0.5);// offset by 0.5 to use color from middle of segment
+    }
+
+    // find color stops
+    ColorStop from;
+    ColorStop to;
+
+    for (int i = 0; i < MAX_STOPS; i++) {
+        if (y >= uOffsets[i]) {
+            from = ColorStop(uOffsets[i], uColors[i], uAlphas[i]);
+            to = ColorStop(uOffsets[i+1], uColors[i+1], uAlphas[i+1]);
+        }
+
+        if (i == uNumStops-1){ // last index
+            break;
+        }
+    }
+
+    // mix colors from stops
+    vec4 colorFrom = vec4(from.color * from.alpha, from.alpha);
+    vec4 colorTo = vec4(to.color * to.alpha, to.alpha);
+
+    float segmentHeight = to.offset - from.offset;
+    float relativePos = y - from.offset;// position from 0 to [segmentHeight]
+    float relativePercent = relativePos / segmentHeight;// position in percent between [from.offset] and [to.offset].
+
+    float gradientAlpha = uAlpha * currentColor.a;
+    vec4 gradientColor = mix(colorFrom, colorTo, relativePercent) * gradientAlpha;
+
+    if (uReplace == false) {
+        // mix resulting color with current color
+        gl_FragColor = gradientColor + currentColor*(1.-gradientColor.a);
+    } else {
+        // replace with gradient color
+        gl_FragColor = gradientColor;
+    }
+}
+`,W=`attribute vec2 aVertexPosition;
+attribute vec2 aTextureCoord;
+
+uniform mat3 projectionMatrix;
+uniform vec4 inputSize;
+uniform vec4 outputFrame;
+
+varying vec2 vTextureCoord;
+varying vec2 vFilterCoord;
+
+void main(void)
+{
+    gl_Position = vec4((projectionMatrix * vec3(aVertexPosition, 1.0)).xy, 0.0, 1.0);
+    vTextureCoord = aTextureCoord;
+    vFilterCoord = vTextureCoord * inputSize.xy / outputFrame.zw;
+}
+`,v=v||{};v.stringify=function(){var e={"visit_linear-gradient":function(t){return e.visit_gradient(t)},"visit_repeating-linear-gradient":function(t){return e.visit_gradient(t)},"visit_radial-gradient":function(t){return e.visit_gradient(t)},"visit_repeating-radial-gradient":function(t){return e.visit_gradient(t)},visit_gradient:function(t){var r=e.visit(t.orientation);return r&&(r+=", "),t.type+"("+r+e.visit(t.colorStops)+")"},visit_shape:function(t){var r=t.value,n=e.visit(t.at),i=e.visit(t.style);return i&&(r+=" "+i),n&&(r+=" at "+n),r},"visit_default-radial":function(t){var r="",n=e.visit(t.at);return n&&(r+=n),r},"visit_extent-keyword":function(t){var r=t.value,n=e.visit(t.at);return n&&(r+=" at "+n),r},"visit_position-keyword":function(t){return t.value},visit_position:function(t){return e.visit(t.value.x)+" "+e.visit(t.value.y)},"visit_%":function(t){return t.value+"%"},visit_em:function(t){return t.value+"em"},visit_px:function(t){return t.value+"px"},visit_literal:function(t){return e.visit_color(t.value,t)},visit_hex:function(t){return e.visit_color("#"+t.value,t)},visit_rgb:function(t){return e.visit_color("rgb("+t.value.join(", ")+")",t)},visit_rgba:function(t){return e.visit_color("rgba("+t.value.join(", ")+")",t)},visit_color:function(t,r){var n=t,i=e.visit(r.length);return i&&(n+=" "+i),n},visit_angular:function(t){return t.value+"deg"},visit_directional:function(t){return"to "+t.value},visit_array:function(t){var r="",n=t.length;return t.forEach(function(i,o){r+=e.visit(i),o<n-1&&(r+=", ")}),r},visit:function(t){if(!t)return"";var r="";if(t instanceof Array)return e.visit_array(t,r);if(t.type){var n=e["visit_"+t.type];if(n)return n(t);throw Error("Missing visitor visit_"+t.type)}else throw Error("Invalid node.")}};return function(t){return e.visit(t)}}();var v=v||{};v.parse=function(){var e={linearGradient:/^(\-(webkit|o|ms|moz)\-)?(linear\-gradient)/i,repeatingLinearGradient:/^(\-(webkit|o|ms|moz)\-)?(repeating\-linear\-gradient)/i,radialGradient:/^(\-(webkit|o|ms|moz)\-)?(radial\-gradient)/i,repeatingRadialGradient:/^(\-(webkit|o|ms|moz)\-)?(repeating\-radial\-gradient)/i,sideOrCorner:/^to (left (top|bottom)|right (top|bottom)|left|right|top|bottom)/i,extentKeywords:/^(closest\-side|closest\-corner|farthest\-side|farthest\-corner|contain|cover)/,positionKeywords:/^(left|center|right|top|bottom)/i,pixelValue:/^(-?(([0-9]*\.[0-9]+)|([0-9]+\.?)))px/,percentageValue:/^(-?(([0-9]*\.[0-9]+)|([0-9]+\.?)))\%/,emValue:/^(-?(([0-9]*\.[0-9]+)|([0-9]+\.?)))em/,angleValue:/^(-?(([0-9]*\.[0-9]+)|([0-9]+\.?)))deg/,startCall:/^\(/,endCall:/^\)/,comma:/^,/,hexColor:/^\#([0-9a-fA-F]+)/,literalColor:/^([a-zA-Z]+)/,rgbColor:/^rgb/i,rgbaColor:/^rgba/i,number:/^(([0-9]*\.[0-9]+)|([0-9]+\.?))/},t="";function r(a){var u=new Error(t+": "+a);throw u.source=t,u}function n(){var a=i();return t.length>0&&r("Invalid input not EOF"),a}function i(){return x(o)}function o(){return l("linear-gradient",e.linearGradient,s)||l("repeating-linear-gradient",e.repeatingLinearGradient,s)||l("radial-gradient",e.radialGradient,O)||l("repeating-radial-gradient",e.repeatingRadialGradient,O)}function l(a,u,c){return f(u,function(d){var E=c();return E&&(m(e.comma)||r("Missing comma before color stops")),{type:a,orientation:E,colorStops:x(V)}})}function f(a,u){var c=m(a);if(c){m(e.startCall)||r("Missing (");var d=u(c);return m(e.endCall)||r("Missing )"),d}}function s(){return p()||_()}function p(){return h("directional",e.sideOrCorner,1)}function _(){return h("angular",e.angleValue,1)}function O(){var a,u=g(),c;return u&&(a=[],a.push(u),c=t,m(e.comma)&&(u=g(),u?a.push(u):t=c)),a}function g(){var a=C()||$();if(a)a.at=F();else{var u=A();if(u){a=u;var c=F();c&&(a.at=c)}else{var d=M();d&&(a={type:"default-radial",at:d})}}return a}function C(){var a=h("shape",/^(circle)/i,0);return a&&(a.style=I()||A()),a}function $(){var a=h("shape",/^(ellipse)/i,0);return a&&(a.style=w()||A()),a}function A(){return h("extent-keyword",e.extentKeywords,1)}function F(){if(h("position",/^at/,0)){var a=M();return a||r("Missing positioning value"),a}}function M(){var a=q();if(a.x||a.y)return{type:"position",value:a}}function q(){return{x:w(),y:w()}}function x(a){var u=a(),c=[];if(u)for(c.push(u);m(e.comma);)u=a(),u?c.push(u):r("One extra comma");return c}function V(){var a=H();return a||r("Expected color definition"),a.length=w(),a}function H(){return X()||B()||Y()||K()}function K(){return h("literal",e.literalColor,0)}function X(){return h("hex",e.hexColor,1)}function Y(){return f(e.rgbColor,function(){return{type:"rgb",value:x(T)}})}function B(){return f(e.rgbaColor,function(){return{type:"rgba",value:x(T)}})}function T(){return m(e.number)[1]}function w(){return h("%",e.percentageValue,1)||U()||I()}function U(){return h("position-keyword",e.positionKeywords,1)}function I(){return h("px",e.pixelValue,1)||h("em",e.emValue,1)}function h(a,u,c){var d=m(u);if(d)return{type:a,value:d[c]}}function m(a){var u,c;return c=/^[\n\r\t\s]+/.exec(t),c&&R(c[0].length),u=a.exec(t),u&&R(u[0].length),u}function R(a){t=t.substr(a)}return function(a){return t=a.toString(),n()}}();var ee=v.parse;v.stringify;var j={aliceblue:[240,248,255],antiquewhite:[250,235,215],aqua:[0,255,255],aquamarine:[127,255,212],azure:[240,255,255],beige:[245,245,220],bisque:[255,228,196],black:[0,0,0],blanchedalmond:[255,235,205],blue:[0,0,255],blueviolet:[138,43,226],brown:[165,42,42],burlywood:[222,184,135],cadetblue:[95,158,160],chartreuse:[127,255,0],chocolate:[210,105,30],coral:[255,127,80],cornflowerblue:[100,149,237],cornsilk:[255,248,220],crimson:[220,20,60],cyan:[0,255,255],darkblue:[0,0,139],darkcyan:[0,139,139],darkgoldenrod:[184,134,11],darkgray:[169,169,169],darkgreen:[0,100,0],darkgrey:[169,169,169],darkkhaki:[189,183,107],darkmagenta:[139,0,139],darkolivegreen:[85,107,47],darkorange:[255,140,0],darkorchid:[153,50,204],darkred:[139,0,0],darksalmon:[233,150,122],darkseagreen:[143,188,143],darkslateblue:[72,61,139],darkslategray:[47,79,79],darkslategrey:[47,79,79],darkturquoise:[0,206,209],darkviolet:[148,0,211],deeppink:[255,20,147],deepskyblue:[0,191,255],dimgray:[105,105,105],dimgrey:[105,105,105],dodgerblue:[30,144,255],firebrick:[178,34,34],floralwhite:[255,250,240],forestgreen:[34,139,34],fuchsia:[255,0,255],gainsboro:[220,220,220],ghostwhite:[248,248,255],gold:[255,215,0],goldenrod:[218,165,32],gray:[128,128,128],green:[0,128,0],greenyellow:[173,255,47],grey:[128,128,128],honeydew:[240,255,240],hotpink:[255,105,180],indianred:[205,92,92],indigo:[75,0,130],ivory:[255,255,240],khaki:[240,230,140],lavender:[230,230,250],lavenderblush:[255,240,245],lawngreen:[124,252,0],lemonchiffon:[255,250,205],lightblue:[173,216,230],lightcoral:[240,128,128],lightcyan:[224,255,255],lightgoldenrodyellow:[250,250,210],lightgray:[211,211,211],lightgreen:[144,238,144],lightgrey:[211,211,211],lightpink:[255,182,193],lightsalmon:[255,160,122],lightseagreen:[32,178,170],lightskyblue:[135,206,250],lightslategray:[119,136,153],lightslategrey:[119,136,153],lightsteelblue:[176,196,222],lightyellow:[255,255,224],lime:[0,255,0],limegreen:[50,205,50],linen:[250,240,230],magenta:[255,0,255],maroon:[128,0,0],mediumaquamarine:[102,205,170],mediumblue:[0,0,205],mediumorchid:[186,85,211],mediumpurple:[147,112,219],mediumseagreen:[60,179,113],mediumslateblue:[123,104,238],mediumspringgreen:[0,250,154],mediumturquoise:[72,209,204],mediumvioletred:[199,21,133],midnightblue:[25,25,112],mintcream:[245,255,250],mistyrose:[255,228,225],moccasin:[255,228,181],navajowhite:[255,222,173],navy:[0,0,128],oldlace:[253,245,230],olive:[128,128,0],olivedrab:[107,142,35],orange:[255,165,0],orangered:[255,69,0],orchid:[218,112,214],palegoldenrod:[238,232,170],palegreen:[152,251,152],paleturquoise:[175,238,238],palevioletred:[219,112,147],papayawhip:[255,239,213],peachpuff:[255,218,185],peru:[205,133,63],pink:[255,192,203],plum:[221,160,221],powderblue:[176,224,230],purple:[128,0,128],rebeccapurple:[102,51,153],red:[255,0,0],rosybrown:[188,143,143],royalblue:[65,105,225],saddlebrown:[139,69,19],salmon:[250,128,114],sandybrown:[244,164,96],seagreen:[46,139,87],seashell:[255,245,238],sienna:[160,82,45],silver:[192,192,192],skyblue:[135,206,235],slateblue:[106,90,205],slategray:[112,128,144],slategrey:[112,128,144],snow:[255,250,250],springgreen:[0,255,127],steelblue:[70,130,180],tan:[210,180,140],teal:[0,128,128],thistle:[216,191,216],tomato:[255,99,71],turquoise:[64,224,208],violet:[238,130,238],wheat:[245,222,179],white:[255,255,255],whitesmoke:[245,245,245],yellow:[255,255,0],yellowgreen:[154,205,50]},G={red:0,orange:60,yellow:120,green:180,blue:240,purple:300};function te(e){var t,r=[],n=1,i;if(typeof e=="string")if(j[e])r=j[e].slice(),i="rgb";else if(e==="transparent")n=0,i="rgb",r=[0,0,0];else if(/^#[A-Fa-f0-9]+$/.test(e)){var o=e.slice(1),l=o.length,f=l<=4;n=1,f?(r=[parseInt(o[0]+o[0],16),parseInt(o[1]+o[1],16),parseInt(o[2]+o[2],16)],l===4&&(n=parseInt(o[3]+o[3],16)/255)):(r=[parseInt(o[0]+o[1],16),parseInt(o[2]+o[3],16),parseInt(o[4]+o[5],16)],l===8&&(n=parseInt(o[6]+o[7],16)/255)),r[0]||(r[0]=0),r[1]||(r[1]=0),r[2]||(r[2]=0),i="rgb"}else if(t=/^((?:rgb|hs[lvb]|hwb|cmyk?|xy[zy]|gray|lab|lchu?v?|[ly]uv|lms)a?)\s*\(([^\)]*)\)/.exec(e)){var s=t[1],p=s==="rgb",o=s.replace(/a$/,"");i=o;var l=o==="cmyk"?4:o==="gray"?1:3;r=t[2].trim().split(/\s*[,\/]\s*|\s+/).map(function(g,C){if(/%$/.test(g))return C===l?parseFloat(g)/100:o==="rgb"?parseFloat(g)*255/100:parseFloat(g);if(o[C]==="h"){if(/deg$/.test(g))return parseFloat(g);if(G[g]!==void 0)return G[g]}return parseFloat(g)}),s===o&&r.push(1),n=p||r[l]===void 0?1:r[l],r=r.slice(0,l)}else e.length>10&&/[0-9](?:\s|\/)/.test(e)&&(r=e.match(/([0-9]+)/g).map(function(_){return parseFloat(_)}),i=e.match(/([a-z])/ig).join("").toLowerCase());else isNaN(e)?Array.isArray(e)||e.length?(r=[e[0],e[1],e[2]],i="rgb",n=e.length===4?e[3]:1):e instanceof Object&&(e.r!=null||e.red!=null||e.R!=null?(i="rgb",r=[e.r||e.red||e.R||0,e.g||e.green||e.G||0,e.b||e.blue||e.B||0]):(i="hsl",r=[e.h||e.hue||e.H||0,e.s||e.saturation||e.S||0,e.l||e.lightness||e.L||e.b||e.brightness]),n=e.a||e.alpha||e.opacity||1,e.opacity!=null&&(n/=100)):(i="rgb",r=[e>>>16,(e&65280)>>>8,e&255]);return{space:i,values:r,alpha:n}}var S={name:"rgb",min:[0,0,0],max:[255,255,255],channel:["red","green","blue"],alias:["RGB"]},k={name:"hsl",min:[0,0,0],max:[360,100,100],channel:["hue","saturation","lightness"],alias:["HSL"],rgb:function(e){var t=e[0]/360,r=e[1]/100,n=e[2]/100,i,o,l,f,s;if(r===0)return s=n*255,[s,s,s];n<.5?o=n*(1+r):o=n+r-n*r,i=2*n-o,f=[0,0,0];for(var p=0;p<3;p++)l=t+1/3*-(p-1),l<0?l++:l>1&&l--,6*l<1?s=i+(o-i)*6*l:2*l<1?s=o:3*l<2?s=i+(o-i)*(2/3-l)*6:s=i,f[p]=s*255;return f}};S.hsl=function(e){var t=e[0]/255,r=e[1]/255,n=e[2]/255,i=Math.min(t,r,n),o=Math.max(t,r,n),l=o-i,f,s,p;return o===i?f=0:t===o?f=(r-n)/l:r===o?f=2+(n-t)/l:n===o&&(f=4+(t-r)/l),f=Math.min(f*60,360),f<0&&(f+=360),p=(i+o)/2,o===i?s=0:p<=.5?s=l/(o+i):s=l/(2-o-i),[f,s*100,p*100]};function re(e){Array.isArray(e)&&e.raw&&(e=String.raw(...arguments));var t,r=te(e);if(!r.space)return[];const n=r.space[0]==="h"?k.min:S.min,i=r.space[0]==="h"?k.max:S.max;return t=Array(3),t[0]=Math.min(Math.max(r.values[0],n[0]),i[0]),t[1]=Math.min(Math.max(r.values[1],n[1]),i[1]),t[2]=Math.min(Math.max(r.values[2],n[2]),i[2]),r.space[0]==="h"&&(t=k.rgb(t)),t.push(Math.min(Math.max(r.alpha,0),1)),t}function L(e){switch(typeof e){case"string":return ne(e);case"number":return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.hex2rgb(e);default:return e}}function ne(e){const t=re(e);if(!t)throw new Error(`Unable to parse color "${e}" as RGBA.`);return[t[0]/255,t[1]/255,t[2]/255,t[3]]}function ie(e){const t=ee(ge(e));if(t.length===0)throw new Error("Invalid CSS gradient.");if(t.length!==1)throw new Error("Unsupported CSS gradient (multiple gradients is not supported).");const r=t[0],n=oe(r.type),i=ae(r.colorStops),o=ce(r.orientation);return{type:n,stops:i,angle:o}}function oe(e){const t={"linear-gradient":0,"radial-gradient":1};if(!(e in t))throw new Error(`Unsupported gradient type "${e}"`);return t[e]}function ae(e){const t=ue(e),r=[];for(let n=0;n<e.length;n++){const i=le(e[n]);r.push({offset:t[n],color:i.slice(0,3),alpha:i[3]})}return r}function le(e){return L(se(e))}function se(e){switch(e.type){case"hex":return`#${e.value}`;case"literal":return e.value;default:return`${e.type}(${e.value.join(",")})`}}function ue(e){const t=[];for(let i=0;i<e.length;i++){const o=e[i];let l=-1;o.type==="literal"&&o.length&&"type"in o.length&&o.length.type==="%"&&"value"in o.length&&(l=parseFloat(o.length.value)/100),t.push(l)}const r=i=>{for(let o=i;o<t.length;o++)if(t[o]!==-1)return{indexDelta:o-i,offset:t[o]};return{indexDelta:t.length-1-i,offset:1}};let n=0;for(let i=0;i<t.length;i++){const o=t[i];if(o!==-1)n=o;else if(i===0)t[i]=0;else if(i+1===t.length)t[i]=1;else{const l=r(i),f=(l.offset-n)/(1+l.indexDelta);for(let s=0;s<=l.indexDelta;s++)t[i+s]=n+(s+1)*f;i+=l.indexDelta,n=t[i]}}return t.map(fe)}function fe(e){return e.toString().length>6?parseFloat(e.toString().substring(0,6)):e}function ce(e){if(typeof e=="undefined")return 0;if("type"in e&&"value"in e)switch(e.type){case"angular":return parseFloat(e.value);case"directional":return pe(e.value)}return 0}function pe(e){const t={left:270,top:0,bottom:180,right:90,"left top":315,"top left":315,"left bottom":225,"bottom left":225,"right top":45,"top right":45,"right bottom":135,"bottom right":135};if(!(e in t))throw new Error(`Unsupported directional value "${e}"`);return t[e]}function ge(e){let t=e.replace(/\s{2,}/gu," ");return t=t.replace(/;/g,""),t=t.replace(/ ,/g,","),t=t.replace(/\( /g,"("),t=t.replace(/ \)/g,")"),t.trim()}var he=Object.defineProperty,me=Object.defineProperties,de=Object.getOwnPropertyDescriptors,N=Object.getOwnPropertySymbols,ve=Object.prototype.hasOwnProperty,ye=Object.prototype.propertyIsEnumerable,z=(e,t,r)=>t in e?he(e,t,{enumerable:!0,configurable:!0,writable:!0,value:r}):e[t]=r,P=(e,t)=>{for(var r in t||(t={}))ve.call(t,r)&&z(e,r,t[r]);if(N)for(var r of N(t))ye.call(t,r)&&z(e,r,t[r]);return e},be=(e,t)=>me(e,de(t));const D=90;function Ce(e){return[...e].sort((t,r)=>t.offset-r.offset)}const y=class extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter{constructor(e){var t,r;let n;if(e&&"css"in e?n=be(P({},ie(e.css||"")),{alpha:(t=e.alpha)!=null?t:y.defaults.alpha,maxColors:(r=e.maxColors)!=null?r:y.defaults.maxColors}):n=P(P({},y.defaults),e),!n.stops||n.stops.length<2)throw new Error("ColorGradientFilter requires at least 2 color stops.");super(W,Q),this._stops=[],this.autoFit=!1,Object.assign(this,n)}get stops(){return this._stops}set stops(e){const t=Ce(e),r=new Float32Array(t.length*3),n=0,i=1,o=2;for(let l=0;l<t.length;l++){const f=L(t[l].color),s=l*3;r[s+n]=f[n],r[s+i]=f[i],r[s+o]=f[o]}this.uniforms.uColors=r,this.uniforms.uOffsets=t.map(l=>l.offset),this.uniforms.uAlphas=t.map(l=>l.alpha),this.uniforms.uNumStops=t.length,this._stops=t}set type(e){this.uniforms.uType=e}get type(){return this.uniforms.uType}set angle(e){this.uniforms.uAngle=e-D}get angle(){return this.uniforms.uAngle+D}set alpha(e){this.uniforms.uAlpha=e}get alpha(){return this.uniforms.uAlpha}set maxColors(e){this.uniforms.uMaxColors=e}get maxColors(){return this.uniforms.uMaxColors}set replace(e){this.uniforms.uReplace=e}get replace(){return this.uniforms.uReplace}};let b=y;b.LINEAR=0,b.RADIAL=1,b.CONIC=2,b.defaults={type:y.LINEAR,stops:[{offset:0,color:16711680,alpha:1},{offset:1,color:255,alpha:1}],alpha:1,angle:90,maxColors:0,replace:!1};
+//# sourceMappingURL=filter-color-gradient.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/ColorMatrixFilter.mjs"
+/*!********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/ColorMatrixFilter.mjs ***!
+  \********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ColorMatrixFilter: () => (/* binding */ ColorMatrixFilter)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _colorMatrix_frag_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./colorMatrix.frag.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/colorMatrix.frag.mjs");
+
+
+class ColorMatrixFilter extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter {
+  constructor() {
+    const uniforms = {
+      m: new Float32Array([
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]),
+      uAlpha: 1
+    };
+    super(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.defaultFilterVertex, _colorMatrix_frag_mjs__WEBPACK_IMPORTED_MODULE_1__["default"], uniforms), this.alpha = 1;
+  }
+  /**
+   * Transforms current matrix and set the new one
+   * @param {number[]} matrix - 5x4 matrix
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  _loadMatrix(matrix, multiply = !1) {
+    let newMatrix = matrix;
+    multiply && (this._multiply(newMatrix, this.uniforms.m, matrix), newMatrix = this._colorMatrix(newMatrix)), this.uniforms.m = newMatrix;
+  }
+  /**
+   * Multiplies two mat5's
+   * @private
+   * @param out - 5x4 matrix the receiving matrix
+   * @param a - 5x4 matrix the first operand
+   * @param b - 5x4 matrix the second operand
+   * @returns {number[]} 5x4 matrix
+   */
+  _multiply(out, a, b) {
+    return out[0] = a[0] * b[0] + a[1] * b[5] + a[2] * b[10] + a[3] * b[15], out[1] = a[0] * b[1] + a[1] * b[6] + a[2] * b[11] + a[3] * b[16], out[2] = a[0] * b[2] + a[1] * b[7] + a[2] * b[12] + a[3] * b[17], out[3] = a[0] * b[3] + a[1] * b[8] + a[2] * b[13] + a[3] * b[18], out[4] = a[0] * b[4] + a[1] * b[9] + a[2] * b[14] + a[3] * b[19] + a[4], out[5] = a[5] * b[0] + a[6] * b[5] + a[7] * b[10] + a[8] * b[15], out[6] = a[5] * b[1] + a[6] * b[6] + a[7] * b[11] + a[8] * b[16], out[7] = a[5] * b[2] + a[6] * b[7] + a[7] * b[12] + a[8] * b[17], out[8] = a[5] * b[3] + a[6] * b[8] + a[7] * b[13] + a[8] * b[18], out[9] = a[5] * b[4] + a[6] * b[9] + a[7] * b[14] + a[8] * b[19] + a[9], out[10] = a[10] * b[0] + a[11] * b[5] + a[12] * b[10] + a[13] * b[15], out[11] = a[10] * b[1] + a[11] * b[6] + a[12] * b[11] + a[13] * b[16], out[12] = a[10] * b[2] + a[11] * b[7] + a[12] * b[12] + a[13] * b[17], out[13] = a[10] * b[3] + a[11] * b[8] + a[12] * b[13] + a[13] * b[18], out[14] = a[10] * b[4] + a[11] * b[9] + a[12] * b[14] + a[13] * b[19] + a[14], out[15] = a[15] * b[0] + a[16] * b[5] + a[17] * b[10] + a[18] * b[15], out[16] = a[15] * b[1] + a[16] * b[6] + a[17] * b[11] + a[18] * b[16], out[17] = a[15] * b[2] + a[16] * b[7] + a[17] * b[12] + a[18] * b[17], out[18] = a[15] * b[3] + a[16] * b[8] + a[17] * b[13] + a[18] * b[18], out[19] = a[15] * b[4] + a[16] * b[9] + a[17] * b[14] + a[18] * b[19] + a[19], out;
+  }
+  /**
+   * Create a Float32 Array and normalize the offset component to 0-1
+   * @param {number[]} matrix - 5x4 matrix
+   * @returns {number[]} 5x4 matrix with all values between 0-1
+   */
+  _colorMatrix(matrix) {
+    const m = new Float32Array(matrix);
+    return m[4] /= 255, m[9] /= 255, m[14] /= 255, m[19] /= 255, m;
+  }
+  /**
+   * Adjusts brightness
+   * @param b - value of the brigthness (0-1, where 0 is black)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  brightness(b, multiply) {
+    const matrix = [
+      b,
+      0,
+      0,
+      0,
+      0,
+      0,
+      b,
+      0,
+      0,
+      0,
+      0,
+      0,
+      b,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Sets each channel on the diagonal of the color matrix.
+   * This can be used to achieve a tinting effect on Containers similar to the tint field of some
+   * display objects like Sprite, Text, Graphics, and Mesh.
+   * @param color - Color of the tint. This is a hex value.
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  tint(color, multiply) {
+    const [r, g, b] = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Color.shared.setValue(color).toArray(), matrix = [
+      r,
+      0,
+      0,
+      0,
+      0,
+      0,
+      g,
+      0,
+      0,
+      0,
+      0,
+      0,
+      b,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Set the matrices in grey scales
+   * @param scale - value of the grey (0-1, where 0 is black)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  greyscale(scale, multiply) {
+    const matrix = [
+      scale,
+      scale,
+      scale,
+      0,
+      0,
+      scale,
+      scale,
+      scale,
+      0,
+      0,
+      scale,
+      scale,
+      scale,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Set the black and white matrice.
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  blackAndWhite(multiply) {
+    const matrix = [
+      0.3,
+      0.6,
+      0.1,
+      0,
+      0,
+      0.3,
+      0.6,
+      0.1,
+      0,
+      0,
+      0.3,
+      0.6,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Set the hue property of the color
+   * @param rotation - in degrees
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  hue(rotation, multiply) {
+    rotation = (rotation || 0) / 180 * Math.PI;
+    const cosR = Math.cos(rotation), sinR = Math.sin(rotation), sqrt = Math.sqrt, w = 1 / 3, sqrW = sqrt(w), a00 = cosR + (1 - cosR) * w, a01 = w * (1 - cosR) - sqrW * sinR, a02 = w * (1 - cosR) + sqrW * sinR, a10 = w * (1 - cosR) + sqrW * sinR, a11 = cosR + w * (1 - cosR), a12 = w * (1 - cosR) - sqrW * sinR, a20 = w * (1 - cosR) - sqrW * sinR, a21 = w * (1 - cosR) + sqrW * sinR, a22 = cosR + w * (1 - cosR), matrix = [
+      a00,
+      a01,
+      a02,
+      0,
+      0,
+      a10,
+      a11,
+      a12,
+      0,
+      0,
+      a20,
+      a21,
+      a22,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Set the contrast matrix, increase the separation between dark and bright
+   * Increase contrast : shadows darker and highlights brighter
+   * Decrease contrast : bring the shadows up and the highlights down
+   * @param amount - value of the contrast (0-1)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  contrast(amount, multiply) {
+    const v = (amount || 0) + 1, o = -0.5 * (v - 1), matrix = [
+      v,
+      0,
+      0,
+      0,
+      o,
+      0,
+      v,
+      0,
+      0,
+      o,
+      0,
+      0,
+      v,
+      0,
+      o,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Set the saturation matrix, increase the separation between colors
+   * Increase saturation : increase contrast, brightness, and sharpness
+   * @param amount - The saturation amount (0-1)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  saturate(amount = 0, multiply) {
+    const x = amount * 2 / 3 + 1, y = (x - 1) * -0.5, matrix = [
+      x,
+      y,
+      y,
+      0,
+      0,
+      y,
+      x,
+      y,
+      0,
+      0,
+      y,
+      y,
+      x,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /** Desaturate image (remove color) Call the saturate function */
+  desaturate() {
+    this.saturate(-1);
+  }
+  /**
+   * Negative image (inverse of classic rgb matrix)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  negative(multiply) {
+    const matrix = [
+      -1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Sepia image
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  sepia(multiply) {
+    const matrix = [
+      0.393,
+      0.7689999,
+      0.18899999,
+      0,
+      0,
+      0.349,
+      0.6859999,
+      0.16799999,
+      0,
+      0,
+      0.272,
+      0.5339999,
+      0.13099999,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Color motion picture process invented in 1916 (thanks Dominic Szablewski)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  technicolor(multiply) {
+    const matrix = [
+      1.9125277891456083,
+      -0.8545344976951645,
+      -0.09155508482755585,
+      0,
+      11.793603434377337,
+      -0.3087833385928097,
+      1.7658908555458428,
+      -0.10601743074722245,
+      0,
+      -70.35205161461398,
+      -0.231103377548616,
+      -0.7501899197440212,
+      1.847597816108189,
+      0,
+      30.950940869491138,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Polaroid filter
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  polaroid(multiply) {
+    const matrix = [
+      1.438,
+      -0.062,
+      -0.062,
+      0,
+      0,
+      -0.122,
+      1.378,
+      -0.122,
+      0,
+      0,
+      -0.016,
+      -0.016,
+      1.483,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Filter who transforms : Red -> Blue and Blue -> Red
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  toBGR(multiply) {
+    const matrix = [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Color reversal film introduced by Eastman Kodak in 1935. (thanks Dominic Szablewski)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  kodachrome(multiply) {
+    const matrix = [
+      1.1285582396593525,
+      -0.3967382283601348,
+      -0.03992559172921793,
+      0,
+      63.72958762196502,
+      -0.16404339962244616,
+      1.0835251566291304,
+      -0.05498805115633132,
+      0,
+      24.732407896706203,
+      -0.16786010706155763,
+      -0.5603416277695248,
+      1.6014850761964943,
+      0,
+      35.62982807460946,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Brown delicious browni filter (thanks Dominic Szablewski)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  browni(multiply) {
+    const matrix = [
+      0.5997023498159715,
+      0.34553243048391263,
+      -0.2708298674538042,
+      0,
+      47.43192855600873,
+      -0.037703249837783157,
+      0.8609577587992641,
+      0.15059552388459913,
+      0,
+      -36.96841498319127,
+      0.24113635128153335,
+      -0.07441037908422492,
+      0.44972182064877153,
+      0,
+      -7.562075277591283,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Vintage filter (thanks Dominic Szablewski)
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  vintage(multiply) {
+    const matrix = [
+      0.6279345635605994,
+      0.3202183420819367,
+      -0.03965408211312453,
+      0,
+      9.651285835294123,
+      0.02578397704808868,
+      0.6441188644374771,
+      0.03259127616149294,
+      0,
+      7.462829176470591,
+      0.0466055556782719,
+      -0.0851232987247891,
+      0.5241648018700465,
+      0,
+      5.159190588235296,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * We don't know exactly what it does, kind of gradient map, but funny to play with!
+   * @param desaturation - Tone values.
+   * @param toned - Tone values.
+   * @param lightColor - Tone values, example: `0xFFE580`
+   * @param darkColor - Tone values, example: `0xFFE580`
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  colorTone(desaturation, toned, lightColor, darkColor, multiply) {
+    desaturation = desaturation || 0.2, toned = toned || 0.15, lightColor = lightColor || 16770432, darkColor = darkColor || 3375104;
+    const temp = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Color.shared, [lR, lG, lB] = temp.setValue(lightColor).toArray(), [dR, dG, dB] = temp.setValue(darkColor).toArray(), matrix = [
+      0.3,
+      0.59,
+      0.11,
+      0,
+      0,
+      lR,
+      lG,
+      lB,
+      desaturation,
+      0,
+      dR,
+      dG,
+      dB,
+      toned,
+      0,
+      lR - dR,
+      lG - dG,
+      lB - dB,
+      0,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Night effect
+   * @param intensity - The intensity of the night effect.
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  night(intensity, multiply) {
+    intensity = intensity || 0.1;
+    const matrix = [
+      intensity * -2,
+      -intensity,
+      0,
+      0,
+      0,
+      -intensity,
+      0,
+      intensity,
+      0,
+      0,
+      0,
+      intensity,
+      intensity * 2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * Predator effect
+   *
+   * Erase the current matrix by setting a new indepent one
+   * @param amount - how much the predator feels his future victim
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  predator(amount, multiply) {
+    const matrix = [
+      // row 1
+      11.224130630493164 * amount,
+      -4.794486999511719 * amount,
+      -2.8746118545532227 * amount,
+      0 * amount,
+      0.40342438220977783 * amount,
+      // row 2
+      -3.6330697536468506 * amount,
+      9.193157196044922 * amount,
+      -2.951810836791992 * amount,
+      0 * amount,
+      -1.316135048866272 * amount,
+      // row 3
+      -3.2184197902679443 * amount,
+      -4.2375030517578125 * amount,
+      7.476448059082031 * amount,
+      0 * amount,
+      0.8044459223747253 * amount,
+      // row 4
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /**
+   * LSD effect
+   *
+   * Multiply the current matrix
+   * @param multiply - if true, current matrix and matrix are multiplied. If false,
+   *  just set the current matrix with @param matrix
+   */
+  lsd(multiply) {
+    const matrix = [
+      2,
+      -0.4,
+      0.5,
+      0,
+      0,
+      -0.5,
+      2,
+      -0.4,
+      0,
+      0,
+      -0.4,
+      -0.5,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, multiply);
+  }
+  /** Erase the current matrix by setting the default one. */
+  reset() {
+    const matrix = [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ];
+    this._loadMatrix(matrix, !1);
+  }
+  /**
+   * The matrix of the color matrix filter
+   * @member {number[]}
+   * @default [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]
+   */
+  get matrix() {
+    return this.uniforms.m;
+  }
+  set matrix(value) {
+    this.uniforms.m = value;
+  }
+  /**
+   * The opacity value to use when mixing the original and resultant colors.
+   *
+   * When the value is 0, the original color is used without modification.
+   * When the value is 1, the result color is used.
+   * When in the range (0, 1) the color is interpolated between the original and result by this amount.
+   * @default 1
+   */
+  get alpha() {
+    return this.uniforms.uAlpha;
+  }
+  set alpha(value) {
+    this.uniforms.uAlpha = value;
+  }
+}
+ColorMatrixFilter.prototype.grayscale = ColorMatrixFilter.prototype.greyscale;
+
+//# sourceMappingURL=ColorMatrixFilter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/colorMatrix.frag.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/colorMatrix.frag.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ fragment)
+/* harmony export */ });
+var fragment = `varying vec2 vTextureCoord;
+uniform sampler2D uSampler;
+uniform float m[20];
+uniform float uAlpha;
+
+void main(void)
+{
+    vec4 c = texture2D(uSampler, vTextureCoord);
+
+    if (uAlpha == 0.0) {
+        gl_FragColor = c;
+        return;
+    }
+
+    // Un-premultiply alpha before applying the color matrix. See issue #3539.
+    if (c.a > 0.0) {
+      c.rgb /= c.a;
+    }
+
+    vec4 result;
+
+    result.r = (m[0] * c.r);
+        result.r += (m[1] * c.g);
+        result.r += (m[2] * c.b);
+        result.r += (m[3] * c.a);
+        result.r += m[4];
+
+    result.g = (m[5] * c.r);
+        result.g += (m[6] * c.g);
+        result.g += (m[7] * c.b);
+        result.g += (m[8] * c.a);
+        result.g += m[9];
+
+    result.b = (m[10] * c.r);
+       result.b += (m[11] * c.g);
+       result.b += (m[12] * c.b);
+       result.b += (m[13] * c.a);
+       result.b += m[14];
+
+    result.a = (m[15] * c.r);
+       result.a += (m[16] * c.g);
+       result.a += (m[17] * c.b);
+       result.a += (m[18] * c.a);
+       result.a += m[19];
+
+    vec3 rgb = mix(c.rgb, result.rgb, uAlpha);
+
+    // Premultiply alpha again.
+    rgb *= result.a;
+
+    gl_FragColor = vec4(rgb, result.a);
+}
+`;
+
+//# sourceMappingURL=colorMatrix.frag.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/index.mjs"
+/*!********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/index.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ColorMatrixFilter: () => (/* reexport safe */ _ColorMatrixFilter_mjs__WEBPACK_IMPORTED_MODULE_0__.ColorMatrixFilter)
+/* harmony export */ });
+/* harmony import */ var _ColorMatrixFilter_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ColorMatrixFilter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/ColorMatrixFilter.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/DisplacementFilter.mjs"
+/*!*********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/DisplacementFilter.mjs ***!
+  \*********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DisplacementFilter: () => (/* binding */ DisplacementFilter)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _displacement_frag_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./displacement.frag.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/displacement.frag.mjs");
+/* harmony import */ var _displacement_vert_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./displacement.vert.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/displacement.vert.mjs");
+
+
+
+class DisplacementFilter extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter {
+  /**
+   * @param {PIXI.Sprite} sprite - The sprite used for the displacement map. (make sure its added to the scene!)
+   * @param scale - The scale of the displacement
+   */
+  constructor(sprite, scale) {
+    const maskMatrix = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Matrix();
+    sprite.renderable = !1, super(_displacement_vert_mjs__WEBPACK_IMPORTED_MODULE_2__["default"], _displacement_frag_mjs__WEBPACK_IMPORTED_MODULE_1__["default"], {
+      mapSampler: sprite._texture,
+      filterMatrix: maskMatrix,
+      scale: { x: 1, y: 1 },
+      rotation: new Float32Array([1, 0, 0, 1])
+    }), this.maskSprite = sprite, this.maskMatrix = maskMatrix, scale == null && (scale = 20), this.scale = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(scale, scale);
+  }
+  /**
+   * Applies the filter.
+   * @param filterManager - The manager.
+   * @param input - The input target.
+   * @param output - The output target.
+   * @param clearMode - clearMode.
+   */
+  apply(filterManager, input, output, clearMode) {
+    this.uniforms.filterMatrix = filterManager.calculateSpriteMatrix(this.maskMatrix, this.maskSprite), this.uniforms.scale.x = this.scale.x, this.uniforms.scale.y = this.scale.y;
+    const wt = this.maskSprite.worldTransform, lenX = Math.sqrt(wt.a * wt.a + wt.b * wt.b), lenY = Math.sqrt(wt.c * wt.c + wt.d * wt.d);
+    lenX !== 0 && lenY !== 0 && (this.uniforms.rotation[0] = wt.a / lenX, this.uniforms.rotation[1] = wt.b / lenX, this.uniforms.rotation[2] = wt.c / lenY, this.uniforms.rotation[3] = wt.d / lenY), filterManager.applyFilter(this, input, output, clearMode);
+  }
+  /** The texture used for the displacement map. Must be power of 2 sized texture. */
+  get map() {
+    return this.uniforms.mapSampler;
+  }
+  set map(value) {
+    this.uniforms.mapSampler = value;
+  }
+}
+;
+//# sourceMappingURL=DisplacementFilter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/displacement.frag.mjs"
+/*!********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/displacement.frag.mjs ***!
+  \********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ fragment)
+/* harmony export */ });
+var fragment = `varying vec2 vFilterCoord;
+varying vec2 vTextureCoord;
+
+uniform vec2 scale;
+uniform mat2 rotation;
+uniform sampler2D uSampler;
+uniform sampler2D mapSampler;
+
+uniform highp vec4 inputSize;
+uniform vec4 inputClamp;
+
+void main(void)
+{
+  vec4 map =  texture2D(mapSampler, vFilterCoord);
+
+  map -= 0.5;
+  map.xy = scale * inputSize.zw * (rotation * map.xy);
+
+  gl_FragColor = texture2D(uSampler, clamp(vec2(vTextureCoord.x + map.x, vTextureCoord.y + map.y), inputClamp.xy, inputClamp.zw));
+}
+`;
+
+//# sourceMappingURL=displacement.frag.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/displacement.vert.mjs"
+/*!********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/displacement.vert.mjs ***!
+  \********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ vertex)
+/* harmony export */ });
+var vertex = `attribute vec2 aVertexPosition;
+
+uniform mat3 projectionMatrix;
+uniform mat3 filterMatrix;
+
+varying vec2 vTextureCoord;
+varying vec2 vFilterCoord;
+
+uniform vec4 inputSize;
+uniform vec4 outputFrame;
+
+vec4 filterVertexPosition( void )
+{
+    vec2 position = aVertexPosition * max(outputFrame.zw, vec2(0.)) + outputFrame.xy;
+
+    return vec4((projectionMatrix * vec3(position, 1.0)).xy, 0.0, 1.0);
+}
+
+vec2 filterTextureCoord( void )
+{
+    return aVertexPosition * (outputFrame.zw * inputSize.zw);
+}
+
+void main(void)
+{
+	gl_Position = filterVertexPosition();
+	vTextureCoord = filterTextureCoord();
+	vFilterCoord = ( filterMatrix * vec3( vTextureCoord, 1.0)  ).xy;
+}
+`;
+
+//# sourceMappingURL=displacement.vert.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/index.mjs"
+/*!********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/index.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DisplacementFilter: () => (/* reexport safe */ _DisplacementFilter_mjs__WEBPACK_IMPORTED_MODULE_0__.DisplacementFilter)
+/* harmony export */ });
+/* harmony import */ var _DisplacementFilter_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DisplacementFilter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/DisplacementFilter.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/FXAAFilter.mjs"
+/*!*****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/FXAAFilter.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FXAAFilter: () => (/* binding */ FXAAFilter)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _fxaa_frag_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./fxaa.frag.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/fxaa.frag.mjs");
+/* harmony import */ var _fxaa_vert_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./fxaa.vert.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/fxaa.vert.mjs");
+
+
+
+class FXAAFilter extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter {
+  constructor() {
+    super(_fxaa_vert_mjs__WEBPACK_IMPORTED_MODULE_2__["default"], _fxaa_frag_mjs__WEBPACK_IMPORTED_MODULE_1__["default"]);
+  }
+}
+;
+//# sourceMappingURL=FXAAFilter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/fxaa.frag.mjs"
+/*!****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/fxaa.frag.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ fragment)
+/* harmony export */ });
+var fragment = `varying vec2 v_rgbNW;
+varying vec2 v_rgbNE;
+varying vec2 v_rgbSW;
+varying vec2 v_rgbSE;
+varying vec2 v_rgbM;
+
+varying vec2 vFragCoord;
+uniform sampler2D uSampler;
+uniform highp vec4 inputSize;
+
+
+/**
+ Basic FXAA implementation based on the code on geeks3d.com with the
+ modification that the texture2DLod stuff was removed since it's
+ unsupported by WebGL.
+
+ --
+
+ From:
+ https://github.com/mitsuhiko/webgl-meincraft
+
+ Copyright (c) 2011 by Armin Ronacher.
+
+ Some rights reserved.
+
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+
+ * Redistributions of source code must retain the above copyright
+ notice, this list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above
+ copyright notice, this list of conditions and the following
+ disclaimer in the documentation and/or other materials provided
+ with the distribution.
+
+ * The names of the contributors may not be used to endorse or
+ promote products derived from this software without specific
+ prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#ifndef FXAA_REDUCE_MIN
+#define FXAA_REDUCE_MIN   (1.0/ 128.0)
+#endif
+#ifndef FXAA_REDUCE_MUL
+#define FXAA_REDUCE_MUL   (1.0 / 8.0)
+#endif
+#ifndef FXAA_SPAN_MAX
+#define FXAA_SPAN_MAX     8.0
+#endif
+
+//optimized version for mobile, where dependent
+//texture reads can be a bottleneck
+vec4 fxaa(sampler2D tex, vec2 fragCoord, vec2 inverseVP,
+          vec2 v_rgbNW, vec2 v_rgbNE,
+          vec2 v_rgbSW, vec2 v_rgbSE,
+          vec2 v_rgbM) {
+    vec4 color;
+    vec3 rgbNW = texture2D(tex, v_rgbNW).xyz;
+    vec3 rgbNE = texture2D(tex, v_rgbNE).xyz;
+    vec3 rgbSW = texture2D(tex, v_rgbSW).xyz;
+    vec3 rgbSE = texture2D(tex, v_rgbSE).xyz;
+    vec4 texColor = texture2D(tex, v_rgbM);
+    vec3 rgbM  = texColor.xyz;
+    vec3 luma = vec3(0.299, 0.587, 0.114);
+    float lumaNW = dot(rgbNW, luma);
+    float lumaNE = dot(rgbNE, luma);
+    float lumaSW = dot(rgbSW, luma);
+    float lumaSE = dot(rgbSE, luma);
+    float lumaM  = dot(rgbM,  luma);
+    float lumaMin = min(lumaM, min(min(lumaNW, lumaNE), min(lumaSW, lumaSE)));
+    float lumaMax = max(lumaM, max(max(lumaNW, lumaNE), max(lumaSW, lumaSE)));
+
+    mediump vec2 dir;
+    dir.x = -((lumaNW + lumaNE) - (lumaSW + lumaSE));
+    dir.y =  ((lumaNW + lumaSW) - (lumaNE + lumaSE));
+
+    float dirReduce = max((lumaNW + lumaNE + lumaSW + lumaSE) *
+                          (0.25 * FXAA_REDUCE_MUL), FXAA_REDUCE_MIN);
+
+    float rcpDirMin = 1.0 / (min(abs(dir.x), abs(dir.y)) + dirReduce);
+    dir = min(vec2(FXAA_SPAN_MAX, FXAA_SPAN_MAX),
+              max(vec2(-FXAA_SPAN_MAX, -FXAA_SPAN_MAX),
+                  dir * rcpDirMin)) * inverseVP;
+
+    vec3 rgbA = 0.5 * (
+                       texture2D(tex, fragCoord * inverseVP + dir * (1.0 / 3.0 - 0.5)).xyz +
+                       texture2D(tex, fragCoord * inverseVP + dir * (2.0 / 3.0 - 0.5)).xyz);
+    vec3 rgbB = rgbA * 0.5 + 0.25 * (
+                                     texture2D(tex, fragCoord * inverseVP + dir * -0.5).xyz +
+                                     texture2D(tex, fragCoord * inverseVP + dir * 0.5).xyz);
+
+    float lumaB = dot(rgbB, luma);
+    if ((lumaB < lumaMin) || (lumaB > lumaMax))
+        color = vec4(rgbA, texColor.a);
+    else
+        color = vec4(rgbB, texColor.a);
+    return color;
+}
+
+void main() {
+
+      vec4 color;
+
+      color = fxaa(uSampler, vFragCoord, inputSize.zw, v_rgbNW, v_rgbNE, v_rgbSW, v_rgbSE, v_rgbM);
+
+      gl_FragColor = color;
+}
+`;
+
+//# sourceMappingURL=fxaa.frag.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/fxaa.vert.mjs"
+/*!****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/fxaa.vert.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ vertex)
+/* harmony export */ });
+var vertex = `
+attribute vec2 aVertexPosition;
+
+uniform mat3 projectionMatrix;
+
+varying vec2 v_rgbNW;
+varying vec2 v_rgbNE;
+varying vec2 v_rgbSW;
+varying vec2 v_rgbSE;
+varying vec2 v_rgbM;
+
+varying vec2 vFragCoord;
+
+uniform vec4 inputSize;
+uniform vec4 outputFrame;
+
+vec4 filterVertexPosition( void )
+{
+    vec2 position = aVertexPosition * max(outputFrame.zw, vec2(0.)) + outputFrame.xy;
+
+    return vec4((projectionMatrix * vec3(position, 1.0)).xy, 0.0, 1.0);
+}
+
+void texcoords(vec2 fragCoord, vec2 inverseVP,
+               out vec2 v_rgbNW, out vec2 v_rgbNE,
+               out vec2 v_rgbSW, out vec2 v_rgbSE,
+               out vec2 v_rgbM) {
+    v_rgbNW = (fragCoord + vec2(-1.0, -1.0)) * inverseVP;
+    v_rgbNE = (fragCoord + vec2(1.0, -1.0)) * inverseVP;
+    v_rgbSW = (fragCoord + vec2(-1.0, 1.0)) * inverseVP;
+    v_rgbSE = (fragCoord + vec2(1.0, 1.0)) * inverseVP;
+    v_rgbM = vec2(fragCoord * inverseVP);
+}
+
+void main(void) {
+
+   gl_Position = filterVertexPosition();
+
+   vFragCoord = aVertexPosition * outputFrame.zw;
+
+   texcoords(vFragCoord, inputSize.zw, v_rgbNW, v_rgbNE, v_rgbSW, v_rgbSE, v_rgbM);
+}
+`;
+
+//# sourceMappingURL=fxaa.vert.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/index.mjs"
+/*!************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/index.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   FXAAFilter: () => (/* reexport safe */ _FXAAFilter_mjs__WEBPACK_IMPORTED_MODULE_0__.FXAAFilter)
+/* harmony export */ });
+/* harmony import */ var _FXAAFilter_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FXAAFilter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/FXAAFilter.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-glow/dist/filter-glow.mjs"
+/*!*******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-glow/dist/filter-glow.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GlowFilter: () => (/* binding */ l)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/*!
+ * @pixi/filter-glow - v5.2.1
+ * Compiled Fri, 24 Mar 2023 22:12:11 UTC
+ *
+ * @pixi/filter-glow is licensed under the MIT License.
+ * http://www.opensource.org/licenses/mit-license
+ */var f=`attribute vec2 aVertexPosition;
+attribute vec2 aTextureCoord;
+
+uniform mat3 projectionMatrix;
+
+varying vec2 vTextureCoord;
+
+void main(void)
+{
+    gl_Position = vec4((projectionMatrix * vec3(aVertexPosition, 1.0)).xy, 0.0, 1.0);
+    vTextureCoord = aTextureCoord;
+}`,p=`varying vec2 vTextureCoord;
+varying vec4 vColor;
+
+uniform sampler2D uSampler;
+
+uniform float outerStrength;
+uniform float innerStrength;
+
+uniform vec4 glowColor;
+
+uniform vec4 filterArea;
+uniform vec4 filterClamp;
+uniform bool knockout;
+uniform float alpha;
+
+const float PI = 3.14159265358979323846264;
+
+const float DIST = __DIST__;
+const float ANGLE_STEP_SIZE = min(__ANGLE_STEP_SIZE__, PI * 2.0);
+const float ANGLE_STEP_NUM = ceil(PI * 2.0 / ANGLE_STEP_SIZE);
+
+const float MAX_TOTAL_ALPHA = ANGLE_STEP_NUM * DIST * (DIST + 1.0) / 2.0;
+
+void main(void) {
+    vec2 px = vec2(1.0 / filterArea.x, 1.0 / filterArea.y);
+
+    float totalAlpha = 0.0;
+
+    vec2 direction;
+    vec2 displaced;
+    vec4 curColor;
+
+    for (float angle = 0.0; angle < PI * 2.0; angle += ANGLE_STEP_SIZE) {
+       direction = vec2(cos(angle), sin(angle)) * px;
+
+       for (float curDistance = 0.0; curDistance < DIST; curDistance++) {
+           displaced = clamp(vTextureCoord + direction * 
+                   (curDistance + 1.0), filterClamp.xy, filterClamp.zw);
+
+           curColor = texture2D(uSampler, displaced);
+
+           totalAlpha += (DIST - curDistance) * curColor.a;
+       }
+    }
+    
+    curColor = texture2D(uSampler, vTextureCoord);
+
+    float alphaRatio = (totalAlpha / MAX_TOTAL_ALPHA);
+
+    float innerGlowAlpha = (1.0 - alphaRatio) * innerStrength * curColor.a;
+    float innerGlowStrength = min(1.0, innerGlowAlpha);
+    
+    vec4 innerColor = mix(curColor, glowColor, innerGlowStrength);
+
+    float outerGlowAlpha = alphaRatio * outerStrength * (1. - curColor.a);
+    float outerGlowStrength = min(1.0 - innerColor.a, outerGlowAlpha);
+
+    if (knockout) {
+      float resultAlpha = (outerGlowAlpha + innerGlowAlpha) * alpha;
+      gl_FragColor = vec4(glowColor.rgb * resultAlpha, resultAlpha);
+    }
+    else {
+      vec4 outerGlowColor = outerGlowStrength * glowColor.rgba * alpha;
+      gl_FragColor = innerColor + outerGlowColor;
+    }
+}
+`;const e=class extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter{constructor(n){const r=Object.assign({},e.defaults,n),{outerStrength:a,innerStrength:i,color:u,knockout:c,quality:s,alpha:h}=r,o=Math.round(r.distance);super(f,p.replace(/__ANGLE_STEP_SIZE__/gi,`${(1/s/o).toFixed(7)}`).replace(/__DIST__/gi,`${o.toFixed(0)}.0`)),this.uniforms.glowColor=new Float32Array([0,0,0,1]),this.uniforms.alpha=1,Object.assign(this,{color:u,outerStrength:a,innerStrength:i,padding:o,knockout:c,alpha:h})}get color(){return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.rgb2hex(this.uniforms.glowColor)}set color(n){_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.hex2rgb(n,this.uniforms.glowColor)}get outerStrength(){return this.uniforms.outerStrength}set outerStrength(n){this.uniforms.outerStrength=n}get innerStrength(){return this.uniforms.innerStrength}set innerStrength(n){this.uniforms.innerStrength=n}get knockout(){return this.uniforms.knockout}set knockout(n){this.uniforms.knockout=n}get alpha(){return this.uniforms.alpha}set alpha(n){this.uniforms.alpha=n}};let l=e;l.defaults={distance:10,outerStrength:4,innerStrength:0,color:16777215,quality:.1,knockout:!1,alpha:1};
+//# sourceMappingURL=filter-glow.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/NoiseFilter.mjs"
+/*!*******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/NoiseFilter.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   NoiseFilter: () => (/* binding */ NoiseFilter)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _noise_frag_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./noise.frag.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/noise.frag.mjs");
+
+
+class NoiseFilter extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter {
+  /**
+   * @param {number} [noise=0.5] - The noise intensity, should be a normalized value in the range [0, 1].
+   * @param {number} [seed] - A random seed for the noise generation. Default is `Math.random()`.
+   */
+  constructor(noise = 0.5, seed = Math.random()) {
+    super(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.defaultFilterVertex, _noise_frag_mjs__WEBPACK_IMPORTED_MODULE_1__["default"], {
+      uNoise: 0,
+      uSeed: 0
+    }), this.noise = noise, this.seed = seed;
+  }
+  /**
+   * The amount of noise to apply, this value should be in the range (0, 1].
+   * @default 0.5
+   */
+  get noise() {
+    return this.uniforms.uNoise;
+  }
+  set noise(value) {
+    this.uniforms.uNoise = value;
+  }
+  /** A seed value to apply to the random noise generation. `Math.random()` is a good value to use. */
+  get seed() {
+    return this.uniforms.uSeed;
+  }
+  set seed(value) {
+    this.uniforms.uSeed = value;
+  }
+}
+;
+//# sourceMappingURL=NoiseFilter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/index.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/index.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   NoiseFilter: () => (/* reexport safe */ _NoiseFilter_mjs__WEBPACK_IMPORTED_MODULE_0__.NoiseFilter)
+/* harmony export */ });
+/* harmony import */ var _NoiseFilter_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NoiseFilter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/NoiseFilter.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/noise.frag.mjs"
+/*!******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/noise.frag.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ fragment)
+/* harmony export */ });
+var fragment = `precision highp float;
+
+varying vec2 vTextureCoord;
+varying vec4 vColor;
+
+uniform float uNoise;
+uniform float uSeed;
+uniform sampler2D uSampler;
+
+float rand(vec2 co)
+{
+    return fract(sin(dot(co.xy, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main()
+{
+    vec4 color = texture2D(uSampler, vTextureCoord);
+    float randomValue = rand(gl_FragCoord.xy * uSeed);
+    float diff = (randomValue - 0.5) * uNoise;
+
+    // Un-premultiply alpha before applying the color matrix. See issue #3539.
+    if (color.a > 0.0) {
+        color.rgb /= color.a;
+    }
+
+    color.r += diff;
+    color.g += diff;
+    color.b += diff;
+
+    // Premultiply alpha again.
+    color.rgb *= color.a;
+
+    gl_FragColor = color;
+}
+`;
+
+//# sourceMappingURL=noise.frag.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/filter-outline/dist/filter-outline.mjs"
+/*!*************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/filter-outline/dist/filter-outline.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   OutlineFilter: () => (/* binding */ i)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/*!
+ * @pixi/filter-outline - v5.2.0
+ * Compiled Tue, 28 Feb 2023 14:24:35 UTC
+ *
+ * @pixi/filter-outline is licensed under the MIT License.
+ * http://www.opensource.org/licenses/mit-license
+ */var u=`attribute vec2 aVertexPosition;
+attribute vec2 aTextureCoord;
+
+uniform mat3 projectionMatrix;
+
+varying vec2 vTextureCoord;
+
+void main(void)
+{
+    gl_Position = vec4((projectionMatrix * vec3(aVertexPosition, 1.0)).xy, 0.0, 1.0);
+    vTextureCoord = aTextureCoord;
+}`,c=`varying vec2 vTextureCoord;
+uniform sampler2D uSampler;
+uniform vec4 filterClamp;
+
+uniform float uAlpha;
+uniform vec2 uThickness;
+uniform vec4 uColor;
+uniform bool uKnockout;
+
+const float DOUBLE_PI = 2. * 3.14159265358979323846264;
+const float ANGLE_STEP = \${angleStep};
+
+float outlineMaxAlphaAtPos(vec2 pos) {
+    if (uThickness.x == 0. || uThickness.y == 0.) {
+        return 0.;
+    }
+
+    vec4 displacedColor;
+    vec2 displacedPos;
+    float maxAlpha = 0.;
+
+    for (float angle = 0.; angle <= DOUBLE_PI; angle += ANGLE_STEP) {
+        displacedPos.x = vTextureCoord.x + uThickness.x * cos(angle);
+        displacedPos.y = vTextureCoord.y + uThickness.y * sin(angle);
+        displacedColor = texture2D(uSampler, clamp(displacedPos, filterClamp.xy, filterClamp.zw));
+        maxAlpha = max(maxAlpha, displacedColor.a);
+    }
+
+    return maxAlpha;
+}
+
+void main(void) {
+    vec4 sourceColor = texture2D(uSampler, vTextureCoord);
+    vec4 contentColor = sourceColor * float(!uKnockout);
+    float outlineAlpha = uAlpha * outlineMaxAlphaAtPos(vTextureCoord.xy) * (1.-sourceColor.a);
+    vec4 outlineColor = vec4(vec3(uColor) * outlineAlpha, outlineAlpha);
+    gl_FragColor = contentColor + outlineColor;
+}
+`;const r=class extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Filter{constructor(o=1,t=0,n=.1,e=1,s=!1){super(u,c.replace(/\$\{angleStep\}/,r.getAngleStep(n))),this._thickness=1,this._alpha=1,this._knockout=!1,this.uniforms.uThickness=new Float32Array([0,0]),this.uniforms.uColor=new Float32Array([0,0,0,1]),this.uniforms.uAlpha=e,this.uniforms.uKnockout=s,Object.assign(this,{thickness:o,color:t,quality:n,alpha:e,knockout:s})}static getAngleStep(o){const t=Math.max(o*r.MAX_SAMPLES,r.MIN_SAMPLES);return(Math.PI*2/t).toFixed(7)}apply(o,t,n,e){this.uniforms.uThickness[0]=this._thickness/t._frame.width,this.uniforms.uThickness[1]=this._thickness/t._frame.height,this.uniforms.uAlpha=this._alpha,this.uniforms.uKnockout=this._knockout,o.applyFilter(this,t,n,e)}get alpha(){return this._alpha}set alpha(o){this._alpha=o}get color(){return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.rgb2hex(this.uniforms.uColor)}set color(o){_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.hex2rgb(o,this.uniforms.uColor)}get knockout(){return this._knockout}set knockout(o){this._knockout=o}get thickness(){return this._thickness}set thickness(o){this._thickness=o,this.padding=o}};let i=r;i.MIN_SAMPLES=1,i.MAX_SAMPLES=100;
+//# sourceMappingURL=filter-outline.mjs.map
 
 
 /***/ },
@@ -107453,6 +117554,1091 @@ void main(void)
 
 /***/ },
 
+/***/ "../../frontend-common/game-core/node_modules/@pixi/mixin-cache-as-bitmap/lib/index.mjs"
+/*!**********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/mixin-cache-as-bitmap/lib/index.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CacheData: () => (/* binding */ CacheData)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+/* harmony import */ var _pixi_sprite__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/sprite */ "../../frontend-common/game-core/node_modules/@pixi/sprite/lib/index.mjs");
+
+
+
+const _tempMatrix = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Matrix();
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._cacheAsBitmap = !1;
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._cacheData = null;
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._cacheAsBitmapResolution = null;
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._cacheAsBitmapMultisample = null;
+class CacheData {
+  constructor() {
+    this.textureCacheId = null, this.originalRender = null, this.originalRenderCanvas = null, this.originalCalculateBounds = null, this.originalGetLocalBounds = null, this.originalUpdateTransform = null, this.originalDestroy = null, this.originalMask = null, this.originalFilterArea = null, this.originalContainsPoint = null, this.sprite = null;
+  }
+}
+Object.defineProperties(_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype, {
+  /**
+   * The resolution to use for cacheAsBitmap. By default this will use the renderer's resolution
+   * but can be overriden for performance. Lower values will reduce memory usage at the expense
+   * of render quality. A falsey value of `null` or `0` will default to the renderer's resolution.
+   * If `cacheAsBitmap` is set to `true`, this will re-render with the new resolution.
+   * @member {number|null} cacheAsBitmapResolution
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   */
+  cacheAsBitmapResolution: {
+    get() {
+      return this._cacheAsBitmapResolution;
+    },
+    set(resolution) {
+      resolution !== this._cacheAsBitmapResolution && (this._cacheAsBitmapResolution = resolution, this.cacheAsBitmap && (this.cacheAsBitmap = !1, this.cacheAsBitmap = !0));
+    }
+  },
+  /**
+   * The number of samples to use for cacheAsBitmap. If set to `null`, the renderer's
+   * sample count is used.
+   * If `cacheAsBitmap` is set to `true`, this will re-render with the new number of samples.
+   * @member {number|null} cacheAsBitmapMultisample
+   * @memberof PIXI.DisplayObject#
+   * @default null
+   */
+  cacheAsBitmapMultisample: {
+    get() {
+      return this._cacheAsBitmapMultisample;
+    },
+    set(multisample) {
+      multisample !== this._cacheAsBitmapMultisample && (this._cacheAsBitmapMultisample = multisample, this.cacheAsBitmap && (this.cacheAsBitmap = !1, this.cacheAsBitmap = !0));
+    }
+  },
+  /**
+   * Set this to true if you want this display object to be cached as a bitmap.
+   * This basically takes a snapshot of the display object as it is at that moment. It can
+   * provide a performance benefit for complex static displayObjects.
+   * To remove simply set this property to `false`
+   *
+   * IMPORTANT GOTCHA - Make sure that all your textures are preloaded BEFORE setting this property to true
+   * as it will take a snapshot of what is currently there. If the textures have not loaded then they will not appear.
+   * @member {boolean}
+   * @memberof PIXI.DisplayObject#
+   */
+  cacheAsBitmap: {
+    get() {
+      return this._cacheAsBitmap;
+    },
+    set(value) {
+      if (this._cacheAsBitmap === value)
+        return;
+      this._cacheAsBitmap = value;
+      let data;
+      value ? (this._cacheData || (this._cacheData = new CacheData()), data = this._cacheData, data.originalRender = this.render, data.originalRenderCanvas = this.renderCanvas, data.originalUpdateTransform = this.updateTransform, data.originalCalculateBounds = this.calculateBounds, data.originalGetLocalBounds = this.getLocalBounds, data.originalDestroy = this.destroy, data.originalContainsPoint = this.containsPoint, data.originalMask = this._mask, data.originalFilterArea = this.filterArea, this.render = this._renderCached, this.renderCanvas = this._renderCachedCanvas, this.destroy = this._cacheAsBitmapDestroy) : (data = this._cacheData, data.sprite && this._destroyCachedDisplayObject(), this.render = data.originalRender, this.renderCanvas = data.originalRenderCanvas, this.calculateBounds = data.originalCalculateBounds, this.getLocalBounds = data.originalGetLocalBounds, this.destroy = data.originalDestroy, this.updateTransform = data.originalUpdateTransform, this.containsPoint = data.originalContainsPoint, this._mask = data.originalMask, this.filterArea = data.originalFilterArea);
+    }
+  }
+});
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._renderCached = function(renderer) {
+  !this.visible || this.worldAlpha <= 0 || !this.renderable || (this._initCachedDisplayObject(renderer), this._cacheData.sprite.transform._worldID = this.transform._worldID, this._cacheData.sprite.worldAlpha = this.worldAlpha, this._cacheData.sprite._render(renderer));
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._initCachedDisplayObject = function(renderer) {
+  if (this._cacheData?.sprite)
+    return;
+  const cacheAlpha = this.alpha;
+  this.alpha = 1, renderer.batch.flush();
+  const bounds = this.getLocalBounds(new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(), !0);
+  if (this.filters?.length) {
+    const padding = this.filters[0].padding;
+    bounds.pad(padding);
+  }
+  const resolution = this.cacheAsBitmapResolution || renderer.resolution;
+  bounds.ceil(resolution), bounds.width = Math.max(bounds.width, 1 / resolution), bounds.height = Math.max(bounds.height, 1 / resolution);
+  const cachedRenderTexture = renderer.renderTexture.current, cachedSourceFrame = renderer.renderTexture.sourceFrame.clone(), cachedDestinationFrame = renderer.renderTexture.destinationFrame.clone(), cachedProjectionTransform = renderer.projection.transform, renderTexture = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.RenderTexture.create({
+    width: bounds.width,
+    height: bounds.height,
+    resolution,
+    multisample: this.cacheAsBitmapMultisample ?? renderer.multisample
+  }), textureCacheId = `cacheAsBitmap_${_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.uid()}`;
+  this._cacheData.textureCacheId = textureCacheId, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture.addToCache(renderTexture.baseTexture, textureCacheId), _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.addToCache(renderTexture, textureCacheId);
+  const m = this.transform.localTransform.copyTo(_tempMatrix).invert().translate(-bounds.x, -bounds.y);
+  this.render = this._cacheData.originalRender, renderer.render(this, { renderTexture, clear: !0, transform: m, skipUpdateTransform: !1 }), renderer.framebuffer.blit(), renderer.projection.transform = cachedProjectionTransform, renderer.renderTexture.bind(cachedRenderTexture, cachedSourceFrame, cachedDestinationFrame), this.render = this._renderCached, this.updateTransform = this.displayObjectUpdateTransform, this.calculateBounds = this._calculateCachedBounds, this.getLocalBounds = this._getCachedLocalBounds, this._mask = null, this.filterArea = null, this.alpha = cacheAlpha;
+  const cachedSprite = new _pixi_sprite__WEBPACK_IMPORTED_MODULE_2__.Sprite(renderTexture);
+  cachedSprite.transform.worldTransform = this.transform.worldTransform, cachedSprite.anchor.x = -(bounds.x / bounds.width), cachedSprite.anchor.y = -(bounds.y / bounds.height), cachedSprite.alpha = cacheAlpha, cachedSprite._bounds = this._bounds, this._cacheData.sprite = cachedSprite, this.transform._parentID = -1, this.parent ? this.updateTransform() : (this.enableTempParent(), this.updateTransform(), this.disableTempParent(null)), this.containsPoint = cachedSprite.containsPoint.bind(cachedSprite);
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._renderCachedCanvas = function(renderer) {
+  !this.visible || this.worldAlpha <= 0 || !this.renderable || (this._initCachedDisplayObjectCanvas(renderer), this._cacheData.sprite.worldAlpha = this.worldAlpha, this._cacheData.sprite._renderCanvas(renderer));
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._initCachedDisplayObjectCanvas = function(renderer) {
+  if (this._cacheData?.sprite)
+    return;
+  const bounds = this.getLocalBounds(new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(), !0), cacheAlpha = this.alpha;
+  this.alpha = 1;
+  const cachedRenderTarget = renderer.canvasContext.activeContext, cachedProjectionTransform = renderer._projTransform, resolution = this.cacheAsBitmapResolution || renderer.resolution;
+  bounds.ceil(resolution), bounds.width = Math.max(bounds.width, 1 / resolution), bounds.height = Math.max(bounds.height, 1 / resolution);
+  const renderTexture = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.RenderTexture.create({
+    width: bounds.width,
+    height: bounds.height,
+    resolution
+  }), textureCacheId = `cacheAsBitmap_${_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.uid()}`;
+  this._cacheData.textureCacheId = textureCacheId, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture.addToCache(renderTexture.baseTexture, textureCacheId), _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.addToCache(renderTexture, textureCacheId);
+  const m = _tempMatrix;
+  this.transform.localTransform.copyTo(m), m.invert(), m.tx -= bounds.x, m.ty -= bounds.y, this.renderCanvas = this._cacheData.originalRenderCanvas, renderer.render(this, { renderTexture, clear: !0, transform: m, skipUpdateTransform: !1 }), renderer.canvasContext.activeContext = cachedRenderTarget, renderer._projTransform = cachedProjectionTransform, this.renderCanvas = this._renderCachedCanvas, this.updateTransform = this.displayObjectUpdateTransform, this.calculateBounds = this._calculateCachedBounds, this.getLocalBounds = this._getCachedLocalBounds, this._mask = null, this.filterArea = null, this.alpha = cacheAlpha;
+  const cachedSprite = new _pixi_sprite__WEBPACK_IMPORTED_MODULE_2__.Sprite(renderTexture);
+  cachedSprite.transform.worldTransform = this.transform.worldTransform, cachedSprite.anchor.x = -(bounds.x / bounds.width), cachedSprite.anchor.y = -(bounds.y / bounds.height), cachedSprite.alpha = cacheAlpha, cachedSprite._bounds = this._bounds, this._cacheData.sprite = cachedSprite, this.transform._parentID = -1, this.parent ? this.updateTransform() : (this.parent = renderer._tempDisplayObjectParent, this.updateTransform(), this.parent = null), this.containsPoint = cachedSprite.containsPoint.bind(cachedSprite);
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._calculateCachedBounds = function() {
+  this._bounds.clear(), this._cacheData.sprite.transform._worldID = this.transform._worldID, this._cacheData.sprite._calculateBounds(), this._bounds.updateID = this._boundsID;
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._getCachedLocalBounds = function() {
+  return this._cacheData.sprite.getLocalBounds(null);
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._destroyCachedDisplayObject = function() {
+  this._cacheData.sprite._texture.destroy(!0), this._cacheData.sprite = null, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture.removeFromCache(this._cacheData.textureCacheId), _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.removeFromCache(this._cacheData.textureCacheId), this._cacheData.textureCacheId = null;
+};
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype._cacheAsBitmapDestroy = function(options) {
+  this.cacheAsBitmap = !1, this.destroy(options);
+};
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/mixin-get-child-by-name/lib/index.mjs"
+/*!************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/mixin-get-child-by-name/lib/index.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+
+_pixi_display__WEBPACK_IMPORTED_MODULE_0__.DisplayObject.prototype.name = null;
+_pixi_display__WEBPACK_IMPORTED_MODULE_0__.Container.prototype.getChildByName = function(name, deep) {
+  for (let i = 0, j = this.children.length; i < j; i++)
+    if (this.children[i].name === name)
+      return this.children[i];
+  if (deep)
+    for (let i = 0, j = this.children.length; i < j; i++) {
+      const child = this.children[i];
+      if (!child.getChildByName)
+        continue;
+      const target = child.getChildByName(name, !0);
+      if (target)
+        return target;
+    }
+  return null;
+};
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/mixin-get-global-position/lib/index.mjs"
+/*!**************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/mixin-get-global-position/lib/index.mjs ***!
+  \**************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+
+
+_pixi_display__WEBPACK_IMPORTED_MODULE_1__.DisplayObject.prototype.getGlobalPosition = function(point = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), skipUpdate = !1) {
+  return this.parent ? this.parent.toGlobal(this.position, point, skipUpdate) : (point.x = this.position.x, point.y = this.position.y), point;
+};
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleBuffer.mjs"
+/*!****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleBuffer.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ParticleBuffer: () => (/* binding */ ParticleBuffer)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+class ParticleBuffer {
+  /**
+   * @param {object} properties - The properties to upload.
+   * @param {boolean[]} dynamicPropertyFlags - Flags for which properties are dynamic.
+   * @param {number} size - The size of the batch.
+   */
+  constructor(properties, dynamicPropertyFlags, size) {
+    this.geometry = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Geometry(), this.indexBuffer = null, this.size = size, this.dynamicProperties = [], this.staticProperties = [];
+    for (let i = 0; i < properties.length; ++i) {
+      let property = properties[i];
+      property = {
+        attributeName: property.attributeName,
+        size: property.size,
+        uploadFunction: property.uploadFunction,
+        type: property.type || _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.FLOAT,
+        offset: property.offset
+      }, dynamicPropertyFlags[i] ? this.dynamicProperties.push(property) : this.staticProperties.push(property);
+    }
+    this.staticStride = 0, this.staticBuffer = null, this.staticData = null, this.staticDataUint32 = null, this.dynamicStride = 0, this.dynamicBuffer = null, this.dynamicData = null, this.dynamicDataUint32 = null, this._updateID = 0, this.initBuffers();
+  }
+  /** Sets up the renderer context and necessary buffers. */
+  initBuffers() {
+    const geometry = this.geometry;
+    let dynamicOffset = 0;
+    this.indexBuffer = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Buffer(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.createIndicesForQuads(this.size), !0, !0), geometry.addIndex(this.indexBuffer), this.dynamicStride = 0;
+    for (let i = 0; i < this.dynamicProperties.length; ++i) {
+      const property = this.dynamicProperties[i];
+      property.offset = dynamicOffset, dynamicOffset += property.size, this.dynamicStride += property.size;
+    }
+    const dynBuffer = new ArrayBuffer(this.size * this.dynamicStride * 4 * 4);
+    this.dynamicData = new Float32Array(dynBuffer), this.dynamicDataUint32 = new Uint32Array(dynBuffer), this.dynamicBuffer = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Buffer(this.dynamicData, !1, !1);
+    let staticOffset = 0;
+    this.staticStride = 0;
+    for (let i = 0; i < this.staticProperties.length; ++i) {
+      const property = this.staticProperties[i];
+      property.offset = staticOffset, staticOffset += property.size, this.staticStride += property.size;
+    }
+    const statBuffer = new ArrayBuffer(this.size * this.staticStride * 4 * 4);
+    this.staticData = new Float32Array(statBuffer), this.staticDataUint32 = new Uint32Array(statBuffer), this.staticBuffer = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Buffer(this.staticData, !0, !1);
+    for (let i = 0; i < this.dynamicProperties.length; ++i) {
+      const property = this.dynamicProperties[i];
+      geometry.addAttribute(
+        property.attributeName,
+        this.dynamicBuffer,
+        0,
+        property.type === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_BYTE,
+        property.type,
+        this.dynamicStride * 4,
+        property.offset * 4
+      );
+    }
+    for (let i = 0; i < this.staticProperties.length; ++i) {
+      const property = this.staticProperties[i];
+      geometry.addAttribute(
+        property.attributeName,
+        this.staticBuffer,
+        0,
+        property.type === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_BYTE,
+        property.type,
+        this.staticStride * 4,
+        property.offset * 4
+      );
+    }
+  }
+  /**
+   * Uploads the dynamic properties.
+   * @param children - The children to upload.
+   * @param startIndex - The index to start at.
+   * @param amount - The number to upload.
+   */
+  uploadDynamic(children, startIndex, amount) {
+    for (let i = 0; i < this.dynamicProperties.length; i++) {
+      const property = this.dynamicProperties[i];
+      property.uploadFunction(
+        children,
+        startIndex,
+        amount,
+        property.type === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_BYTE ? this.dynamicDataUint32 : this.dynamicData,
+        this.dynamicStride,
+        property.offset
+      );
+    }
+    this.dynamicBuffer._updateID++;
+  }
+  /**
+   * Uploads the static properties.
+   * @param children - The children to upload.
+   * @param startIndex - The index to start at.
+   * @param amount - The number to upload.
+   */
+  uploadStatic(children, startIndex, amount) {
+    for (let i = 0; i < this.staticProperties.length; i++) {
+      const property = this.staticProperties[i];
+      property.uploadFunction(
+        children,
+        startIndex,
+        amount,
+        property.type === _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_BYTE ? this.staticDataUint32 : this.staticData,
+        this.staticStride,
+        property.offset
+      );
+    }
+    this.staticBuffer._updateID++;
+  }
+  /** Destroys the ParticleBuffer. */
+  destroy() {
+    this.indexBuffer = null, this.dynamicProperties = null, this.dynamicBuffer = null, this.dynamicData = null, this.dynamicDataUint32 = null, this.staticProperties = null, this.staticBuffer = null, this.staticData = null, this.staticDataUint32 = null, this.geometry.destroy();
+  }
+}
+;
+//# sourceMappingURL=ParticleBuffer.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleContainer.mjs"
+/*!*******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleContainer.mjs ***!
+  \*******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ParticleContainer: () => (/* binding */ ParticleContainer)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+
+
+class ParticleContainer extends _pixi_display__WEBPACK_IMPORTED_MODULE_1__.Container {
+  /**
+   * @param maxSize - The maximum number of particles that can be rendered by the container.
+   *  Affects size of allocated buffers.
+   * @param properties - The properties of children that should be uploaded to the gpu and applied.
+   * @param {boolean} [properties.vertices=false] - When true, vertices be uploaded and applied.
+   *                  if sprite's ` scale/anchor/trim/frame/orig` is dynamic, please set `true`.
+   * @param {boolean} [properties.position=true] - When true, position be uploaded and applied.
+   * @param {boolean} [properties.rotation=false] - When true, rotation be uploaded and applied.
+   * @param {boolean} [properties.uvs=false] - When true, uvs be uploaded and applied.
+   * @param {boolean} [properties.tint=false] - When true, alpha and tint be uploaded and applied.
+   * @param {number} [batchSize=16384] - Number of particles per batch. If less than maxSize, it uses maxSize instead.
+   * @param {boolean} [autoResize=false] - If true, container allocates more batches in case
+   *  there are more than `maxSize` particles.
+   */
+  constructor(maxSize = 1500, properties, batchSize = 16384, autoResize = !1) {
+    super();
+    const maxBatchSize = 16384;
+    batchSize > maxBatchSize && (batchSize = maxBatchSize), this._properties = [!1, !0, !1, !1, !1], this._maxSize = maxSize, this._batchSize = batchSize, this._buffers = null, this._bufferUpdateIDs = [], this._updateID = 0, this.interactiveChildren = !1, this.blendMode = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BLEND_MODES.NORMAL, this.autoResize = autoResize, this.roundPixels = !0, this.baseTexture = null, this.setProperties(properties), this._tintColor = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Color(0), this.tintRgb = new Float32Array(3), this.tint = 16777215;
+  }
+  /**
+   * Sets the private properties array to dynamic / static based on the passed properties object
+   * @param properties - The properties to be uploaded
+   */
+  setProperties(properties) {
+    properties && (this._properties[0] = "vertices" in properties || "scale" in properties ? !!properties.vertices || !!properties.scale : this._properties[0], this._properties[1] = "position" in properties ? !!properties.position : this._properties[1], this._properties[2] = "rotation" in properties ? !!properties.rotation : this._properties[2], this._properties[3] = "uvs" in properties ? !!properties.uvs : this._properties[3], this._properties[4] = "tint" in properties || "alpha" in properties ? !!properties.tint || !!properties.alpha : this._properties[4]);
+  }
+  updateTransform() {
+    this.displayObjectUpdateTransform();
+  }
+  /**
+   * The tint applied to the container. This is a hex value.
+   * A value of 0xFFFFFF will remove any tint effect.
+   * IMPORTANT: This is a WebGL only feature and will be ignored by the canvas renderer.
+   * @default 0xFFFFFF
+   */
+  get tint() {
+    return this._tintColor.value;
+  }
+  set tint(value) {
+    this._tintColor.setValue(value), this._tintColor.toRgbArray(this.tintRgb);
+  }
+  /**
+   * Renders the container using the WebGL renderer.
+   * @param renderer - The WebGL renderer.
+   */
+  render(renderer) {
+    !this.visible || this.worldAlpha <= 0 || !this.children.length || !this.renderable || (this.baseTexture || (this.baseTexture = this.children[0]._texture.baseTexture, this.baseTexture.valid || this.baseTexture.once("update", () => this.onChildrenChange(0))), renderer.batch.setObjectRenderer(renderer.plugins.particle), renderer.plugins.particle.render(this));
+  }
+  /**
+   * Set the flag that static data should be updated to true
+   * @param smallestChildIndex - The smallest child index.
+   */
+  onChildrenChange(smallestChildIndex) {
+    const bufferIndex = Math.floor(smallestChildIndex / this._batchSize);
+    for (; this._bufferUpdateIDs.length < bufferIndex; )
+      this._bufferUpdateIDs.push(0);
+    this._bufferUpdateIDs[bufferIndex] = ++this._updateID;
+  }
+  dispose() {
+    if (this._buffers) {
+      for (let i = 0; i < this._buffers.length; ++i)
+        this._buffers[i].destroy();
+      this._buffers = null;
+    }
+  }
+  /**
+   * Destroys the container
+   * @param options - Options parameter. A boolean will act as if all options
+   *  have been set to that value
+   * @param {boolean} [options.children=false] - if set to true, all the children will have their
+   *  destroy method called as well. 'options' will be passed on to those calls.
+   * @param {boolean} [options.texture=false] - Only used for child Sprites if options.children is set to true
+   *  Should it destroy the texture of the child sprite
+   * @param {boolean} [options.baseTexture=false] - Only used for child Sprites if options.children is set to true
+   *  Should it destroy the base texture of the child sprite
+   */
+  destroy(options) {
+    super.destroy(options), this.dispose(), this._properties = null, this._buffers = null, this._bufferUpdateIDs = null;
+  }
+}
+;
+//# sourceMappingURL=ParticleContainer.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleRenderer.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleRenderer.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ParticleRenderer: () => (/* binding */ ParticleRenderer)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _ParticleBuffer_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ParticleBuffer.mjs */ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleBuffer.mjs");
+/* harmony import */ var _particles_frag_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./particles.frag.mjs */ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/particles.frag.mjs");
+/* harmony import */ var _particles_vert_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./particles.vert.mjs */ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/particles.vert.mjs");
+
+
+
+
+class ParticleRenderer extends _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ObjectRenderer {
+  /**
+   * @param renderer - The renderer this sprite batch works for.
+   */
+  constructor(renderer) {
+    super(renderer), this.shader = null, this.properties = null, this.tempMatrix = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Matrix(), this.properties = [
+      // verticesData
+      {
+        attributeName: "aVertexPosition",
+        size: 2,
+        uploadFunction: this.uploadVertices,
+        offset: 0
+      },
+      // positionData
+      {
+        attributeName: "aPositionCoord",
+        size: 2,
+        uploadFunction: this.uploadPosition,
+        offset: 0
+      },
+      // rotationData
+      {
+        attributeName: "aRotation",
+        size: 1,
+        uploadFunction: this.uploadRotation,
+        offset: 0
+      },
+      // uvsData
+      {
+        attributeName: "aTextureCoord",
+        size: 2,
+        uploadFunction: this.uploadUvs,
+        offset: 0
+      },
+      // tintData
+      {
+        attributeName: "aColor",
+        size: 1,
+        type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.TYPES.UNSIGNED_BYTE,
+        uploadFunction: this.uploadTint,
+        offset: 0
+      }
+    ], this.shader = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Shader.from(_particles_vert_mjs__WEBPACK_IMPORTED_MODULE_3__["default"], _particles_frag_mjs__WEBPACK_IMPORTED_MODULE_2__["default"], {}), this.state = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.State.for2d();
+  }
+  /**
+   * Renders the particle container object.
+   * @param container - The container to render using this ParticleRenderer.
+   */
+  render(container) {
+    const children = container.children, maxSize = container._maxSize, batchSize = container._batchSize, renderer = this.renderer;
+    let totalChildren = children.length;
+    if (totalChildren === 0)
+      return;
+    totalChildren > maxSize && !container.autoResize && (totalChildren = maxSize);
+    let buffers = container._buffers;
+    buffers || (buffers = container._buffers = this.generateBuffers(container));
+    const baseTexture = children[0]._texture.baseTexture, premultiplied = baseTexture.alphaMode > 0;
+    this.state.blendMode = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.correctBlendMode(container.blendMode, premultiplied), renderer.state.set(this.state);
+    const gl = renderer.gl, m = container.worldTransform.copyTo(this.tempMatrix);
+    m.prepend(renderer.globalUniforms.uniforms.projectionMatrix), this.shader.uniforms.translationMatrix = m.toArray(!0), this.shader.uniforms.uColor = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Color.shared.setValue(container.tintRgb).premultiply(container.worldAlpha, premultiplied).toArray(this.shader.uniforms.uColor), this.shader.uniforms.uSampler = baseTexture, this.renderer.shader.bind(this.shader);
+    let updateStatic = !1;
+    for (let i = 0, j = 0; i < totalChildren; i += batchSize, j += 1) {
+      let amount = totalChildren - i;
+      amount > batchSize && (amount = batchSize), j >= buffers.length && buffers.push(this._generateOneMoreBuffer(container));
+      const buffer = buffers[j];
+      buffer.uploadDynamic(children, i, amount);
+      const bid = container._bufferUpdateIDs[j] || 0;
+      updateStatic = updateStatic || buffer._updateID < bid, updateStatic && (buffer._updateID = container._updateID, buffer.uploadStatic(children, i, amount)), renderer.geometry.bind(buffer.geometry), gl.drawElements(gl.TRIANGLES, amount * 6, gl.UNSIGNED_SHORT, 0);
+    }
+  }
+  /**
+   * Creates one particle buffer for each child in the container we want to render and updates internal properties.
+   * @param container - The container to render using this ParticleRenderer
+   * @returns - The buffers
+   */
+  generateBuffers(container) {
+    const buffers = [], size = container._maxSize, batchSize = container._batchSize, dynamicPropertyFlags = container._properties;
+    for (let i = 0; i < size; i += batchSize)
+      buffers.push(new _ParticleBuffer_mjs__WEBPACK_IMPORTED_MODULE_1__.ParticleBuffer(this.properties, dynamicPropertyFlags, batchSize));
+    return buffers;
+  }
+  /**
+   * Creates one more particle buffer, because container has autoResize feature.
+   * @param container - The container to render using this ParticleRenderer
+   * @returns - The generated buffer
+   */
+  _generateOneMoreBuffer(container) {
+    const batchSize = container._batchSize, dynamicPropertyFlags = container._properties;
+    return new _ParticleBuffer_mjs__WEBPACK_IMPORTED_MODULE_1__.ParticleBuffer(this.properties, dynamicPropertyFlags, batchSize);
+  }
+  /**
+   * Uploads the vertices.
+   * @param children - the array of sprites to render
+   * @param startIndex - the index to start from in the children array
+   * @param amount - the amount of children that will have their vertices uploaded
+   * @param array - The vertices to upload.
+   * @param stride - Stride to use for iteration.
+   * @param offset - Offset to start at.
+   */
+  uploadVertices(children, startIndex, amount, array, stride, offset) {
+    let w0 = 0, w1 = 0, h0 = 0, h1 = 0;
+    for (let i = 0; i < amount; ++i) {
+      const sprite = children[startIndex + i], texture = sprite._texture, sx = sprite.scale.x, sy = sprite.scale.y, trim = texture.trim, orig = texture.orig;
+      trim ? (w1 = trim.x - sprite.anchor.x * orig.width, w0 = w1 + trim.width, h1 = trim.y - sprite.anchor.y * orig.height, h0 = h1 + trim.height) : (w0 = orig.width * (1 - sprite.anchor.x), w1 = orig.width * -sprite.anchor.x, h0 = orig.height * (1 - sprite.anchor.y), h1 = orig.height * -sprite.anchor.y), array[offset] = w1 * sx, array[offset + 1] = h1 * sy, array[offset + stride] = w0 * sx, array[offset + stride + 1] = h1 * sy, array[offset + stride * 2] = w0 * sx, array[offset + stride * 2 + 1] = h0 * sy, array[offset + stride * 3] = w1 * sx, array[offset + stride * 3 + 1] = h0 * sy, offset += stride * 4;
+    }
+  }
+  /**
+   * Uploads the position.
+   * @param children - the array of sprites to render
+   * @param startIndex - the index to start from in the children array
+   * @param amount - the amount of children that will have their positions uploaded
+   * @param array - The vertices to upload.
+   * @param stride - Stride to use for iteration.
+   * @param offset - Offset to start at.
+   */
+  uploadPosition(children, startIndex, amount, array, stride, offset) {
+    for (let i = 0; i < amount; i++) {
+      const spritePosition = children[startIndex + i].position;
+      array[offset] = spritePosition.x, array[offset + 1] = spritePosition.y, array[offset + stride] = spritePosition.x, array[offset + stride + 1] = spritePosition.y, array[offset + stride * 2] = spritePosition.x, array[offset + stride * 2 + 1] = spritePosition.y, array[offset + stride * 3] = spritePosition.x, array[offset + stride * 3 + 1] = spritePosition.y, offset += stride * 4;
+    }
+  }
+  /**
+   * Uploads the rotation.
+   * @param children - the array of sprites to render
+   * @param startIndex - the index to start from in the children array
+   * @param amount - the amount of children that will have their rotation uploaded
+   * @param array - The vertices to upload.
+   * @param stride - Stride to use for iteration.
+   * @param offset - Offset to start at.
+   */
+  uploadRotation(children, startIndex, amount, array, stride, offset) {
+    for (let i = 0; i < amount; i++) {
+      const spriteRotation = children[startIndex + i].rotation;
+      array[offset] = spriteRotation, array[offset + stride] = spriteRotation, array[offset + stride * 2] = spriteRotation, array[offset + stride * 3] = spriteRotation, offset += stride * 4;
+    }
+  }
+  /**
+   * Uploads the UVs.
+   * @param children - the array of sprites to render
+   * @param startIndex - the index to start from in the children array
+   * @param amount - the amount of children that will have their rotation uploaded
+   * @param array - The vertices to upload.
+   * @param stride - Stride to use for iteration.
+   * @param offset - Offset to start at.
+   */
+  uploadUvs(children, startIndex, amount, array, stride, offset) {
+    for (let i = 0; i < amount; ++i) {
+      const textureUvs = children[startIndex + i]._texture._uvs;
+      textureUvs ? (array[offset] = textureUvs.x0, array[offset + 1] = textureUvs.y0, array[offset + stride] = textureUvs.x1, array[offset + stride + 1] = textureUvs.y1, array[offset + stride * 2] = textureUvs.x2, array[offset + stride * 2 + 1] = textureUvs.y2, array[offset + stride * 3] = textureUvs.x3, array[offset + stride * 3 + 1] = textureUvs.y3, offset += stride * 4) : (array[offset] = 0, array[offset + 1] = 0, array[offset + stride] = 0, array[offset + stride + 1] = 0, array[offset + stride * 2] = 0, array[offset + stride * 2 + 1] = 0, array[offset + stride * 3] = 0, array[offset + stride * 3 + 1] = 0, offset += stride * 4);
+    }
+  }
+  /**
+   * Uploads the tint.
+   * @param children - the array of sprites to render
+   * @param startIndex - the index to start from in the children array
+   * @param amount - the amount of children that will have their rotation uploaded
+   * @param array - The vertices to upload.
+   * @param stride - Stride to use for iteration.
+   * @param offset - Offset to start at.
+   */
+  uploadTint(children, startIndex, amount, array, stride, offset) {
+    for (let i = 0; i < amount; ++i) {
+      const sprite = children[startIndex + i], result = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Color.shared.setValue(sprite._tintRGB).toPremultiplied(sprite.alpha, sprite.texture.baseTexture.alphaMode > 0);
+      array[offset] = result, array[offset + stride] = result, array[offset + stride * 2] = result, array[offset + stride * 3] = result, offset += stride * 4;
+    }
+  }
+  /** Destroys the ParticleRenderer. */
+  destroy() {
+    super.destroy(), this.shader && (this.shader.destroy(), this.shader = null), this.tempMatrix = null;
+  }
+}
+ParticleRenderer.extension = {
+  name: "particle",
+  type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.RendererPlugin
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(ParticleRenderer);
+
+//# sourceMappingURL=ParticleRenderer.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/index.mjs"
+/*!*******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/index.mjs ***!
+  \*******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ParticleContainer: () => (/* reexport safe */ _ParticleContainer_mjs__WEBPACK_IMPORTED_MODULE_0__.ParticleContainer),
+/* harmony export */   ParticleRenderer: () => (/* reexport safe */ _ParticleRenderer_mjs__WEBPACK_IMPORTED_MODULE_1__.ParticleRenderer)
+/* harmony export */ });
+/* harmony import */ var _ParticleContainer_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ParticleContainer.mjs */ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleContainer.mjs");
+/* harmony import */ var _ParticleRenderer_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ParticleRenderer.mjs */ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/ParticleRenderer.mjs");
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/particles.frag.mjs"
+/*!****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/particles.frag.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ fragment)
+/* harmony export */ });
+var fragment = `varying vec2 vTextureCoord;
+varying vec4 vColor;
+
+uniform sampler2D uSampler;
+
+void main(void){
+    vec4 color = texture2D(uSampler, vTextureCoord) * vColor;
+    gl_FragColor = color;
+}`;
+
+//# sourceMappingURL=particles.frag.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/particles.vert.mjs"
+/*!****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/particles.vert.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ vertex)
+/* harmony export */ });
+var vertex = `attribute vec2 aVertexPosition;
+attribute vec2 aTextureCoord;
+attribute vec4 aColor;
+
+attribute vec2 aPositionCoord;
+attribute float aRotation;
+
+uniform mat3 translationMatrix;
+uniform vec4 uColor;
+
+varying vec2 vTextureCoord;
+varying vec4 vColor;
+
+void main(void){
+    float x = (aVertexPosition.x) * cos(aRotation) - (aVertexPosition.y) * sin(aRotation);
+    float y = (aVertexPosition.x) * sin(aRotation) + (aVertexPosition.y) * cos(aRotation);
+
+    vec2 v = vec2(x, y);
+    v = v + aPositionCoord;
+
+    gl_Position = vec4((translationMatrix * vec3(v, 1.0)).xy, 0.0, 1.0);
+
+    vTextureCoord = aTextureCoord;
+    vColor = aColor * uColor;
+}
+`;
+
+//# sourceMappingURL=particles.vert.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/BasePrepare.mjs"
+/*!**************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/prepare/lib/BasePrepare.mjs ***!
+  \**************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BasePrepare: () => (/* binding */ BasePrepare)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+/* harmony import */ var _pixi_text__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/text */ "../../frontend-common/game-core/node_modules/@pixi/text/lib/index.mjs");
+/* harmony import */ var _CountLimiter_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./CountLimiter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/CountLimiter.mjs");
+
+
+
+
+function findMultipleBaseTextures(item, queue) {
+  let result = !1;
+  if (item?._textures?.length) {
+    for (let i = 0; i < item._textures.length; i++)
+      if (item._textures[i] instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture) {
+        const baseTexture = item._textures[i].baseTexture;
+        queue.includes(baseTexture) || (queue.push(baseTexture), result = !0);
+      }
+  }
+  return result;
+}
+function findBaseTexture(item, queue) {
+  if (item.baseTexture instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture) {
+    const texture = item.baseTexture;
+    return queue.includes(texture) || queue.push(texture), !0;
+  }
+  return !1;
+}
+function findTexture(item, queue) {
+  if (item._texture && item._texture instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture) {
+    const texture = item._texture.baseTexture;
+    return queue.includes(texture) || queue.push(texture), !0;
+  }
+  return !1;
+}
+function drawText(_helper, item) {
+  return item instanceof _pixi_text__WEBPACK_IMPORTED_MODULE_2__.Text ? (item.updateText(!0), !0) : !1;
+}
+function calculateTextStyle(_helper, item) {
+  if (item instanceof _pixi_text__WEBPACK_IMPORTED_MODULE_2__.TextStyle) {
+    const font = item.toFontString();
+    return _pixi_text__WEBPACK_IMPORTED_MODULE_2__.TextMetrics.measureFont(font), !0;
+  }
+  return !1;
+}
+function findText(item, queue) {
+  if (item instanceof _pixi_text__WEBPACK_IMPORTED_MODULE_2__.Text) {
+    queue.includes(item.style) || queue.push(item.style), queue.includes(item) || queue.push(item);
+    const texture = item._texture.baseTexture;
+    return queue.includes(texture) || queue.push(texture), !0;
+  }
+  return !1;
+}
+function findTextStyle(item, queue) {
+  return item instanceof _pixi_text__WEBPACK_IMPORTED_MODULE_2__.TextStyle ? (queue.includes(item) || queue.push(item), !0) : !1;
+}
+const _BasePrepare = class _BasePrepare2 {
+  /**
+   * @param {PIXI.IRenderer} renderer - A reference to the current renderer
+   */
+  constructor(renderer) {
+    this.limiter = new _CountLimiter_mjs__WEBPACK_IMPORTED_MODULE_3__.CountLimiter(_BasePrepare2.uploadsPerFrame), this.renderer = renderer, this.uploadHookHelper = null, this.queue = [], this.addHooks = [], this.uploadHooks = [], this.completes = [], this.ticking = !1, this.delayedTick = () => {
+      this.queue && this.prepareItems();
+    }, this.registerFindHook(findText), this.registerFindHook(findTextStyle), this.registerFindHook(findMultipleBaseTextures), this.registerFindHook(findBaseTexture), this.registerFindHook(findTexture), this.registerUploadHook(drawText), this.registerUploadHook(calculateTextStyle);
+  }
+  /**
+   * Upload all the textures and graphics to the GPU.
+   * @method PIXI.BasePrepare#upload
+   * @param {PIXI.DisplayObject|PIXI.Container|PIXI.BaseTexture|PIXI.Texture|PIXI.Graphics|PIXI.Text} [item] -
+   *        Container or display object to search for items to upload or the items to upload themselves,
+   *        or optionally ommitted, if items have been added using {@link PIXI.BasePrepare#add `prepare.add`}.
+   */
+  upload(item) {
+    return new Promise((resolve) => {
+      item && this.add(item), this.queue.length ? (this.completes.push(resolve), this.ticking || (this.ticking = !0, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.system.addOnce(this.tick, this, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.UPDATE_PRIORITY.UTILITY))) : resolve();
+    });
+  }
+  /**
+   * Handle tick update
+   * @private
+   */
+  tick() {
+    setTimeout(this.delayedTick, 0);
+  }
+  /**
+   * Actually prepare items. This is handled outside of the tick because it will take a while
+   * and we do NOT want to block the current animation frame from rendering.
+   * @private
+   */
+  prepareItems() {
+    for (this.limiter.beginFrame(); this.queue.length && this.limiter.allowedToUpload(); ) {
+      const item = this.queue[0];
+      let uploaded = !1;
+      if (item && !item._destroyed) {
+        for (let i = 0, len = this.uploadHooks.length; i < len; i++)
+          if (this.uploadHooks[i](this.uploadHookHelper, item)) {
+            this.queue.shift(), uploaded = !0;
+            break;
+          }
+      }
+      uploaded || this.queue.shift();
+    }
+    if (this.queue.length)
+      _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.system.addOnce(this.tick, this, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.UPDATE_PRIORITY.UTILITY);
+    else {
+      this.ticking = !1;
+      const completes = this.completes.slice(0);
+      this.completes.length = 0;
+      for (let i = 0, len = completes.length; i < len; i++)
+        completes[i]();
+    }
+  }
+  /**
+   * Adds hooks for finding items.
+   * @param {Function} addHook - Function call that takes two parameters: `item:*, queue:Array`
+   *          function must return `true` if it was able to add item to the queue.
+   * @returns Instance of plugin for chaining.
+   */
+  registerFindHook(addHook) {
+    return addHook && this.addHooks.push(addHook), this;
+  }
+  /**
+   * Adds hooks for uploading items.
+   * @param {Function} uploadHook - Function call that takes two parameters: `prepare:CanvasPrepare, item:*` and
+   *          function must return `true` if it was able to handle upload of item.
+   * @returns Instance of plugin for chaining.
+   */
+  registerUploadHook(uploadHook) {
+    return uploadHook && this.uploadHooks.push(uploadHook), this;
+  }
+  /**
+   * Manually add an item to the uploading queue.
+   * @param {PIXI.DisplayObject|PIXI.Container|PIXI.BaseTexture|PIXI.Texture|PIXI.Graphics|PIXI.Text|*} item - Object to
+   *        add to the queue
+   * @returns Instance of plugin for chaining.
+   */
+  add(item) {
+    for (let i = 0, len = this.addHooks.length; i < len && !this.addHooks[i](item, this.queue); i++)
+      ;
+    if (item instanceof _pixi_display__WEBPACK_IMPORTED_MODULE_1__.Container)
+      for (let i = item.children.length - 1; i >= 0; i--)
+        this.add(item.children[i]);
+    return this;
+  }
+  /** Destroys the plugin, don't use after this. */
+  destroy() {
+    this.ticking && _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.system.remove(this.tick, this), this.ticking = !1, this.addHooks = null, this.uploadHooks = null, this.renderer = null, this.completes = null, this.queue = null, this.limiter = null, this.uploadHookHelper = null;
+  }
+};
+_BasePrepare.uploadsPerFrame = 4;
+let BasePrepare = _BasePrepare;
+
+//# sourceMappingURL=BasePrepare.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/CountLimiter.mjs"
+/*!***************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/prepare/lib/CountLimiter.mjs ***!
+  \***************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CountLimiter: () => (/* binding */ CountLimiter)
+/* harmony export */ });
+class CountLimiter {
+  /**
+   * @param maxItemsPerFrame - The maximum number of items that can be prepared each frame.
+   */
+  constructor(maxItemsPerFrame) {
+    this.maxItemsPerFrame = maxItemsPerFrame, this.itemsLeft = 0;
+  }
+  /** Resets any counting properties to start fresh on a new frame. */
+  beginFrame() {
+    this.itemsLeft = this.maxItemsPerFrame;
+  }
+  /**
+   * Checks to see if another item can be uploaded. This should only be called once per item.
+   * @returns If the item is allowed to be uploaded.
+   */
+  allowedToUpload() {
+    return this.itemsLeft-- > 0;
+  }
+}
+;
+//# sourceMappingURL=CountLimiter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/Prepare.mjs"
+/*!**********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/prepare/lib/Prepare.mjs ***!
+  \**********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Prepare: () => (/* binding */ Prepare)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_graphics__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/graphics */ "../../frontend-common/game-core/node_modules/@pixi/graphics/lib/index.mjs");
+/* harmony import */ var _BasePrepare_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BasePrepare.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/BasePrepare.mjs");
+
+
+
+function uploadBaseTextures(renderer, item) {
+  return item instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture ? (item._glTextures[renderer.CONTEXT_UID] || renderer.texture.bind(item), !0) : !1;
+}
+function uploadGraphics(renderer, item) {
+  if (!(item instanceof _pixi_graphics__WEBPACK_IMPORTED_MODULE_1__.Graphics))
+    return !1;
+  const { geometry } = item;
+  item.finishPoly(), geometry.updateBatches();
+  const { batches } = geometry;
+  for (let i = 0; i < batches.length; i++) {
+    const { texture } = batches[i].style;
+    texture && uploadBaseTextures(renderer, texture.baseTexture);
+  }
+  return geometry.batchable || renderer.geometry.bind(geometry, item._resolveDirectShader(renderer)), !0;
+}
+function findGraphics(item, queue) {
+  return item instanceof _pixi_graphics__WEBPACK_IMPORTED_MODULE_1__.Graphics ? (queue.push(item), !0) : !1;
+}
+class Prepare extends _BasePrepare_mjs__WEBPACK_IMPORTED_MODULE_2__.BasePrepare {
+  /**
+   * @param {PIXI.Renderer} renderer - A reference to the current renderer
+   */
+  constructor(renderer) {
+    super(renderer), this.uploadHookHelper = this.renderer, this.registerFindHook(findGraphics), this.registerUploadHook(uploadBaseTextures), this.registerUploadHook(uploadGraphics);
+  }
+}
+Prepare.extension = {
+  name: "prepare",
+  type: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ExtensionType.RendererSystem
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_0__.extensions.add(Prepare);
+
+//# sourceMappingURL=Prepare.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/TimeLimiter.mjs"
+/*!**************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/prepare/lib/TimeLimiter.mjs ***!
+  \**************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TimeLimiter: () => (/* binding */ TimeLimiter)
+/* harmony export */ });
+class TimeLimiter {
+  /** @param maxMilliseconds - The maximum milliseconds that can be spent preparing items each frame. */
+  constructor(maxMilliseconds) {
+    this.maxMilliseconds = maxMilliseconds, this.frameStart = 0;
+  }
+  /** Resets any counting properties to start fresh on a new frame. */
+  beginFrame() {
+    this.frameStart = Date.now();
+  }
+  /**
+   * Checks to see if another item can be uploaded. This should only be called once per item.
+   * @returns - If the item is allowed to be uploaded.
+   */
+  allowedToUpload() {
+    return Date.now() - this.frameStart < this.maxMilliseconds;
+  }
+}
+;
+//# sourceMappingURL=TimeLimiter.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/index.mjs"
+/*!********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/prepare/lib/index.mjs ***!
+  \********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BasePrepare: () => (/* reexport safe */ _BasePrepare_mjs__WEBPACK_IMPORTED_MODULE_1__.BasePrepare),
+/* harmony export */   CountLimiter: () => (/* reexport safe */ _CountLimiter_mjs__WEBPACK_IMPORTED_MODULE_2__.CountLimiter),
+/* harmony export */   Prepare: () => (/* reexport safe */ _Prepare_mjs__WEBPACK_IMPORTED_MODULE_3__.Prepare),
+/* harmony export */   TimeLimiter: () => (/* reexport safe */ _TimeLimiter_mjs__WEBPACK_IMPORTED_MODULE_4__.TimeLimiter)
+/* harmony export */ });
+/* harmony import */ var _settings_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./settings.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/settings.mjs");
+/* harmony import */ var _BasePrepare_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BasePrepare.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/BasePrepare.mjs");
+/* harmony import */ var _CountLimiter_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CountLimiter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/CountLimiter.mjs");
+/* harmony import */ var _Prepare_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Prepare.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/Prepare.mjs");
+/* harmony import */ var _TimeLimiter_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./TimeLimiter.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/TimeLimiter.mjs");
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/settings.mjs"
+/*!***********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/prepare/lib/settings.mjs ***!
+  \***********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   settings: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _BasePrepare_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BasePrepare.mjs */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/BasePrepare.mjs");
+
+
+
+Object.defineProperties(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings, {
+  /**
+   * Default number of uploads per frame using prepare plugin.
+   * @static
+   * @memberof PIXI.settings
+   * @name UPLOADS_PER_FRAME
+   * @deprecated since 7.1.0
+   * @see PIXI.BasePrepare.uploadsPerFrame
+   * @type {number}
+   */
+  UPLOADS_PER_FRAME: {
+    get() {
+      return _BasePrepare_mjs__WEBPACK_IMPORTED_MODULE_1__.BasePrepare.uploadsPerFrame;
+    },
+    set(value) {
+      _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.deprecation("7.1.0", "settings.UPLOADS_PER_FRAME is deprecated, use prepare.BasePrepare.uploadsPerFrame"), _BasePrepare_mjs__WEBPACK_IMPORTED_MODULE_1__.BasePrepare.uploadsPerFrame = value;
+    }
+  }
+});
+
+//# sourceMappingURL=settings.mjs.map
+
+
+/***/ },
+
 /***/ "../../frontend-common/game-core/node_modules/@pixi/runner/lib/Runner.mjs"
 /*!********************************************************************************!*\
   !*** ../../frontend-common/game-core/node_modules/@pixi/runner/lib/Runner.mjs ***!
@@ -107760,6 +118946,185 @@ __webpack_require__.r(__webpack_exports__);
 const isMobileCall = ismobilejs__WEBPACK_IMPORTED_MODULE_0__["default"]["default"] ?? ismobilejs__WEBPACK_IMPORTED_MODULE_0__["default"], isMobile = isMobileCall(globalThis.navigator);
 
 //# sourceMappingURL=isMobile.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/sprite-animated/lib/AnimatedSprite.mjs"
+/*!*************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/sprite-animated/lib/AnimatedSprite.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AnimatedSprite: () => (/* binding */ AnimatedSprite)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_sprite__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/sprite */ "../../frontend-common/game-core/node_modules/@pixi/sprite/lib/index.mjs");
+
+
+class AnimatedSprite extends _pixi_sprite__WEBPACK_IMPORTED_MODULE_1__.Sprite {
+  /**
+   * @param textures - An array of {@link PIXI.Texture} or frame
+   *  objects that make up the animation.
+   * @param {boolean} [autoUpdate=true] - Whether to use Ticker.shared to auto update animation time.
+   */
+  constructor(textures, autoUpdate = !0) {
+    super(textures[0] instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture ? textures[0] : textures[0].texture), this._textures = null, this._durations = null, this._autoUpdate = autoUpdate, this._isConnectedToTicker = !1, this.animationSpeed = 1, this.loop = !0, this.updateAnchor = !1, this.onComplete = null, this.onFrameChange = null, this.onLoop = null, this._currentTime = 0, this._playing = !1, this._previousFrame = null, this.textures = textures;
+  }
+  /** Stops the AnimatedSprite. */
+  stop() {
+    this._playing && (this._playing = !1, this._autoUpdate && this._isConnectedToTicker && (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.shared.remove(this.update, this), this._isConnectedToTicker = !1));
+  }
+  /** Plays the AnimatedSprite. */
+  play() {
+    this._playing || (this._playing = !0, this._autoUpdate && !this._isConnectedToTicker && (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.shared.add(this.update, this, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.UPDATE_PRIORITY.HIGH), this._isConnectedToTicker = !0));
+  }
+  /**
+   * Stops the AnimatedSprite and goes to a specific frame.
+   * @param frameNumber - Frame index to stop at.
+   */
+  gotoAndStop(frameNumber) {
+    this.stop(), this.currentFrame = frameNumber;
+  }
+  /**
+   * Goes to a specific frame and begins playing the AnimatedSprite.
+   * @param frameNumber - Frame index to start at.
+   */
+  gotoAndPlay(frameNumber) {
+    this.currentFrame = frameNumber, this.play();
+  }
+  /**
+   * Updates the object transform for rendering.
+   * @param deltaTime - Time since last tick.
+   */
+  update(deltaTime) {
+    if (!this._playing)
+      return;
+    const elapsed = this.animationSpeed * deltaTime, previousFrame = this.currentFrame;
+    if (this._durations !== null) {
+      let lag = this._currentTime % 1 * this._durations[this.currentFrame];
+      for (lag += elapsed / 60 * 1e3; lag < 0; )
+        this._currentTime--, lag += this._durations[this.currentFrame];
+      const sign = Math.sign(this.animationSpeed * deltaTime);
+      for (this._currentTime = Math.floor(this._currentTime); lag >= this._durations[this.currentFrame]; )
+        lag -= this._durations[this.currentFrame] * sign, this._currentTime += sign;
+      this._currentTime += lag / this._durations[this.currentFrame];
+    } else
+      this._currentTime += elapsed;
+    this._currentTime < 0 && !this.loop ? (this.gotoAndStop(0), this.onComplete && this.onComplete()) : this._currentTime >= this._textures.length && !this.loop ? (this.gotoAndStop(this._textures.length - 1), this.onComplete && this.onComplete()) : previousFrame !== this.currentFrame && (this.loop && this.onLoop && (this.animationSpeed > 0 && this.currentFrame < previousFrame || this.animationSpeed < 0 && this.currentFrame > previousFrame) && this.onLoop(), this.updateTexture());
+  }
+  /** Updates the displayed texture to match the current frame index. */
+  updateTexture() {
+    const currentFrame = this.currentFrame;
+    this._previousFrame !== currentFrame && (this._previousFrame = currentFrame, this._texture = this._textures[currentFrame], this._textureID = -1, this._textureTrimmedID = -1, this._cachedTint = 16777215, this.uvs = this._texture._uvs.uvsFloat32, this.updateAnchor && this._anchor.copyFrom(this._texture.defaultAnchor), this.onFrameChange && this.onFrameChange(this.currentFrame));
+  }
+  /**
+   * Stops the AnimatedSprite and destroys it.
+   * @param {object|boolean} [options] - Options parameter. A boolean will act as if all options
+   *  have been set to that value.
+   * @param {boolean} [options.children=false] - If set to true, all the children will have their destroy
+   *      method called as well. 'options' will be passed on to those calls.
+   * @param {boolean} [options.texture=false] - Should it destroy the current texture of the sprite as well.
+   * @param {boolean} [options.baseTexture=false] - Should it destroy the base texture of the sprite as well.
+   */
+  destroy(options) {
+    this.stop(), super.destroy(options), this.onComplete = null, this.onFrameChange = null, this.onLoop = null;
+  }
+  /**
+   * A short hand way of creating an AnimatedSprite from an array of frame ids.
+   * @param frames - The array of frames ids the AnimatedSprite will use as its texture frames.
+   * @returns - The new animated sprite with the specified frames.
+   */
+  static fromFrames(frames) {
+    const textures = [];
+    for (let i = 0; i < frames.length; ++i)
+      textures.push(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.from(frames[i]));
+    return new AnimatedSprite(textures);
+  }
+  /**
+   * A short hand way of creating an AnimatedSprite from an array of image ids.
+   * @param images - The array of image urls the AnimatedSprite will use as its texture frames.
+   * @returns The new animate sprite with the specified images as frames.
+   */
+  static fromImages(images) {
+    const textures = [];
+    for (let i = 0; i < images.length; ++i)
+      textures.push(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.from(images[i]));
+    return new AnimatedSprite(textures);
+  }
+  /**
+   * The total number of frames in the AnimatedSprite. This is the same as number of textures
+   * assigned to the AnimatedSprite.
+   * @readonly
+   * @default 0
+   */
+  get totalFrames() {
+    return this._textures.length;
+  }
+  /** The array of textures used for this AnimatedSprite. */
+  get textures() {
+    return this._textures;
+  }
+  set textures(value) {
+    if (value[0] instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture)
+      this._textures = value, this._durations = null;
+    else {
+      this._textures = [], this._durations = [];
+      for (let i = 0; i < value.length; i++)
+        this._textures.push(value[i].texture), this._durations.push(value[i].time);
+    }
+    this._previousFrame = null, this.gotoAndStop(0), this.updateTexture();
+  }
+  /** The AnimatedSprite's current frame index. */
+  get currentFrame() {
+    let currentFrame = Math.floor(this._currentTime) % this._textures.length;
+    return currentFrame < 0 && (currentFrame += this._textures.length), currentFrame;
+  }
+  set currentFrame(value) {
+    if (value < 0 || value > this.totalFrames - 1)
+      throw new Error(`[AnimatedSprite]: Invalid frame index value ${value}, expected to be between 0 and totalFrames ${this.totalFrames}.`);
+    const previousFrame = this.currentFrame;
+    this._currentTime = value, previousFrame !== this.currentFrame && this.updateTexture();
+  }
+  /**
+   * Indicates if the AnimatedSprite is currently playing.
+   * @readonly
+   */
+  get playing() {
+    return this._playing;
+  }
+  /** Whether to use Ticker.shared to auto update animation time. */
+  get autoUpdate() {
+    return this._autoUpdate;
+  }
+  set autoUpdate(value) {
+    value !== this._autoUpdate && (this._autoUpdate = value, !this._autoUpdate && this._isConnectedToTicker ? (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.shared.remove(this.update, this), this._isConnectedToTicker = !1) : this._autoUpdate && !this._isConnectedToTicker && this._playing && (_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Ticker.shared.add(this.update, this), this._isConnectedToTicker = !0));
+  }
+}
+;
+//# sourceMappingURL=AnimatedSprite.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/sprite-animated/lib/index.mjs"
+/*!****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/sprite-animated/lib/index.mjs ***!
+  \****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AnimatedSprite: () => (/* reexport safe */ _AnimatedSprite_mjs__WEBPACK_IMPORTED_MODULE_0__.AnimatedSprite)
+/* harmony export */ });
+/* harmony import */ var _AnimatedSprite_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AnimatedSprite.mjs */ "../../frontend-common/game-core/node_modules/@pixi/sprite-animated/lib/AnimatedSprite.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
 
 
 /***/ },
@@ -108433,6 +119798,2105 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   Sprite: () => (/* reexport safe */ _Sprite_mjs__WEBPACK_IMPORTED_MODULE_0__.Sprite)
 /* harmony export */ });
 /* harmony import */ var _Sprite_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Sprite.mjs */ "../../frontend-common/game-core/node_modules/@pixi/sprite/lib/Sprite.mjs");
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/Spritesheet.mjs"
+/*!******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/Spritesheet.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Spritesheet: () => (/* binding */ Spritesheet)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+
+const _Spritesheet = class _Spritesheet2 {
+  /** @ignore */
+  constructor(optionsOrTexture, arg1, arg2) {
+    this.linkedSheets = [], (optionsOrTexture instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture || optionsOrTexture instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture) && (optionsOrTexture = { texture: optionsOrTexture, data: arg1, resolutionFilename: arg2 });
+    const { texture, data, resolutionFilename = null, cachePrefix = "" } = optionsOrTexture;
+    this.cachePrefix = cachePrefix, this._texture = texture instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture ? texture : null, this.baseTexture = texture instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture ? texture : this._texture.baseTexture, this.textures = {}, this.animations = {}, this.data = data;
+    const resource = this.baseTexture.resource;
+    this.resolution = this._updateResolution(resolutionFilename || (resource ? resource.url : null)), this._frames = this.data.frames, this._frameKeys = Object.keys(this._frames), this._batchIndex = 0, this._callback = null;
+  }
+  /**
+   * Generate the resolution from the filename or fallback
+   * to the meta.scale field of the JSON data.
+   * @param resolutionFilename - The filename to use for resolving
+   *        the default resolution.
+   * @returns Resolution to use for spritesheet.
+   */
+  _updateResolution(resolutionFilename = null) {
+    const { scale } = this.data.meta;
+    let resolution = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.getResolutionOfUrl(resolutionFilename, null);
+    return resolution === null && (resolution = typeof scale == "number" ? scale : parseFloat(scale ?? "1")), resolution !== 1 && this.baseTexture.setResolution(resolution), resolution;
+  }
+  /**
+   * Parser spritesheet from loaded data. This is done asynchronously
+   * to prevent creating too many Texture within a single process.
+   * @method PIXI.Spritesheet#parse
+   */
+  parse() {
+    return new Promise((resolve) => {
+      this._callback = resolve, this._batchIndex = 0, this._frameKeys.length <= _Spritesheet2.BATCH_SIZE ? (this._processFrames(0), this._processAnimations(), this._parseComplete()) : this._nextBatch();
+    });
+  }
+  /**
+   * Process a batch of frames
+   * @param initialFrameIndex - The index of frame to start.
+   */
+  _processFrames(initialFrameIndex) {
+    let frameIndex = initialFrameIndex;
+    const maxFrames = _Spritesheet2.BATCH_SIZE;
+    for (; frameIndex - initialFrameIndex < maxFrames && frameIndex < this._frameKeys.length; ) {
+      const i = this._frameKeys[frameIndex], data = this._frames[i], rect = data.frame;
+      if (rect) {
+        let frame = null, trim = null;
+        const sourceSize = data.trimmed !== !1 && data.sourceSize ? data.sourceSize : data.frame, orig = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(
+          0,
+          0,
+          Math.floor(sourceSize.w) / this.resolution,
+          Math.floor(sourceSize.h) / this.resolution
+        );
+        data.rotated ? frame = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(
+          Math.floor(rect.x) / this.resolution,
+          Math.floor(rect.y) / this.resolution,
+          Math.floor(rect.h) / this.resolution,
+          Math.floor(rect.w) / this.resolution
+        ) : frame = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(
+          Math.floor(rect.x) / this.resolution,
+          Math.floor(rect.y) / this.resolution,
+          Math.floor(rect.w) / this.resolution,
+          Math.floor(rect.h) / this.resolution
+        ), data.trimmed !== !1 && data.spriteSourceSize && (trim = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(
+          Math.floor(data.spriteSourceSize.x) / this.resolution,
+          Math.floor(data.spriteSourceSize.y) / this.resolution,
+          Math.floor(rect.w) / this.resolution,
+          Math.floor(rect.h) / this.resolution
+        )), this.textures[i] = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture(
+          this.baseTexture,
+          frame,
+          orig,
+          trim,
+          data.rotated ? 2 : 0,
+          data.anchor,
+          data.borders
+        ), _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.addToCache(this.textures[i], this.cachePrefix + i.toString());
+      }
+      frameIndex++;
+    }
+  }
+  /** Parse animations config. */
+  _processAnimations() {
+    const animations = this.data.animations || {};
+    for (const animName in animations) {
+      this.animations[animName] = [];
+      for (let i = 0; i < animations[animName].length; i++) {
+        const frameName = animations[animName][i];
+        this.animations[animName].push(this.textures[frameName]);
+      }
+    }
+  }
+  /** The parse has completed. */
+  _parseComplete() {
+    const callback = this._callback;
+    this._callback = null, this._batchIndex = 0, callback.call(this, this.textures);
+  }
+  /** Begin the next batch of textures. */
+  _nextBatch() {
+    this._processFrames(this._batchIndex * _Spritesheet2.BATCH_SIZE), this._batchIndex++, setTimeout(() => {
+      this._batchIndex * _Spritesheet2.BATCH_SIZE < this._frameKeys.length ? this._nextBatch() : (this._processAnimations(), this._parseComplete());
+    }, 0);
+  }
+  /**
+   * Destroy Spritesheet and don't use after this.
+   * @param {boolean} [destroyBase=false] - Whether to destroy the base texture as well
+   */
+  destroy(destroyBase = !1) {
+    for (const i in this.textures)
+      this.textures[i].destroy();
+    this._frames = null, this._frameKeys = null, this.data = null, this.textures = null, destroyBase && (this._texture?.destroy(), this.baseTexture.destroy()), this._texture = null, this.baseTexture = null, this.linkedSheets = [];
+  }
+};
+_Spritesheet.BATCH_SIZE = 1e3;
+let Spritesheet = _Spritesheet;
+
+//# sourceMappingURL=Spritesheet.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/index.mjs"
+/*!************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/index.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Spritesheet: () => (/* reexport safe */ _Spritesheet_mjs__WEBPACK_IMPORTED_MODULE_0__.Spritesheet),
+/* harmony export */   spritesheetAsset: () => (/* reexport safe */ _spritesheetAsset_mjs__WEBPACK_IMPORTED_MODULE_1__.spritesheetAsset)
+/* harmony export */ });
+/* harmony import */ var _Spritesheet_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Spritesheet.mjs */ "../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/Spritesheet.mjs");
+/* harmony import */ var _spritesheetAsset_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./spritesheetAsset.mjs */ "../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/spritesheetAsset.mjs");
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/spritesheetAsset.mjs"
+/*!***********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/spritesheetAsset.mjs ***!
+  \***********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   spritesheetAsset: () => (/* binding */ spritesheetAsset)
+/* harmony export */ });
+/* harmony import */ var _pixi_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/assets */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/index.mjs");
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _Spritesheet_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Spritesheet.mjs */ "../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/Spritesheet.mjs");
+
+
+
+const validImages = [
+  "jpg",
+  "png",
+  "jpeg",
+  "avif",
+  "webp",
+  "s3tc",
+  "s3tc_sRGB",
+  "etc",
+  "etc1",
+  "pvrtc",
+  "atc",
+  "astc",
+  "bptc"
+];
+function getCacheableAssets(keys, asset, ignoreMultiPack) {
+  const out = {};
+  if (keys.forEach((key) => {
+    out[key] = asset;
+  }), Object.keys(asset.textures).forEach((key) => {
+    out[`${asset.cachePrefix}${key}`] = asset.textures[key];
+  }), !ignoreMultiPack) {
+    const basePath = _pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.path.dirname(keys[0]);
+    asset.linkedSheets.forEach((item, i) => {
+      Object.assign(out, getCacheableAssets(
+        [`${basePath}/${asset.data.meta.related_multi_packs[i]}`],
+        item,
+        !0
+      ));
+    });
+  }
+  return out;
+}
+const spritesheetAsset = {
+  extension: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.ExtensionType.Asset,
+  /** Handle the caching of the related Spritesheet Textures */
+  cache: {
+    test: (asset) => asset instanceof _Spritesheet_mjs__WEBPACK_IMPORTED_MODULE_2__.Spritesheet,
+    getCacheableAssets: (keys, asset) => getCacheableAssets(keys, asset, !1)
+  },
+  /** Resolve the the resolution of the asset. */
+  resolver: {
+    test: (value) => {
+      const split = value.split("?")[0].split("."), extension = split.pop(), format = split.pop();
+      return extension === "json" && validImages.includes(format);
+    },
+    parse: (value) => {
+      const split = value.split(".");
+      return {
+        resolution: parseFloat(_pixi_core__WEBPACK_IMPORTED_MODULE_1__.settings.RETINA_PREFIX.exec(value)?.[1] ?? "1"),
+        format: split[split.length - 2],
+        src: value
+      };
+    }
+  },
+  /**
+   * Loader plugin that parses sprite sheets!
+   * once the JSON has been loaded this checks to see if the JSON is spritesheet data.
+   * If it is, we load the spritesheets image and parse the data into PIXI.Spritesheet
+   * All textures in the sprite sheet are then added to the cache
+   * @ignore
+   */
+  loader: {
+    name: "spritesheetLoader",
+    extension: {
+      type: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.ExtensionType.LoadParser,
+      priority: _pixi_assets__WEBPACK_IMPORTED_MODULE_0__.LoaderParserPriority.Normal
+    },
+    async testParse(asset, options) {
+      return _pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.path.extname(options.src).toLowerCase() === ".json" && !!asset.frames;
+    },
+    async parse(asset, options, loader) {
+      const {
+        texture: imageTexture,
+        // if user need to use preloaded texture
+        imageFilename,
+        // if user need to use custom filename (not from jsonFile.meta.image)
+        cachePrefix
+        // if user need to use custom cache prefix
+      } = options?.data ?? {};
+      let basePath = _pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.path.dirname(options.src);
+      basePath && basePath.lastIndexOf("/") !== basePath.length - 1 && (basePath += "/");
+      let texture;
+      if (imageTexture && imageTexture.baseTexture)
+        texture = imageTexture;
+      else {
+        const imagePath = (0,_pixi_assets__WEBPACK_IMPORTED_MODULE_0__.copySearchParams)(basePath + (imageFilename ?? asset.meta.image), options.src);
+        texture = (await loader.load([imagePath]))[imagePath];
+      }
+      const spritesheet = new _Spritesheet_mjs__WEBPACK_IMPORTED_MODULE_2__.Spritesheet({
+        texture: texture.baseTexture,
+        data: asset,
+        resolutionFilename: options.src,
+        cachePrefix
+      });
+      await spritesheet.parse();
+      const multiPacks = asset?.meta?.related_multi_packs;
+      if (Array.isArray(multiPacks)) {
+        const promises = [];
+        for (const item of multiPacks) {
+          if (typeof item != "string")
+            continue;
+          let itemUrl = basePath + item;
+          options.data?.ignoreMultiPack || (itemUrl = (0,_pixi_assets__WEBPACK_IMPORTED_MODULE_0__.copySearchParams)(itemUrl, options.src), promises.push(loader.load({
+            src: itemUrl,
+            data: {
+              ignoreMultiPack: !0
+            }
+          })));
+        }
+        const res = await Promise.all(promises);
+        spritesheet.linkedSheets = res, res.forEach((item) => {
+          item.linkedSheets = [spritesheet].concat(spritesheet.linkedSheets.filter((sp) => sp !== item));
+        });
+      }
+      return spritesheet;
+    },
+    unload(spritesheet) {
+      spritesheet.destroy(!0);
+    }
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_1__.extensions.add(spritesheetAsset);
+
+//# sourceMappingURL=spritesheetAsset.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFont.mjs"
+/*!*****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFont.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BitmapFont: () => (/* binding */ BitmapFont)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_text__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/text */ "../../frontend-common/game-core/node_modules/@pixi/text/lib/index.mjs");
+/* harmony import */ var _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BitmapFontData.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFontData.mjs");
+/* harmony import */ var _formats_index_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./formats/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/index.mjs");
+/* harmony import */ var _utils_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/index.mjs");
+/* harmony import */ var _utils_resolveCharacters_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./utils/resolveCharacters.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/resolveCharacters.mjs");
+/* harmony import */ var _utils_drawGlyph_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/drawGlyph.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/drawGlyph.mjs");
+/* harmony import */ var _utils_extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/extractCharCode.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/extractCharCode.mjs");
+
+
+
+
+
+
+
+
+const _BitmapFont = class _BitmapFont2 {
+  /**
+   * @param data
+   * @param textures
+   * @param ownsTextures - Setting to `true` will destroy page textures
+   *        when the font is uninstalled.
+   */
+  constructor(data, textures, ownsTextures) {
+    const [info] = data.info, [common] = data.common, [page] = data.page, [distanceField] = data.distanceField, res = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.getResolutionOfUrl(page.file), pageTextures = {};
+    this._ownsTextures = ownsTextures, this.font = info.face, this.size = info.size, this.lineHeight = common.lineHeight / res, this.chars = {}, this.pageTextures = pageTextures;
+    for (let i = 0; i < data.page.length; i++) {
+      const { id, file } = data.page[i];
+      pageTextures[id] = textures instanceof Array ? textures[i] : textures[file], distanceField?.fieldType && distanceField.fieldType !== "none" && (pageTextures[id].baseTexture.alphaMode = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ALPHA_MODES.NO_PREMULTIPLIED_ALPHA, pageTextures[id].baseTexture.mipmap = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.MIPMAP_MODES.OFF);
+    }
+    for (let i = 0; i < data.char.length; i++) {
+      const { id, page: page2 } = data.char[i];
+      let { x, y, width, height, xoffset, yoffset, xadvance } = data.char[i];
+      x /= res, y /= res, width /= res, height /= res, xoffset /= res, yoffset /= res, xadvance /= res;
+      const rect = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(
+        x + pageTextures[page2].frame.x / res,
+        y + pageTextures[page2].frame.y / res,
+        width,
+        height
+      );
+      this.chars[id] = {
+        xOffset: xoffset,
+        yOffset: yoffset,
+        xAdvance: xadvance,
+        kerning: {},
+        texture: new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture(
+          pageTextures[page2].baseTexture,
+          rect
+        ),
+        page: page2
+      };
+    }
+    for (let i = 0; i < data.kerning.length; i++) {
+      let { first, second, amount } = data.kerning[i];
+      first /= res, second /= res, amount /= res, this.chars[second] && (this.chars[second].kerning[first] = amount);
+    }
+    this.distanceFieldRange = distanceField?.distanceRange, this.distanceFieldType = distanceField?.fieldType?.toLowerCase() ?? "none";
+  }
+  /** Remove references to created glyph textures. */
+  destroy() {
+    for (const id in this.chars)
+      this.chars[id].texture.destroy(), this.chars[id].texture = null;
+    for (const id in this.pageTextures)
+      this._ownsTextures && this.pageTextures[id].destroy(!0), this.pageTextures[id] = null;
+    this.chars = null, this.pageTextures = null;
+  }
+  /**
+   * Register a new bitmap font.
+   * @param data - The
+   *        characters map that could be provided as xml or raw string.
+   * @param textures - List of textures for each page.
+   * @param ownsTextures - Set to `true` to destroy page textures
+   *        when the font is uninstalled. By default fonts created with
+   *        `BitmapFont.from` or from the `BitmapFontLoader` are `true`.
+   * @returns {PIXI.BitmapFont} Result font object with font, size, lineHeight
+   *         and char fields.
+   */
+  static install(data, textures, ownsTextures) {
+    let fontData;
+    if (data instanceof _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_2__.BitmapFontData)
+      fontData = data;
+    else {
+      const format = (0,_formats_index_mjs__WEBPACK_IMPORTED_MODULE_3__.autoDetectFormat)(data);
+      if (!format)
+        throw new Error("Unrecognized data format for font.");
+      fontData = format.parse(data);
+    }
+    textures instanceof _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture && (textures = [textures]);
+    const font = new _BitmapFont2(fontData, textures, ownsTextures);
+    return _BitmapFont2.available[font.font] = font, font;
+  }
+  /**
+   * Remove bitmap font by name.
+   * @param name - Name of the font to uninstall.
+   */
+  static uninstall(name) {
+    const font = _BitmapFont2.available[name];
+    if (!font)
+      throw new Error(`No font found named '${name}'`);
+    font.destroy(), delete _BitmapFont2.available[name];
+  }
+  /**
+   * Generates a bitmap-font for the given style and character set. This does not support
+   * kernings yet. With `style` properties, only the following non-layout properties are used:
+   *
+   * - {@link PIXI.TextStyle#dropShadow|dropShadow}
+   * - {@link PIXI.TextStyle#dropShadowDistance|dropShadowDistance}
+   * - {@link PIXI.TextStyle#dropShadowColor|dropShadowColor}
+   * - {@link PIXI.TextStyle#dropShadowBlur|dropShadowBlur}
+   * - {@link PIXI.TextStyle#dropShadowAngle|dropShadowAngle}
+   * - {@link PIXI.TextStyle#fill|fill}
+   * - {@link PIXI.TextStyle#fillGradientStops|fillGradientStops}
+   * - {@link PIXI.TextStyle#fillGradientType|fillGradientType}
+   * - {@link PIXI.TextStyle#fontFamily|fontFamily}
+   * - {@link PIXI.TextStyle#fontSize|fontSize}
+   * - {@link PIXI.TextStyle#fontVariant|fontVariant}
+   * - {@link PIXI.TextStyle#fontWeight|fontWeight}
+   * - {@link PIXI.TextStyle#lineJoin|lineJoin}
+   * - {@link PIXI.TextStyle#miterLimit|miterLimit}
+   * - {@link PIXI.TextStyle#stroke|stroke}
+   * - {@link PIXI.TextStyle#strokeThickness|strokeThickness}
+   * - {@link PIXI.TextStyle#textBaseline|textBaseline}
+   * @param name - The name of the custom font to use with BitmapText.
+   * @param textStyle - Style options to render with BitmapFont.
+   * @param options - Setup options for font or name of the font.
+   * @returns Font generated by style options.
+   * @example
+   * import { BitmapFont, BitmapText } from 'pixi.js';
+   *
+   * BitmapFont.from('TitleFont', {
+   *     fontFamily: 'Arial',
+   *     fontSize: 12,
+   *     strokeThickness: 2,
+   *     fill: 'purple',
+   * });
+   *
+   * const title = new BitmapText('This is the title', { fontName: 'TitleFont' });
+   */
+  static from(name, textStyle, options) {
+    if (!name)
+      throw new Error("[BitmapFont] Property `name` is required.");
+    const {
+      chars,
+      padding,
+      resolution,
+      textureWidth,
+      textureHeight,
+      ...baseOptions
+    } = Object.assign({}, _BitmapFont2.defaultOptions, options), charsList = (0,_utils_resolveCharacters_mjs__WEBPACK_IMPORTED_MODULE_5__.resolveCharacters)(chars), style = textStyle instanceof _pixi_text__WEBPACK_IMPORTED_MODULE_1__.TextStyle ? textStyle : new _pixi_text__WEBPACK_IMPORTED_MODULE_1__.TextStyle(textStyle), lineWidth = textureWidth, fontData = new _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_2__.BitmapFontData();
+    fontData.info[0] = {
+      face: style.fontFamily,
+      size: style.fontSize
+    }, fontData.common[0] = {
+      lineHeight: style.fontSize
+    };
+    let positionX = 0, positionY = 0, canvas, context, baseTexture, maxCharHeight = 0;
+    const baseTextures = [], textures = [];
+    for (let i = 0; i < charsList.length; i++) {
+      canvas || (canvas = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.createCanvas(), canvas.width = textureWidth, canvas.height = textureHeight, context = canvas.getContext("2d"), baseTexture = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BaseTexture(canvas, { resolution, ...baseOptions }), baseTextures.push(baseTexture), textures.push(new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture(baseTexture)), fontData.page.push({
+        id: textures.length - 1,
+        file: ""
+      }));
+      const character = charsList[i], metrics = _pixi_text__WEBPACK_IMPORTED_MODULE_1__.TextMetrics.measureText(character, style, !1, canvas), width = metrics.width, height = Math.ceil(metrics.height), textureGlyphWidth = Math.ceil((style.fontStyle === "italic" ? 2 : 1) * width);
+      if (positionY >= textureHeight - height * resolution) {
+        if (positionY === 0)
+          throw new Error(`[BitmapFont] textureHeight ${textureHeight}px is too small (fontFamily: '${style.fontFamily}', fontSize: ${style.fontSize}px, char: '${character}')`);
+        --i, canvas = null, context = null, baseTexture = null, positionY = 0, positionX = 0, maxCharHeight = 0;
+        continue;
+      }
+      if (maxCharHeight = Math.max(height + metrics.fontProperties.descent, maxCharHeight), textureGlyphWidth * resolution + positionX >= lineWidth) {
+        if (positionX === 0)
+          throw new Error(`[BitmapFont] textureWidth ${textureWidth}px is too small (fontFamily: '${style.fontFamily}', fontSize: ${style.fontSize}px, char: '${character}')`);
+        --i, positionY += maxCharHeight * resolution, positionY = Math.ceil(positionY), positionX = 0, maxCharHeight = 0;
+        continue;
+      }
+      ;(0,_utils_drawGlyph_mjs__WEBPACK_IMPORTED_MODULE_6__.drawGlyph)(canvas, context, metrics, positionX, positionY, resolution, style);
+      const id = (0,_utils_extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_7__.extractCharCode)(metrics.text);
+      fontData.char.push({
+        id,
+        page: textures.length - 1,
+        x: positionX / resolution,
+        y: positionY / resolution,
+        width: textureGlyphWidth,
+        height,
+        xoffset: 0,
+        yoffset: 0,
+        xadvance: width - (style.dropShadow ? style.dropShadowDistance : 0) - (style.stroke ? style.strokeThickness : 0)
+      }), positionX += (textureGlyphWidth + 2 * padding) * resolution, positionX = Math.ceil(positionX);
+    }
+    if (!options?.skipKerning)
+      for (let i = 0, len = charsList.length; i < len; i++) {
+        const first = charsList[i];
+        for (let j = 0; j < len; j++) {
+          const second = charsList[j], c1 = context.measureText(first).width, c2 = context.measureText(second).width, amount = context.measureText(first + second).width - (c1 + c2);
+          amount && fontData.kerning.push({
+            first: (0,_utils_extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_7__.extractCharCode)(first),
+            second: (0,_utils_extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_7__.extractCharCode)(second),
+            amount
+          });
+        }
+      }
+    const font = new _BitmapFont2(fontData, textures, !0);
+    return _BitmapFont2.available[name] !== void 0 && _BitmapFont2.uninstall(name), _BitmapFont2.available[name] = font, font;
+  }
+};
+_BitmapFont.ALPHA = [["a", "z"], ["A", "Z"], " "], /**
+* This character set includes all decimal digits (from 0 to 9).
+* @type {string[][]}
+* @example
+* BitmapFont.from('ExampleFont', style, { chars: BitmapFont.NUMERIC })
+*/
+_BitmapFont.NUMERIC = [["0", "9"]], /**
+* This character set is the union of `BitmapFont.ALPHA` and `BitmapFont.NUMERIC`.
+* @type {string[][]}
+*/
+_BitmapFont.ALPHANUMERIC = [["a", "z"], ["A", "Z"], ["0", "9"], " "], /**
+* This character set consists of all the ASCII table.
+* @member {string[][]}
+* @see http://www.asciitable.com/
+*/
+_BitmapFont.ASCII = [[" ", "~"]], /**
+* Collection of default options when using `BitmapFont.from`.
+* @property {number} [resolution=1] -
+* @property {number} [textureWidth=512] -
+* @property {number} [textureHeight=512] -
+* @property {number} [padding=4] -
+* @property {string|string[]|string[][]} chars = PIXI.BitmapFont.ALPHANUMERIC
+*/
+_BitmapFont.defaultOptions = {
+  resolution: 1,
+  textureWidth: 512,
+  textureHeight: 512,
+  padding: 4,
+  chars: _BitmapFont.ALPHANUMERIC
+}, /** Collection of available/installed fonts. */
+_BitmapFont.available = {};
+let BitmapFont = _BitmapFont;
+
+//# sourceMappingURL=BitmapFont.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFontData.mjs"
+/*!*********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFontData.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BitmapFontData: () => (/* binding */ BitmapFontData)
+/* harmony export */ });
+class BitmapFontData {
+  constructor() {
+    this.info = [], this.common = [], this.page = [], this.char = [], this.kerning = [], this.distanceField = [];
+  }
+}
+;
+//# sourceMappingURL=BitmapFontData.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapText.mjs"
+/*!*****************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapText.mjs ***!
+  \*****************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BitmapText: () => (/* binding */ BitmapText)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+/* harmony import */ var _pixi_mesh__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/mesh */ "../../frontend-common/game-core/node_modules/@pixi/mesh/lib/index.mjs");
+/* harmony import */ var _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./BitmapFont.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFont.mjs");
+/* harmony import */ var _shader_msdf_frag_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./shader/msdf.frag.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/shader/msdf.frag.mjs");
+/* harmony import */ var _shader_msdf_vert_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./shader/msdf.vert.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/shader/msdf.vert.mjs");
+/* harmony import */ var _utils_index_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/index.mjs");
+/* harmony import */ var _utils_splitTextToCharacters_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./utils/splitTextToCharacters.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/splitTextToCharacters.mjs");
+/* harmony import */ var _utils_extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./utils/extractCharCode.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/extractCharCode.mjs");
+
+
+
+
+
+
+
+
+
+const pageMeshDataDefaultPageMeshData = [], pageMeshDataMSDFPageMeshData = [], charRenderDataPool = [], _BitmapText = class _BitmapText2 extends _pixi_display__WEBPACK_IMPORTED_MODULE_1__.Container {
+  /**
+   * @param text - A string that you would like the text to display.
+   * @param style - The style parameters.
+   * @param {string} style.fontName - The installed BitmapFont name.
+   * @param {number} [style.fontSize] - The size of the font in pixels, e.g. 24. If undefined,
+   *.     this will default to the BitmapFont size.
+   * @param {string} [style.align='left'] - Alignment for multiline text ('left', 'center', 'right' or 'justify'),
+   *      does not affect single line text.
+   * @param {PIXI.ColorSource} [style.tint=0xFFFFFF] - The tint color.
+   * @param {number} [style.letterSpacing=0] - The amount of spacing between letters.
+   * @param {number} [style.maxWidth=0] - The max width of the text before line wrapping.
+   */
+  constructor(text, style = {}) {
+    super();
+    const { align, tint, maxWidth, letterSpacing, fontName, fontSize } = Object.assign(
+      {},
+      _BitmapText2.styleDefaults,
+      style
+    );
+    if (!_BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__.BitmapFont.available[fontName])
+      throw new Error(`Missing BitmapFont "${fontName}"`);
+    this._activePagesMeshData = [], this._textWidth = 0, this._textHeight = 0, this._align = align, this._tintColor = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Color(tint), this._font = void 0, this._fontName = fontName, this._fontSize = fontSize, this.text = text, this._maxWidth = maxWidth, this._maxLineHeight = 0, this._letterSpacing = letterSpacing, this._anchor = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.ObservablePoint(() => {
+      this.dirty = !0;
+    }, this, 0, 0), this._roundPixels = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ROUND_PIXELS, this.dirty = !0, this._resolution = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.RESOLUTION, this._autoResolution = !0, this._textureCache = {};
+  }
+  /** Renders text and updates it when needed. This should only be called if the BitmapFont is regenerated. */
+  updateText() {
+    const data = _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__.BitmapFont.available[this._fontName], fontSize = this.fontSize, scale = fontSize / data.size, pos = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point(), chars = [], lineWidths = [], lineSpaces = [], text = this._text.replace(/(?:\r\n|\r)/g, `
+`) || " ", charsInput = (0,_utils_splitTextToCharacters_mjs__WEBPACK_IMPORTED_MODULE_7__.splitTextToCharacters)(text), maxWidth = this._maxWidth * data.size / fontSize, pageMeshDataPool = data.distanceFieldType === "none" ? pageMeshDataDefaultPageMeshData : pageMeshDataMSDFPageMeshData;
+    let prevCharCode = null, lastLineWidth = 0, maxLineWidth = 0, line = 0, lastBreakPos = -1, lastBreakWidth = 0, spacesRemoved = 0, maxLineHeight = 0, spaceCount = 0;
+    for (let i = 0; i < charsInput.length; i++) {
+      const char = charsInput[i], charCode = (0,_utils_extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_8__.extractCharCode)(char);
+      if (/(?:\s)/.test(char) && (lastBreakPos = i, lastBreakWidth = lastLineWidth, spaceCount++), char === "\r" || char === `
+`) {
+        lineWidths.push(lastLineWidth), lineSpaces.push(-1), maxLineWidth = Math.max(maxLineWidth, lastLineWidth), ++line, ++spacesRemoved, pos.x = 0, pos.y += data.lineHeight, prevCharCode = null, spaceCount = 0;
+        continue;
+      }
+      const charData = data.chars[charCode];
+      if (!charData)
+        continue;
+      prevCharCode && charData.kerning[prevCharCode] && (pos.x += charData.kerning[prevCharCode]);
+      const charRenderData = charRenderDataPool.pop() || {
+        texture: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.EMPTY,
+        line: 0,
+        charCode: 0,
+        prevSpaces: 0,
+        position: new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Point()
+      };
+      charRenderData.texture = charData.texture, charRenderData.line = line, charRenderData.charCode = charCode, charRenderData.position.x = Math.round(pos.x + charData.xOffset + this._letterSpacing / 2), charRenderData.position.y = Math.round(pos.y + charData.yOffset), charRenderData.prevSpaces = spaceCount, chars.push(charRenderData), lastLineWidth = charRenderData.position.x + Math.max(charData.xAdvance - charData.xOffset, charData.texture.orig.width), pos.x += charData.xAdvance + this._letterSpacing, maxLineHeight = Math.max(maxLineHeight, charData.yOffset + charData.texture.height), prevCharCode = charCode, lastBreakPos !== -1 && maxWidth > 0 && pos.x > maxWidth && (++spacesRemoved, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.removeItems(chars, 1 + lastBreakPos - spacesRemoved, 1 + i - lastBreakPos), i = lastBreakPos, lastBreakPos = -1, lineWidths.push(lastBreakWidth), lineSpaces.push(chars.length > 0 ? chars[chars.length - 1].prevSpaces : 0), maxLineWidth = Math.max(maxLineWidth, lastBreakWidth), line++, pos.x = 0, pos.y += data.lineHeight, prevCharCode = null, spaceCount = 0);
+    }
+    const lastChar = charsInput[charsInput.length - 1];
+    lastChar !== "\r" && lastChar !== `
+` && (/(?:\s)/.test(lastChar) && (lastLineWidth = lastBreakWidth), lineWidths.push(lastLineWidth), maxLineWidth = Math.max(maxLineWidth, lastLineWidth), lineSpaces.push(-1));
+    const lineAlignOffsets = [];
+    for (let i = 0; i <= line; i++) {
+      let alignOffset = 0;
+      this._align === "right" ? alignOffset = maxLineWidth - lineWidths[i] : this._align === "center" ? alignOffset = (maxLineWidth - lineWidths[i]) / 2 : this._align === "justify" && (alignOffset = lineSpaces[i] < 0 ? 0 : (maxLineWidth - lineWidths[i]) / lineSpaces[i]), lineAlignOffsets.push(alignOffset);
+    }
+    const lenChars = chars.length, pagesMeshData = {}, newPagesMeshData = [], activePagesMeshData = this._activePagesMeshData;
+    pageMeshDataPool.push(...activePagesMeshData);
+    for (let i = 0; i < lenChars; i++) {
+      const texture = chars[i].texture, baseTextureUid = texture.baseTexture.uid;
+      if (!pagesMeshData[baseTextureUid]) {
+        let pageMeshData = pageMeshDataPool.pop();
+        if (!pageMeshData) {
+          const geometry = new _pixi_mesh__WEBPACK_IMPORTED_MODULE_2__.MeshGeometry();
+          let material, meshBlendMode;
+          data.distanceFieldType === "none" ? (material = new _pixi_mesh__WEBPACK_IMPORTED_MODULE_2__.MeshMaterial(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.EMPTY), meshBlendMode = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BLEND_MODES.NORMAL) : (material = new _pixi_mesh__WEBPACK_IMPORTED_MODULE_2__.MeshMaterial(
+            _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.EMPTY,
+            { program: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Program.from(_shader_msdf_vert_mjs__WEBPACK_IMPORTED_MODULE_5__["default"], _shader_msdf_frag_mjs__WEBPACK_IMPORTED_MODULE_4__["default"]), uniforms: { uFWidth: 0 } }
+          ), meshBlendMode = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.BLEND_MODES.NORMAL_NPM);
+          const mesh = new _pixi_mesh__WEBPACK_IMPORTED_MODULE_2__.Mesh(geometry, material);
+          mesh.blendMode = meshBlendMode, pageMeshData = {
+            index: 0,
+            indexCount: 0,
+            vertexCount: 0,
+            uvsCount: 0,
+            total: 0,
+            mesh,
+            vertices: null,
+            uvs: null,
+            indices: null
+          };
+        }
+        pageMeshData.index = 0, pageMeshData.indexCount = 0, pageMeshData.vertexCount = 0, pageMeshData.uvsCount = 0, pageMeshData.total = 0;
+        const { _textureCache } = this;
+        _textureCache[baseTextureUid] = _textureCache[baseTextureUid] || new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture(texture.baseTexture), pageMeshData.mesh.texture = _textureCache[baseTextureUid], pageMeshData.mesh.tint = this._tintColor.value, newPagesMeshData.push(pageMeshData), pagesMeshData[baseTextureUid] = pageMeshData;
+      }
+      pagesMeshData[baseTextureUid].total++;
+    }
+    for (let i = 0; i < activePagesMeshData.length; i++)
+      newPagesMeshData.includes(activePagesMeshData[i]) || this.removeChild(activePagesMeshData[i].mesh);
+    for (let i = 0; i < newPagesMeshData.length; i++)
+      newPagesMeshData[i].mesh.parent !== this && this.addChild(newPagesMeshData[i].mesh);
+    this._activePagesMeshData = newPagesMeshData;
+    for (const i in pagesMeshData) {
+      const pageMeshData = pagesMeshData[i], total = pageMeshData.total;
+      if (!(pageMeshData.indices?.length > 6 * total) || pageMeshData.vertices.length < _pixi_mesh__WEBPACK_IMPORTED_MODULE_2__.Mesh.BATCHABLE_SIZE * 2)
+        pageMeshData.vertices = new Float32Array(4 * 2 * total), pageMeshData.uvs = new Float32Array(4 * 2 * total), pageMeshData.indices = new Uint16Array(6 * total);
+      else {
+        const total2 = pageMeshData.total, vertices = pageMeshData.vertices;
+        for (let i2 = total2 * 4 * 2; i2 < vertices.length; i2++)
+          vertices[i2] = 0;
+      }
+      pageMeshData.mesh.size = 6 * total;
+    }
+    for (let i = 0; i < lenChars; i++) {
+      const char = chars[i];
+      let offset = char.position.x + lineAlignOffsets[char.line] * (this._align === "justify" ? char.prevSpaces : 1);
+      this._roundPixels && (offset = Math.round(offset));
+      const xPos = offset * scale, yPos = char.position.y * scale, texture = char.texture, pageMesh = pagesMeshData[texture.baseTexture.uid], textureFrame = texture.frame, textureUvs = texture._uvs, index = pageMesh.index++;
+      pageMesh.indices[index * 6 + 0] = 0 + index * 4, pageMesh.indices[index * 6 + 1] = 1 + index * 4, pageMesh.indices[index * 6 + 2] = 2 + index * 4, pageMesh.indices[index * 6 + 3] = 0 + index * 4, pageMesh.indices[index * 6 + 4] = 2 + index * 4, pageMesh.indices[index * 6 + 5] = 3 + index * 4, pageMesh.vertices[index * 8 + 0] = xPos, pageMesh.vertices[index * 8 + 1] = yPos, pageMesh.vertices[index * 8 + 2] = xPos + textureFrame.width * scale, pageMesh.vertices[index * 8 + 3] = yPos, pageMesh.vertices[index * 8 + 4] = xPos + textureFrame.width * scale, pageMesh.vertices[index * 8 + 5] = yPos + textureFrame.height * scale, pageMesh.vertices[index * 8 + 6] = xPos, pageMesh.vertices[index * 8 + 7] = yPos + textureFrame.height * scale, pageMesh.uvs[index * 8 + 0] = textureUvs.x0, pageMesh.uvs[index * 8 + 1] = textureUvs.y0, pageMesh.uvs[index * 8 + 2] = textureUvs.x1, pageMesh.uvs[index * 8 + 3] = textureUvs.y1, pageMesh.uvs[index * 8 + 4] = textureUvs.x2, pageMesh.uvs[index * 8 + 5] = textureUvs.y2, pageMesh.uvs[index * 8 + 6] = textureUvs.x3, pageMesh.uvs[index * 8 + 7] = textureUvs.y3;
+    }
+    this._textWidth = maxLineWidth * scale, this._textHeight = (pos.y + data.lineHeight) * scale;
+    for (const i in pagesMeshData) {
+      const pageMeshData = pagesMeshData[i];
+      if (this.anchor.x !== 0 || this.anchor.y !== 0) {
+        let vertexCount = 0;
+        const anchorOffsetX = this._textWidth * this.anchor.x, anchorOffsetY = this._textHeight * this.anchor.y;
+        for (let i2 = 0; i2 < pageMeshData.total; i2++)
+          pageMeshData.vertices[vertexCount++] -= anchorOffsetX, pageMeshData.vertices[vertexCount++] -= anchorOffsetY, pageMeshData.vertices[vertexCount++] -= anchorOffsetX, pageMeshData.vertices[vertexCount++] -= anchorOffsetY, pageMeshData.vertices[vertexCount++] -= anchorOffsetX, pageMeshData.vertices[vertexCount++] -= anchorOffsetY, pageMeshData.vertices[vertexCount++] -= anchorOffsetX, pageMeshData.vertices[vertexCount++] -= anchorOffsetY;
+      }
+      this._maxLineHeight = maxLineHeight * scale;
+      const vertexBuffer = pageMeshData.mesh.geometry.getBuffer("aVertexPosition"), textureBuffer = pageMeshData.mesh.geometry.getBuffer("aTextureCoord"), indexBuffer = pageMeshData.mesh.geometry.getIndex();
+      vertexBuffer.data = pageMeshData.vertices, textureBuffer.data = pageMeshData.uvs, indexBuffer.data = pageMeshData.indices, vertexBuffer.update(), textureBuffer.update(), indexBuffer.update();
+    }
+    for (let i = 0; i < chars.length; i++)
+      charRenderDataPool.push(chars[i]);
+    this._font = data, this.dirty = !1;
+  }
+  updateTransform() {
+    this.validate(), this.containerUpdateTransform();
+  }
+  _render(renderer) {
+    this._autoResolution && this._resolution !== renderer.resolution && (this._resolution = renderer.resolution, this.dirty = !0);
+    const { distanceFieldRange, distanceFieldType, size } = _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__.BitmapFont.available[this._fontName];
+    if (distanceFieldType !== "none") {
+      const { a, b, c, d } = this.worldTransform, dx = Math.sqrt(a * a + b * b), dy = Math.sqrt(c * c + d * d), worldScale = (Math.abs(dx) + Math.abs(dy)) / 2, fontScale = this.fontSize / size, resolution = renderer._view.resolution;
+      for (const mesh of this._activePagesMeshData)
+        mesh.mesh.shader.uniforms.uFWidth = worldScale * distanceFieldRange * fontScale * resolution;
+    }
+    super._render(renderer);
+  }
+  /**
+   * Validates text before calling parent's getLocalBounds
+   * @returns - The rectangular bounding area
+   */
+  getLocalBounds() {
+    return this.validate(), super.getLocalBounds();
+  }
+  /**
+   * Updates text when needed
+   * @private
+   */
+  validate() {
+    const font = _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__.BitmapFont.available[this._fontName];
+    if (!font)
+      throw new Error(`Missing BitmapFont "${this._fontName}"`);
+    this._font !== font && (this.dirty = !0), this.dirty && this.updateText();
+  }
+  /**
+   * The tint of the BitmapText object.
+   * @default 0xffffff
+   */
+  get tint() {
+    return this._tintColor.value;
+  }
+  set tint(value) {
+    if (this.tint !== value) {
+      this._tintColor.setValue(value);
+      for (let i = 0; i < this._activePagesMeshData.length; i++)
+        this._activePagesMeshData[i].mesh.tint = value;
+    }
+  }
+  /**
+   * The alignment of the BitmapText object.
+   * @member {string}
+   * @default 'left'
+   */
+  get align() {
+    return this._align;
+  }
+  set align(value) {
+    this._align !== value && (this._align = value, this.dirty = !0);
+  }
+  /** The name of the BitmapFont. */
+  get fontName() {
+    return this._fontName;
+  }
+  set fontName(value) {
+    if (!_BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__.BitmapFont.available[value])
+      throw new Error(`Missing BitmapFont "${value}"`);
+    this._fontName !== value && (this._fontName = value, this.dirty = !0);
+  }
+  /** The size of the font to display. */
+  get fontSize() {
+    return this._fontSize ?? _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__.BitmapFont.available[this._fontName].size;
+  }
+  set fontSize(value) {
+    this._fontSize !== value && (this._fontSize = value, this.dirty = !0);
+  }
+  /**
+   * The anchor sets the origin point of the text.
+   *
+   * The default is `(0,0)`, this means the text's origin is the top left.
+   *
+   * Setting the anchor to `(0.5,0.5)` means the text's origin is centered.
+   *
+   * Setting the anchor to `(1,1)` would mean the text's origin point will be the bottom right corner.
+   */
+  get anchor() {
+    return this._anchor;
+  }
+  set anchor(value) {
+    typeof value == "number" ? this._anchor.set(value) : this._anchor.copyFrom(value);
+  }
+  /** The text of the BitmapText object. */
+  get text() {
+    return this._text;
+  }
+  set text(text) {
+    text = String(text ?? ""), this._text !== text && (this._text = text, this.dirty = !0);
+  }
+  /**
+   * The max width of this bitmap text in pixels. If the text provided is longer than the
+   * value provided, line breaks will be automatically inserted in the last whitespace.
+   * Disable by setting the value to 0.
+   */
+  get maxWidth() {
+    return this._maxWidth;
+  }
+  set maxWidth(value) {
+    this._maxWidth !== value && (this._maxWidth = value, this.dirty = !0);
+  }
+  /**
+   * The max line height. This is useful when trying to use the total height of the Text,
+   * i.e. when trying to vertically align.
+   * @readonly
+   */
+  get maxLineHeight() {
+    return this.validate(), this._maxLineHeight;
+  }
+  /**
+   * The width of the overall text, different from fontSize,
+   * which is defined in the style object.
+   * @readonly
+   */
+  get textWidth() {
+    return this.validate(), this._textWidth;
+  }
+  /** Additional space between characters. */
+  get letterSpacing() {
+    return this._letterSpacing;
+  }
+  set letterSpacing(value) {
+    this._letterSpacing !== value && (this._letterSpacing = value, this.dirty = !0);
+  }
+  /**
+   * If true PixiJS will Math.floor() x/y values when rendering, stopping pixel interpolation.
+   * Advantages can include sharper image quality (like text) and faster rendering on canvas.
+   * The main disadvantage is movement of objects may appear less smooth.
+   * To set the global default, change {@link PIXI.settings.ROUND_PIXELS}
+   * @default PIXI.settings.ROUND_PIXELS
+   */
+  get roundPixels() {
+    return this._roundPixels;
+  }
+  set roundPixels(value) {
+    value !== this._roundPixels && (this._roundPixels = value, this.dirty = !0);
+  }
+  /**
+   * The height of the overall text, different from fontSize,
+   * which is defined in the style object.
+   * @readonly
+   */
+  get textHeight() {
+    return this.validate(), this._textHeight;
+  }
+  /**
+   * The resolution / device pixel ratio of the canvas.
+   *
+   * This is set to automatically match the renderer resolution by default, but can be overridden by setting manually.
+   * @default 1
+   */
+  get resolution() {
+    return this._resolution;
+  }
+  set resolution(value) {
+    this._autoResolution = !1, this._resolution !== value && (this._resolution = value, this.dirty = !0);
+  }
+  destroy(options) {
+    const { _textureCache } = this, pageMeshDataPool = _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_3__.BitmapFont.available[this._fontName].distanceFieldType === "none" ? pageMeshDataDefaultPageMeshData : pageMeshDataMSDFPageMeshData;
+    pageMeshDataPool.push(...this._activePagesMeshData);
+    for (const pageMeshData of this._activePagesMeshData)
+      this.removeChild(pageMeshData.mesh);
+    this._activePagesMeshData = [], pageMeshDataPool.filter((page) => _textureCache[page.mesh.texture.baseTexture.uid]).forEach((page) => {
+      page.mesh.texture = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.EMPTY;
+    });
+    for (const id in _textureCache)
+      _textureCache[id].destroy(), delete _textureCache[id];
+    this._font = null, this._tintColor = null, this._textureCache = null, super.destroy(options);
+  }
+};
+_BitmapText.styleDefaults = {
+  align: "left",
+  tint: 16777215,
+  maxWidth: 0,
+  letterSpacing: 0
+};
+let BitmapText = _BitmapText;
+
+//# sourceMappingURL=BitmapText.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapTextStyle.mjs"
+/*!**********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapTextStyle.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+
+//# sourceMappingURL=BitmapTextStyle.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/TextFormat.mjs"
+/*!*************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/TextFormat.mjs ***!
+  \*************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TextFormat: () => (/* binding */ TextFormat)
+/* harmony export */ });
+/* harmony import */ var _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../BitmapFontData.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFontData.mjs");
+
+class TextFormat {
+  /**
+   * Check if resource refers to txt font data.
+   * @param data
+   * @returns - True if resource could be treated as font data, false otherwise.
+   */
+  static test(data) {
+    return typeof data == "string" && data.startsWith("info face=");
+  }
+  /**
+   * Convert text font data to a javascript object.
+   * @param txt - Raw string data to be converted
+   * @returns - Parsed font data
+   */
+  static parse(txt) {
+    const items = txt.match(/^[a-z]+\s+.+$/gm), rawData = {
+      info: [],
+      common: [],
+      page: [],
+      char: [],
+      chars: [],
+      kerning: [],
+      kernings: [],
+      distanceField: []
+    };
+    for (const i in items) {
+      const name = items[i].match(/^[a-z]+/gm)[0], attributeList = items[i].match(/[a-zA-Z]+=([^\s"']+|"([^"]*)")/gm), itemData = {};
+      for (const i2 in attributeList) {
+        const split = attributeList[i2].split("="), key = split[0], strValue = split[1].replace(/"/gm, ""), floatValue = parseFloat(strValue), value = isNaN(floatValue) ? strValue : floatValue;
+        itemData[key] = value;
+      }
+      rawData[name].push(itemData);
+    }
+    const font = new _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_0__.BitmapFontData();
+    return rawData.info.forEach((info) => font.info.push({
+      face: info.face,
+      size: parseInt(info.size, 10)
+    })), rawData.common.forEach((common) => font.common.push({
+      lineHeight: parseInt(common.lineHeight, 10)
+    })), rawData.page.forEach((page) => font.page.push({
+      id: parseInt(page.id, 10),
+      file: page.file
+    })), rawData.char.forEach((char) => font.char.push({
+      id: parseInt(char.id, 10),
+      page: parseInt(char.page, 10),
+      x: parseInt(char.x, 10),
+      y: parseInt(char.y, 10),
+      width: parseInt(char.width, 10),
+      height: parseInt(char.height, 10),
+      xoffset: parseInt(char.xoffset, 10),
+      yoffset: parseInt(char.yoffset, 10),
+      xadvance: parseInt(char.xadvance, 10)
+    })), rawData.kerning.forEach((kerning) => font.kerning.push({
+      first: parseInt(kerning.first, 10),
+      second: parseInt(kerning.second, 10),
+      amount: parseInt(kerning.amount, 10)
+    })), rawData.distanceField.forEach((df) => font.distanceField.push({
+      distanceRange: parseInt(df.distanceRange, 10),
+      fieldType: df.fieldType
+    })), font;
+  }
+}
+;
+//# sourceMappingURL=TextFormat.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLFormat.mjs"
+/*!************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLFormat.mjs ***!
+  \************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   XMLFormat: () => (/* binding */ XMLFormat)
+/* harmony export */ });
+/* harmony import */ var _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../BitmapFontData.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFontData.mjs");
+
+class XMLFormat {
+  /**
+   * Check if resource refers to xml font data.
+   * @param data
+   * @returns - True if resource could be treated as font data, false otherwise.
+   */
+  static test(data) {
+    const xml = data;
+    return typeof data != "string" && "getElementsByTagName" in data && xml.getElementsByTagName("page").length && xml.getElementsByTagName("info")[0].getAttribute("face") !== null;
+  }
+  /**
+   * Convert the XML into BitmapFontData that we can use.
+   * @param xml
+   * @returns - Data to use for BitmapFont
+   */
+  static parse(xml) {
+    const data = new _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_0__.BitmapFontData(), info = xml.getElementsByTagName("info"), common = xml.getElementsByTagName("common"), page = xml.getElementsByTagName("page"), char = xml.getElementsByTagName("char"), kerning = xml.getElementsByTagName("kerning"), distanceField = xml.getElementsByTagName("distanceField");
+    for (let i = 0; i < info.length; i++)
+      data.info.push({
+        face: info[i].getAttribute("face"),
+        size: parseInt(info[i].getAttribute("size"), 10)
+      });
+    for (let i = 0; i < common.length; i++)
+      data.common.push({
+        lineHeight: parseInt(common[i].getAttribute("lineHeight"), 10)
+      });
+    for (let i = 0; i < page.length; i++)
+      data.page.push({
+        id: parseInt(page[i].getAttribute("id"), 10) || 0,
+        file: page[i].getAttribute("file")
+      });
+    for (let i = 0; i < char.length; i++) {
+      const letter = char[i];
+      data.char.push({
+        id: parseInt(letter.getAttribute("id"), 10),
+        page: parseInt(letter.getAttribute("page"), 10) || 0,
+        x: parseInt(letter.getAttribute("x"), 10),
+        y: parseInt(letter.getAttribute("y"), 10),
+        width: parseInt(letter.getAttribute("width"), 10),
+        height: parseInt(letter.getAttribute("height"), 10),
+        xoffset: parseInt(letter.getAttribute("xoffset"), 10),
+        yoffset: parseInt(letter.getAttribute("yoffset"), 10),
+        xadvance: parseInt(letter.getAttribute("xadvance"), 10)
+      });
+    }
+    for (let i = 0; i < kerning.length; i++)
+      data.kerning.push({
+        first: parseInt(kerning[i].getAttribute("first"), 10),
+        second: parseInt(kerning[i].getAttribute("second"), 10),
+        amount: parseInt(kerning[i].getAttribute("amount"), 10)
+      });
+    for (let i = 0; i < distanceField.length; i++)
+      data.distanceField.push({
+        fieldType: distanceField[i].getAttribute("fieldType"),
+        distanceRange: parseInt(distanceField[i].getAttribute("distanceRange"), 10)
+      });
+    return data;
+  }
+}
+;
+//# sourceMappingURL=XMLFormat.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLStringFormat.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLStringFormat.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   XMLStringFormat: () => (/* binding */ XMLStringFormat)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./XMLFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLFormat.mjs");
+
+
+class XMLStringFormat {
+  /**
+   * Check if resource refers to text xml font data.
+   * @param data
+   * @returns - True if resource could be treated as font data, false otherwise.
+   */
+  static test(data) {
+    return typeof data == "string" && data.includes("<font>") ? _XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.XMLFormat.test(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.parseXML(data)) : !1;
+  }
+  /**
+   * Convert the text XML into BitmapFontData that we can use.
+   * @param xmlTxt
+   * @returns - Data to use for BitmapFont
+   */
+  static parse(xmlTxt) {
+    return _XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.XMLFormat.parse(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.parseXML(xmlTxt));
+  }
+}
+;
+//# sourceMappingURL=XMLStringFormat.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/index.mjs"
+/*!********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/index.mjs ***!
+  \********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TextFormat: () => (/* reexport safe */ _TextFormat_mjs__WEBPACK_IMPORTED_MODULE_0__.TextFormat),
+/* harmony export */   XMLFormat: () => (/* reexport safe */ _XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.XMLFormat),
+/* harmony export */   XMLStringFormat: () => (/* reexport safe */ _XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_2__.XMLStringFormat),
+/* harmony export */   autoDetectFormat: () => (/* binding */ autoDetectFormat)
+/* harmony export */ });
+/* harmony import */ var _TextFormat_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TextFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/TextFormat.mjs");
+/* harmony import */ var _XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./XMLFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLFormat.mjs");
+/* harmony import */ var _XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./XMLStringFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLStringFormat.mjs");
+
+
+
+const formats = [
+  _TextFormat_mjs__WEBPACK_IMPORTED_MODULE_0__.TextFormat,
+  _XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_1__.XMLFormat,
+  _XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_2__.XMLStringFormat
+];
+function autoDetectFormat(data) {
+  for (let i = 0; i < formats.length; i++)
+    if (formats[i].test(data))
+      return formats[i];
+  return null;
+}
+;
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/index.mjs"
+/*!************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/index.mjs ***!
+  \************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BitmapFont: () => (/* reexport safe */ _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_0__.BitmapFont),
+/* harmony export */   BitmapFontData: () => (/* reexport safe */ _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_1__.BitmapFontData),
+/* harmony export */   BitmapText: () => (/* reexport safe */ _BitmapText_mjs__WEBPACK_IMPORTED_MODULE_2__.BitmapText),
+/* harmony export */   TextFormat: () => (/* reexport safe */ _formats_TextFormat_mjs__WEBPACK_IMPORTED_MODULE_6__.TextFormat),
+/* harmony export */   XMLFormat: () => (/* reexport safe */ _formats_XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_7__.XMLFormat),
+/* harmony export */   XMLStringFormat: () => (/* reexport safe */ _formats_XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_8__.XMLStringFormat),
+/* harmony export */   autoDetectFormat: () => (/* reexport safe */ _formats_index_mjs__WEBPACK_IMPORTED_MODULE_4__.autoDetectFormat),
+/* harmony export */   loadBitmapFont: () => (/* reexport safe */ _loadBitmapFont_mjs__WEBPACK_IMPORTED_MODULE_5__.loadBitmapFont)
+/* harmony export */ });
+/* harmony import */ var _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BitmapFont.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFont.mjs");
+/* harmony import */ var _BitmapFontData_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BitmapFontData.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFontData.mjs");
+/* harmony import */ var _BitmapText_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BitmapText.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapText.mjs");
+/* harmony import */ var _BitmapTextStyle_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./BitmapTextStyle.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapTextStyle.mjs");
+/* harmony import */ var _formats_index_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./formats/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/index.mjs");
+/* harmony import */ var _loadBitmapFont_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./loadBitmapFont.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/loadBitmapFont.mjs");
+/* harmony import */ var _formats_TextFormat_mjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./formats/TextFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/TextFormat.mjs");
+/* harmony import */ var _formats_XMLFormat_mjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./formats/XMLFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLFormat.mjs");
+/* harmony import */ var _formats_XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./formats/XMLStringFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLStringFormat.mjs");
+
+
+
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/loadBitmapFont.mjs"
+/*!*********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/loadBitmapFont.mjs ***!
+  \*********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadBitmapFont: () => (/* binding */ loadBitmapFont)
+/* harmony export */ });
+/* harmony import */ var _pixi_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/assets */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/index.mjs");
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BitmapFont.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/BitmapFont.mjs");
+/* harmony import */ var _formats_index_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./formats/index.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/index.mjs");
+/* harmony import */ var _formats_TextFormat_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./formats/TextFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/TextFormat.mjs");
+/* harmony import */ var _formats_XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./formats/XMLStringFormat.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/formats/XMLStringFormat.mjs");
+
+
+
+
+
+
+const validExtensions = [".xml", ".fnt"], loadBitmapFont = {
+  extension: {
+    type: _pixi_core__WEBPACK_IMPORTED_MODULE_1__.ExtensionType.LoadParser,
+    priority: _pixi_assets__WEBPACK_IMPORTED_MODULE_0__.LoaderParserPriority.Normal
+  },
+  name: "loadBitmapFont",
+  test(url) {
+    return validExtensions.includes(_pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.path.extname(url).toLowerCase());
+  },
+  async testParse(data) {
+    return _formats_TextFormat_mjs__WEBPACK_IMPORTED_MODULE_4__.TextFormat.test(data) || _formats_XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_5__.XMLStringFormat.test(data);
+  },
+  async parse(asset, data, loader) {
+    const fontData = _formats_TextFormat_mjs__WEBPACK_IMPORTED_MODULE_4__.TextFormat.test(asset) ? _formats_TextFormat_mjs__WEBPACK_IMPORTED_MODULE_4__.TextFormat.parse(asset) : _formats_XMLStringFormat_mjs__WEBPACK_IMPORTED_MODULE_5__.XMLStringFormat.parse(asset), { src } = data, { page: pages } = fontData, textureUrls = [];
+    for (let i = 0; i < pages.length; ++i) {
+      const pageFile = pages[i].file;
+      let imagePath = _pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.path.join(_pixi_core__WEBPACK_IMPORTED_MODULE_1__.utils.path.dirname(src), pageFile);
+      imagePath = (0,_pixi_assets__WEBPACK_IMPORTED_MODULE_0__.copySearchParams)(imagePath, src), textureUrls.push(imagePath);
+    }
+    const loadedTextures = await loader.load(textureUrls), textures = textureUrls.map((url) => loadedTextures[url]);
+    return _BitmapFont_mjs__WEBPACK_IMPORTED_MODULE_2__.BitmapFont.install(fontData, textures, !0);
+  },
+  async load(url, _options) {
+    return (await _pixi_core__WEBPACK_IMPORTED_MODULE_1__.settings.ADAPTER.fetch(url)).text();
+  },
+  unload(bitmapFont) {
+    bitmapFont.destroy();
+  }
+};
+_pixi_core__WEBPACK_IMPORTED_MODULE_1__.extensions.add(loadBitmapFont);
+
+//# sourceMappingURL=loadBitmapFont.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/shader/msdf.frag.mjs"
+/*!***********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/shader/msdf.frag.mjs ***!
+  \***********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ msdfFrag)
+/* harmony export */ });
+var msdfFrag = `// Pixi texture info\r
+varying vec2 vTextureCoord;\r
+uniform sampler2D uSampler;\r
+\r
+// Tint\r
+uniform vec4 uColor;\r
+\r
+// on 2D applications fwidth is screenScale / glyphAtlasScale * distanceFieldRange\r
+uniform float uFWidth;\r
+\r
+void main(void) {\r
+\r
+  // To stack MSDF and SDF we need a non-pre-multiplied-alpha texture.\r
+  vec4 texColor = texture2D(uSampler, vTextureCoord);\r
+\r
+  // MSDF\r
+  float median = texColor.r + texColor.g + texColor.b -\r
+                  min(texColor.r, min(texColor.g, texColor.b)) -\r
+                  max(texColor.r, max(texColor.g, texColor.b));\r
+  // SDF\r
+  median = min(median, texColor.a);\r
+\r
+  float screenPxDistance = uFWidth * (median - 0.5);\r
+  float alpha = clamp(screenPxDistance + 0.5, 0.0, 1.0);\r
+  if (median < 0.01) {\r
+    alpha = 0.0;\r
+  } else if (median > 0.99) {\r
+    alpha = 1.0;\r
+  }\r
+\r
+  // Gamma correction for coverage-like alpha\r
+  float luma = dot(uColor.rgb, vec3(0.299, 0.587, 0.114));\r
+  float gamma = mix(1.0, 1.0 / 2.2, luma);\r
+  float coverage = pow(uColor.a * alpha, gamma);  \r
+\r
+  // NPM Textures, NPM outputs\r
+  gl_FragColor = vec4(uColor.rgb, coverage);\r
+}\r
+`;
+
+//# sourceMappingURL=msdf.frag.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/shader/msdf.vert.mjs"
+/*!***********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/shader/msdf.vert.mjs ***!
+  \***********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ msdfVert)
+/* harmony export */ });
+var msdfVert = `// Mesh material default fragment\r
+attribute vec2 aVertexPosition;\r
+attribute vec2 aTextureCoord;\r
+\r
+uniform mat3 projectionMatrix;\r
+uniform mat3 translationMatrix;\r
+uniform mat3 uTextureMatrix;\r
+\r
+varying vec2 vTextureCoord;\r
+\r
+void main(void)\r
+{\r
+    gl_Position = vec4((projectionMatrix * translationMatrix * vec3(aVertexPosition, 1.0)).xy, 0.0, 1.0);\r
+\r
+    vTextureCoord = (uTextureMatrix * vec3(aTextureCoord, 1.0)).xy;\r
+}\r
+`;
+
+//# sourceMappingURL=msdf.vert.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/drawGlyph.mjs"
+/*!**********************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/drawGlyph.mjs ***!
+  \**********************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   drawGlyph: () => (/* binding */ drawGlyph)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _generateFillStyle_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./generateFillStyle.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/generateFillStyle.mjs");
+
+
+function drawGlyph(canvas, context, metrics, x, y, resolution, style) {
+  const char = metrics.text, fontProperties = metrics.fontProperties;
+  context.translate(x, y), context.scale(resolution, resolution);
+  const tx = style.strokeThickness / 2, ty = -(style.strokeThickness / 2);
+  if (context.font = style.toFontString(), context.lineWidth = style.strokeThickness, context.textBaseline = style.textBaseline, context.lineJoin = style.lineJoin, context.miterLimit = style.miterLimit, context.fillStyle = (0,_generateFillStyle_mjs__WEBPACK_IMPORTED_MODULE_1__.generateFillStyle)(canvas, context, style, resolution, [char], metrics), context.strokeStyle = style.stroke, style.dropShadow) {
+    const dropShadowColor = style.dropShadowColor, dropShadowBlur = style.dropShadowBlur * resolution, dropShadowDistance = style.dropShadowDistance * resolution;
+    context.shadowColor = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Color.shared.setValue(dropShadowColor).setAlpha(style.dropShadowAlpha).toRgbaString(), context.shadowBlur = dropShadowBlur, context.shadowOffsetX = Math.cos(style.dropShadowAngle) * dropShadowDistance, context.shadowOffsetY = Math.sin(style.dropShadowAngle) * dropShadowDistance;
+  } else
+    context.shadowColor = "black", context.shadowBlur = 0, context.shadowOffsetX = 0, context.shadowOffsetY = 0;
+  style.stroke && style.strokeThickness && context.strokeText(char, tx, ty + metrics.lineHeight - fontProperties.descent), style.fill && context.fillText(char, tx, ty + metrics.lineHeight - fontProperties.descent), context.setTransform(1, 0, 0, 1, 0, 0), context.fillStyle = "rgba(0, 0, 0, 0)";
+}
+;
+//# sourceMappingURL=drawGlyph.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/extractCharCode.mjs"
+/*!****************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/extractCharCode.mjs ***!
+  \****************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   extractCharCode: () => (/* binding */ extractCharCode)
+/* harmony export */ });
+function extractCharCode(str) {
+  return str.codePointAt ? str.codePointAt(0) : str.charCodeAt(0);
+}
+;
+//# sourceMappingURL=extractCharCode.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/generateFillStyle.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/generateFillStyle.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   generateFillStyle: () => (/* binding */ generateFillStyle)
+/* harmony export */ });
+/* harmony import */ var _pixi_text__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/text */ "../../frontend-common/game-core/node_modules/@pixi/text/lib/index.mjs");
+
+function generateFillStyle(canvas, context, style, resolution, lines, metrics) {
+  const fillStyle = style.fill;
+  if (Array.isArray(fillStyle)) {
+    if (fillStyle.length === 1)
+      return fillStyle[0];
+  } else
+    return fillStyle;
+  let gradient;
+  const dropShadowCorrection = style.dropShadow ? style.dropShadowDistance : 0, padding = style.padding || 0, width = canvas.width / resolution - dropShadowCorrection - padding * 2, height = canvas.height / resolution - dropShadowCorrection - padding * 2, fill = fillStyle.slice(), fillGradientStops = style.fillGradientStops.slice();
+  if (!fillGradientStops.length) {
+    const lengthPlus1 = fill.length + 1;
+    for (let i = 1; i < lengthPlus1; ++i)
+      fillGradientStops.push(i / lengthPlus1);
+  }
+  if (fill.unshift(fillStyle[0]), fillGradientStops.unshift(0), fill.push(fillStyle[fillStyle.length - 1]), fillGradientStops.push(1), style.fillGradientType === _pixi_text__WEBPACK_IMPORTED_MODULE_0__.TEXT_GRADIENT.LINEAR_VERTICAL) {
+    gradient = context.createLinearGradient(width / 2, padding, width / 2, height + padding);
+    let lastIterationStop = 0;
+    const gradStopLineHeight = (metrics.fontProperties.fontSize + style.strokeThickness) / height;
+    for (let i = 0; i < lines.length; i++) {
+      const thisLineTop = metrics.lineHeight * i;
+      for (let j = 0; j < fill.length; j++) {
+        let lineStop = 0;
+        typeof fillGradientStops[j] == "number" ? lineStop = fillGradientStops[j] : lineStop = j / fill.length;
+        const globalStop = thisLineTop / height + lineStop * gradStopLineHeight;
+        let clampedStop = Math.max(lastIterationStop, globalStop);
+        clampedStop = Math.min(clampedStop, 1), gradient.addColorStop(clampedStop, fill[j]), lastIterationStop = clampedStop;
+      }
+    }
+  } else {
+    gradient = context.createLinearGradient(padding, height / 2, width + padding, height / 2);
+    const totalIterations = fill.length + 1;
+    let currentIteration = 1;
+    for (let i = 0; i < fill.length; i++) {
+      let stop;
+      typeof fillGradientStops[i] == "number" ? stop = fillGradientStops[i] : stop = currentIteration / totalIterations, gradient.addColorStop(stop, fill[i]), currentIteration++;
+    }
+  }
+  return gradient;
+}
+;
+//# sourceMappingURL=generateFillStyle.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/index.mjs"
+/*!******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/index.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   drawGlyph: () => (/* reexport safe */ _drawGlyph_mjs__WEBPACK_IMPORTED_MODULE_0__.drawGlyph),
+/* harmony export */   extractCharCode: () => (/* reexport safe */ _extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_1__.extractCharCode),
+/* harmony export */   generateFillStyle: () => (/* reexport safe */ _generateFillStyle_mjs__WEBPACK_IMPORTED_MODULE_2__.generateFillStyle),
+/* harmony export */   resolveCharacters: () => (/* reexport safe */ _resolveCharacters_mjs__WEBPACK_IMPORTED_MODULE_3__.resolveCharacters),
+/* harmony export */   splitTextToCharacters: () => (/* reexport safe */ _splitTextToCharacters_mjs__WEBPACK_IMPORTED_MODULE_4__.splitTextToCharacters)
+/* harmony export */ });
+/* harmony import */ var _drawGlyph_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./drawGlyph.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/drawGlyph.mjs");
+/* harmony import */ var _extractCharCode_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./extractCharCode.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/extractCharCode.mjs");
+/* harmony import */ var _generateFillStyle_mjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./generateFillStyle.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/generateFillStyle.mjs");
+/* harmony import */ var _resolveCharacters_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./resolveCharacters.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/resolveCharacters.mjs");
+/* harmony import */ var _splitTextToCharacters_mjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./splitTextToCharacters.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/splitTextToCharacters.mjs");
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/resolveCharacters.mjs"
+/*!******************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/resolveCharacters.mjs ***!
+  \******************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   resolveCharacters: () => (/* binding */ resolveCharacters)
+/* harmony export */ });
+/* harmony import */ var _splitTextToCharacters_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./splitTextToCharacters.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/splitTextToCharacters.mjs");
+
+function resolveCharacters(chars) {
+  typeof chars == "string" && (chars = [chars]);
+  const result = [];
+  for (let i = 0, j = chars.length; i < j; i++) {
+    const item = chars[i];
+    if (Array.isArray(item)) {
+      if (item.length !== 2)
+        throw new Error(`[BitmapFont]: Invalid character range length, expecting 2 got ${item.length}.`);
+      const startCode = item[0].charCodeAt(0), endCode = item[1].charCodeAt(0);
+      if (endCode < startCode)
+        throw new Error("[BitmapFont]: Invalid character range.");
+      for (let i2 = startCode, j2 = endCode; i2 <= j2; i2++)
+        result.push(String.fromCharCode(i2));
+    } else
+      result.push(...(0,_splitTextToCharacters_mjs__WEBPACK_IMPORTED_MODULE_0__.splitTextToCharacters)(item));
+  }
+  if (result.length === 0)
+    throw new Error("[BitmapFont]: Empty set when resolving characters.");
+  return result;
+}
+;
+//# sourceMappingURL=resolveCharacters.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/splitTextToCharacters.mjs"
+/*!**********************************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/utils/splitTextToCharacters.mjs ***!
+  \**********************************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   splitTextToCharacters: () => (/* binding */ splitTextToCharacters)
+/* harmony export */ });
+function splitTextToCharacters(text) {
+  return Array.from ? Array.from(text) : text.split("");
+}
+;
+//# sourceMappingURL=splitTextToCharacters.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-html/lib/HTMLText.mjs"
+/*!*************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-html/lib/HTMLText.mjs ***!
+  \*************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   HTMLText: () => (/* binding */ HTMLText)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_sprite__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/sprite */ "../../frontend-common/game-core/node_modules/@pixi/sprite/lib/index.mjs");
+/* harmony import */ var _pixi_text__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/text */ "../../frontend-common/game-core/node_modules/@pixi/text/lib/index.mjs");
+/* harmony import */ var _HTMLTextStyle_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./HTMLTextStyle.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-html/lib/HTMLTextStyle.mjs");
+
+
+
+
+const _HTMLText = class _HTMLText2 extends _pixi_sprite__WEBPACK_IMPORTED_MODULE_1__.Sprite {
+  /**
+   * @param {string} [text] - Text contents
+   * @param {PIXI.HTMLTextStyle|PIXI.TextStyle|PIXI.ITextStyle} [style] - Style setting to use.
+   *        Strongly recommend using an HTMLTextStyle object. Providing a PIXI.TextStyle
+   *        will convert the TextStyle to an HTMLTextStyle and will no longer be linked.
+   */
+  constructor(text = "", style = {}) {
+    super(_pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.EMPTY), this._text = null, this._style = null, this._autoResolution = !0, this.localStyleID = -1, this.dirty = !1, this._updateID = 0, this.ownsStyle = !1;
+    const image = new Image(), texture = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Texture.from(image, {
+      scaleMode: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.SCALE_MODE,
+      resourceOptions: {
+        autoLoad: !1
+      }
+    });
+    texture.orig = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(), texture.trim = new _pixi_core__WEBPACK_IMPORTED_MODULE_0__.Rectangle(), this.texture = texture;
+    const nssvg = "http://www.w3.org/2000/svg", nsxhtml = "http://www.w3.org/1999/xhtml", svgRoot = document.createElementNS(nssvg, "svg"), foreignObject = document.createElementNS(nssvg, "foreignObject"), domElement = document.createElementNS(nsxhtml, "div"), styleElement = document.createElementNS(nsxhtml, "style");
+    foreignObject.setAttribute("width", "10000"), foreignObject.setAttribute("height", "10000"), foreignObject.style.overflow = "hidden", svgRoot.appendChild(foreignObject), this.maxWidth = _HTMLText2.defaultMaxWidth, this.maxHeight = _HTMLText2.defaultMaxHeight, this._domElement = domElement, this._styleElement = styleElement, this._svgRoot = svgRoot, this._foreignObject = foreignObject, this._foreignObject.appendChild(styleElement), this._foreignObject.appendChild(domElement), this._image = image, this._loadImage = new Image(), this._autoResolution = _HTMLText2.defaultAutoResolution, this._resolution = _HTMLText2.defaultResolution ?? _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.RESOLUTION, this.text = text, this.style = style;
+  }
+  /**
+   * Calculate the size of the output text without actually drawing it.
+   * This includes the `padding` in the `style` object.
+   * This can be used as a fast-pass to do things like text-fitting.
+   * @param {object} [overrides] - Overrides for the text, style, and resolution.
+   * @param {string} [overrides.text] - The text to measure, if not specified, the current text is used.
+   * @param {PIXI.HTMLTextStyle} [overrides.style] - The style to measure, if not specified, the current style is used.
+   * @param {number} [overrides.resolution] - The resolution to measure, if not specified, the current resolution is used.
+   * @returns {PIXI.ISize} Width and height of the measured text.
+   */
+  measureText(overrides) {
+    const { text, style, resolution } = Object.assign({
+      text: this._text,
+      style: this._style,
+      resolution: this._resolution
+    }, overrides);
+    Object.assign(this._domElement, {
+      innerHTML: text,
+      style: style.toCSS(resolution)
+    }), this._styleElement.textContent = style.toGlobalCSS(), document.body.appendChild(this._svgRoot);
+    const contentBounds = this._domElement.getBoundingClientRect();
+    this._svgRoot.remove();
+    const { width, height } = contentBounds;
+    (width > this.maxWidth || height > this.maxHeight) && console.warn("[HTMLText] Large expanse of text, increase HTMLText.maxWidth or HTMLText.maxHeight property.");
+    const contentWidth = Math.min(this.maxWidth, Math.ceil(width)), contentHeight = Math.min(this.maxHeight, Math.ceil(height));
+    return this._svgRoot.setAttribute("width", contentWidth.toString()), this._svgRoot.setAttribute("height", contentHeight.toString()), text !== this._text && (this._domElement.innerHTML = this._text), style !== this._style && (Object.assign(this._domElement, { style: this._style?.toCSS(resolution) }), this._styleElement.textContent = this._style?.toGlobalCSS()), {
+      width: contentWidth + style.padding * 2,
+      height: contentHeight + style.padding * 2
+    };
+  }
+  /**
+   * Manually refresh the text.
+   * @public
+   * @param {boolean} respectDirty - Whether to abort updating the
+   *        text if the Text isn't dirty and the function is called.
+   */
+  async updateText(respectDirty = !0) {
+    const { style, _image: image, _loadImage: loadImage } = this;
+    if (this.localStyleID !== style.styleID && (this.dirty = !0, this.localStyleID = style.styleID), !this.dirty && respectDirty)
+      return;
+    const { width, height } = this.measureText();
+    image.width = loadImage.width = Math.ceil(Math.max(1, width)), image.height = loadImage.height = Math.ceil(Math.max(1, height)), this._updateID++;
+    const updateID = this._updateID;
+    await new Promise((resolve) => {
+      loadImage.onload = async () => {
+        if (updateID < this._updateID) {
+          resolve();
+          return;
+        }
+        await style.onBeforeDraw(), image.src = loadImage.src, loadImage.onload = null, loadImage.src = "", this.updateTexture(), resolve();
+      };
+      const svgURL = new XMLSerializer().serializeToString(this._svgRoot);
+      loadImage.src = `data:image/svg+xml;charset=utf8,${encodeURIComponent(svgURL)}`;
+    });
+  }
+  /** The raw image element that is rendered under-the-hood. */
+  get source() {
+    return this._image;
+  }
+  /**
+   * Update the texture resource.
+   * @private
+   */
+  updateTexture() {
+    const { style, texture, _image: image, resolution } = this, { padding } = style, { baseTexture } = texture;
+    texture.trim.width = texture._frame.width = image.width / resolution, texture.trim.height = texture._frame.height = image.height / resolution, texture.trim.x = -padding, texture.trim.y = -padding, texture.orig.width = texture._frame.width - padding * 2, texture.orig.height = texture._frame.height - padding * 2, this._onTextureUpdate(), baseTexture.setRealSize(image.width, image.height, resolution), this.dirty = !1;
+  }
+  /**
+   * Renders the object using the WebGL renderer
+   * @param {PIXI.Renderer} renderer - The renderer
+   * @private
+   */
+  _render(renderer) {
+    this._autoResolution && this._resolution !== renderer.resolution && (this._resolution = renderer.resolution, this.dirty = !0), this.updateText(!0), super._render(renderer);
+  }
+  /**
+   * Renders the object using the Canvas Renderer.
+   * @private
+   * @param {PIXI.CanvasRenderer} renderer - The renderer
+   */
+  _renderCanvas(renderer) {
+    this._autoResolution && this._resolution !== renderer.resolution && (this._resolution = renderer.resolution, this.dirty = !0), this.updateText(!0), super._renderCanvas(renderer);
+  }
+  /**
+   * Get the local bounds.
+   * @param {PIXI.Rectangle} rect - Input rectangle.
+   * @returns {PIXI.Rectangle} Local bounds
+   */
+  getLocalBounds(rect) {
+    return this.updateText(!0), super.getLocalBounds(rect);
+  }
+  _calculateBounds() {
+    this.updateText(!0), this.calculateVertices(), this._bounds.addQuad(this.vertexData);
+  }
+  /**
+   * Handle dirty style changes
+   * @private
+   */
+  _onStyleChange() {
+    this.dirty = !0;
+  }
+  /**
+   * Destroy this Text object. Don't use after calling.
+   * @param {boolean|object} options - Same as Sprite destroy options.
+   */
+  destroy(options) {
+    typeof options == "boolean" && (options = { children: options }), options = Object.assign({}, _HTMLText2.defaultDestroyOptions, options), super.destroy(options);
+    const forceClear = null;
+    this.ownsStyle && this._style?.cleanFonts(), this._style = forceClear, this._svgRoot?.remove(), this._svgRoot = forceClear, this._domElement?.remove(), this._domElement = forceClear, this._foreignObject?.remove(), this._foreignObject = forceClear, this._styleElement?.remove(), this._styleElement = forceClear, this._loadImage.src = "", this._loadImage.onload = null, this._loadImage = forceClear, this._image.src = "", this._image = forceClear;
+  }
+  /**
+   * Get the width in pixels.
+   * @member {number}
+   */
+  get width() {
+    return this.updateText(!0), Math.abs(this.scale.x) * this._image.width / this.resolution;
+  }
+  set width(value) {
+    this.updateText(!0);
+    const s = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.sign(this.scale.x) || 1;
+    this.scale.x = s * value / this._image.width / this.resolution, this._width = value;
+  }
+  /**
+   * Get the height in pixels.
+   * @member {number}
+   */
+  get height() {
+    return this.updateText(!0), Math.abs(this.scale.y) * this._image.height / this.resolution;
+  }
+  set height(value) {
+    this.updateText(!0);
+    const s = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.sign(this.scale.y) || 1;
+    this.scale.y = s * value / this._image.height / this.resolution, this._height = value;
+  }
+  /** The base style to render with text. */
+  get style() {
+    return this._style;
+  }
+  set style(style) {
+    this._style !== style && (style = style || {}, style instanceof _HTMLTextStyle_mjs__WEBPACK_IMPORTED_MODULE_3__.HTMLTextStyle ? (this.ownsStyle = !1, this._style = style) : style instanceof _pixi_text__WEBPACK_IMPORTED_MODULE_2__.TextStyle ? (console.warn("[HTMLText] Cloning TextStyle, if this is not what you want, use HTMLTextStyle"), this.ownsStyle = !0, this._style = _HTMLTextStyle_mjs__WEBPACK_IMPORTED_MODULE_3__.HTMLTextStyle.from(style)) : (this.ownsStyle = !0, this._style = new _HTMLTextStyle_mjs__WEBPACK_IMPORTED_MODULE_3__.HTMLTextStyle(style)), this.localStyleID = -1, this.dirty = !0);
+  }
+  /**
+   * Contents of text. This can be HTML text and include tags.
+   * @example
+   * const text = new HTMLText('This is a <em>styled</em> text!');
+   * @member {string}
+   */
+  get text() {
+    return this._text;
+  }
+  set text(text) {
+    text = String(text === "" || text === null || text === void 0 ? " " : text), text = this.sanitiseText(text), this._text !== text && (this._text = text, this.dirty = !0);
+  }
+  /**
+   * The resolution / device pixel ratio of the canvas.
+   * This is set to automatically match the renderer resolution by default, but can be overridden by setting manually.
+   * @member {number}
+   * @default 1
+   */
+  get resolution() {
+    return this._resolution;
+  }
+  set resolution(value) {
+    this._autoResolution = !1, this._resolution !== value && (this._resolution = value, this.dirty = !0);
+  }
+  /**
+   * Sanitise text - replace `<br>` with `<br/>`, `&nbsp;` with `&#160;`
+   * @param text
+   * @see https://www.sitepoint.com/community/t/xhtml-1-0-transitional-xml-parsing-error-entity-nbsp-not-defined/3392/3
+   */
+  sanitiseText(text) {
+    return text.replace(/<br>/gi, "<br/>").replace(/<hr>/gi, "<hr/>").replace(/&nbsp;/gi, "&#160;");
+  }
+};
+_HTMLText.defaultDestroyOptions = {
+  texture: !0,
+  children: !1,
+  baseTexture: !0
+}, /** Default maxWidth, set at construction */
+_HTMLText.defaultMaxWidth = 2024, /** Default maxHeight, set at construction */
+_HTMLText.defaultMaxHeight = 2024, /** Default autoResolution for all HTMLText objects */
+_HTMLText.defaultAutoResolution = !0;
+let HTMLText = _HTMLText;
+
+//# sourceMappingURL=HTMLText.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-html/lib/HTMLTextStyle.mjs"
+/*!******************************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-html/lib/HTMLTextStyle.mjs ***!
+  \******************************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   HTMLTextStyle: () => (/* binding */ HTMLTextStyle)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_text__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/text */ "../../frontend-common/game-core/node_modules/@pixi/text/lib/index.mjs");
+
+
+const _HTMLTextStyle = class _HTMLTextStyle2 extends _pixi_text__WEBPACK_IMPORTED_MODULE_1__.TextStyle {
+  constructor() {
+    super(...arguments), this._fonts = [], this._overrides = [], this._stylesheet = "", this.fontsDirty = !1;
+  }
+  /**
+   * Convert a TextStyle to HTMLTextStyle
+   * @param originalStyle
+   * @example
+   * import {TextStyle } from 'pixi.js';
+   * import {HTMLTextStyle} from '@pixi/text-html';
+   * const style = new TextStyle();
+   * const htmlStyle = HTMLTextStyle.from(style);
+   */
+  static from(originalStyle) {
+    return new _HTMLTextStyle2(
+      Object.keys(_HTMLTextStyle2.defaultOptions).reduce((obj, prop) => ({ ...obj, [prop]: originalStyle[prop] }), {})
+    );
+  }
+  /** Clear the current font */
+  cleanFonts() {
+    this._fonts.length > 0 && (this._fonts.forEach((font) => {
+      URL.revokeObjectURL(font.src), font.refs--, font.refs === 0 && (font.fontFace && document.fonts.delete(font.fontFace), delete _HTMLTextStyle2.availableFonts[font.originalUrl]);
+    }), this.fontFamily = "Arial", this._fonts.length = 0, this.styleID++, this.fontsDirty = !0);
+  }
+  /**
+   * Because of how HTMLText renders, fonts need to be imported
+   * @param url
+   * @param options
+   */
+  loadFont(url, options = {}) {
+    const { availableFonts } = _HTMLTextStyle2;
+    if (availableFonts[url]) {
+      const font = availableFonts[url];
+      return this._fonts.push(font), font.refs++, this.styleID++, this.fontsDirty = !0, Promise.resolve();
+    }
+    return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.fetch(url).then((response) => response.blob()).then(async (blob) => new Promise((resolve, reject) => {
+      const src = URL.createObjectURL(blob), reader = new FileReader();
+      reader.onload = () => resolve([src, reader.result]), reader.onerror = reject, reader.readAsDataURL(blob);
+    })).then(async ([src, dataSrc]) => {
+      const font = Object.assign({
+        family: _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.basename(url, _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.path.extname(url)),
+        weight: "normal",
+        style: "normal",
+        display: "auto",
+        src,
+        dataSrc,
+        refs: 1,
+        originalUrl: url,
+        fontFace: null
+      }, options);
+      availableFonts[url] = font, this._fonts.push(font), this.styleID++;
+      const fontFace = new FontFace(font.family, `url(${font.src})`, {
+        weight: font.weight,
+        style: font.style,
+        display: font.display
+      });
+      font.fontFace = fontFace, await fontFace.load(), document.fonts.add(fontFace), await document.fonts.ready, this.styleID++, this.fontsDirty = !0;
+    });
+  }
+  /**
+   * Add a style override, this can be any CSS property
+   * it will override any built-in style. This is the
+   * property and the value as a string (e.g., `color: red`).
+   * This will override any other internal style.
+   * @param {string} value - CSS style(s) to add.
+   * @example
+   * style.addOverride('background-color: red');
+   */
+  addOverride(...value) {
+    const toAdd = value.filter((v) => !this._overrides.includes(v));
+    toAdd.length > 0 && (this._overrides.push(...toAdd), this.styleID++);
+  }
+  /**
+   * Remove any overrides that match the value.
+   * @param {string} value - CSS style to remove.
+   * @example
+   * style.removeOverride('background-color: red');
+   */
+  removeOverride(...value) {
+    const toRemove = value.filter((v) => this._overrides.includes(v));
+    toRemove.length > 0 && (this._overrides = this._overrides.filter((v) => !toRemove.includes(v)), this.styleID++);
+  }
+  /**
+   * Internally converts all of the style properties into CSS equivalents.
+   * @param scale
+   * @returns The CSS style string, for setting `style` property of root HTMLElement.
+   */
+  toCSS(scale) {
+    return [
+      `transform: scale(${scale})`,
+      "transform-origin: top left",
+      "display: inline-block",
+      `color: ${this.normalizeColor(this.fill)}`,
+      `font-size: ${this.fontSize}px`,
+      `font-family: ${this.fontFamily}`,
+      `font-weight: ${this.fontWeight}`,
+      `font-style: ${this.fontStyle}`,
+      `font-variant: ${this.fontVariant}`,
+      `letter-spacing: ${this.letterSpacing}px`,
+      `text-align: ${this.align}`,
+      `padding: ${this.padding}px`,
+      `white-space: ${this.whiteSpace}`,
+      ...this.lineHeight ? [`line-height: ${this.lineHeight}px`] : [],
+      ...this.wordWrap ? [
+        `word-wrap: ${this.breakWords ? "break-all" : "break-word"}`,
+        `max-width: ${this.wordWrapWidth}px`
+      ] : [],
+      ...this.strokeThickness ? [
+        `-webkit-text-stroke-width: ${this.strokeThickness}px`,
+        `-webkit-text-stroke-color: ${this.normalizeColor(this.stroke)}`,
+        `text-stroke-width: ${this.strokeThickness}px`,
+        `text-stroke-color: ${this.normalizeColor(this.stroke)}`,
+        "paint-order: stroke"
+      ] : [],
+      ...this.dropShadow ? [this.dropShadowToCSS()] : [],
+      ...this._overrides
+    ].join(";");
+  }
+  /** Get the font CSS styles from the loaded font, If available. */
+  toGlobalCSS() {
+    return this._fonts.reduce((result, font) => `${result}
+            @font-face {
+                font-family: "${font.family}";
+                src: url('${font.dataSrc}');
+                font-weight: ${font.weight};
+                font-style: ${font.style};
+                font-display: ${font.display};
+            }`, this._stylesheet);
+  }
+  /** Internal stylesheet contents, useful for creating rules for rendering */
+  get stylesheet() {
+    return this._stylesheet;
+  }
+  set stylesheet(value) {
+    this._stylesheet !== value && (this._stylesheet = value, this.styleID++);
+  }
+  /**
+   * Convert numerical colors into hex-strings
+   * @param color
+   */
+  normalizeColor(color) {
+    return Array.isArray(color) && (color = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.rgb2hex(color)), typeof color == "number" ? _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.hex2string(color) : color;
+  }
+  /** Convert the internal drop-shadow settings to CSS text-shadow */
+  dropShadowToCSS() {
+    let color = this.normalizeColor(this.dropShadowColor);
+    const alpha = this.dropShadowAlpha, x = Math.round(Math.cos(this.dropShadowAngle) * this.dropShadowDistance), y = Math.round(Math.sin(this.dropShadowAngle) * this.dropShadowDistance);
+    color.startsWith("#") && alpha < 1 && (color += (alpha * 255 | 0).toString(16).padStart(2, "0"));
+    const position = `${x}px ${y}px`;
+    return this.dropShadowBlur > 0 ? `text-shadow: ${position} ${this.dropShadowBlur}px ${color}` : `text-shadow: ${position} ${color}`;
+  }
+  /** Resets all properties to the defaults specified in TextStyle.prototype._default */
+  reset() {
+    Object.assign(this, _HTMLTextStyle2.defaultOptions);
+  }
+  /**
+   * Called after the image is loaded but before drawing to the canvas.
+   * Mostly used to handle Safari's font loading bug.
+   * @ignore
+   */
+  onBeforeDraw() {
+    const { fontsDirty: prevFontsDirty } = this;
+    return this.fontsDirty = !1, this.isSafari && this._fonts.length > 0 && prevFontsDirty ? new Promise((resolve) => setTimeout(resolve, 100)) : Promise.resolve();
+  }
+  /**
+   * Proving that Safari is the new IE
+   * @ignore
+   */
+  get isSafari() {
+    const { userAgent } = _pixi_core__WEBPACK_IMPORTED_MODULE_0__.settings.ADAPTER.getNavigator();
+    return /^((?!chrome|android).)*safari/i.test(userAgent);
+  }
+  set fillGradientStops(_value) {
+    console.warn("[HTMLTextStyle] fillGradientStops is not supported by HTMLText");
+  }
+  get fillGradientStops() {
+    return super.fillGradientStops;
+  }
+  set fillGradientType(_value) {
+    console.warn("[HTMLTextStyle] fillGradientType is not supported by HTMLText");
+  }
+  get fillGradientType() {
+    return super.fillGradientType;
+  }
+  set miterLimit(_value) {
+    console.warn("[HTMLTextStyle] miterLimit is not supported by HTMLText");
+  }
+  get miterLimit() {
+    return super.miterLimit;
+  }
+  set trim(_value) {
+    console.warn("[HTMLTextStyle] trim is not supported by HTMLText");
+  }
+  get trim() {
+    return super.trim;
+  }
+  set textBaseline(_value) {
+    console.warn("[HTMLTextStyle] textBaseline is not supported by HTMLText");
+  }
+  get textBaseline() {
+    return super.textBaseline;
+  }
+  set leading(_value) {
+    console.warn("[HTMLTextStyle] leading is not supported by HTMLText");
+  }
+  get leading() {
+    return super.leading;
+  }
+  set lineJoin(_value) {
+    console.warn("[HTMLTextStyle] lineJoin is not supported by HTMLText");
+  }
+  get lineJoin() {
+    return super.lineJoin;
+  }
+};
+_HTMLTextStyle.availableFonts = {}, /**
+* List of default options, these are largely the same as TextStyle,
+* with the exception of whiteSpace, which is set to 'normal' by default.
+*/
+_HTMLTextStyle.defaultOptions = {
+  /** Align */
+  align: "left",
+  /** Break words */
+  breakWords: !1,
+  /** Drop shadow */
+  dropShadow: !1,
+  /** Drop shadow alpha */
+  dropShadowAlpha: 1,
+  /**
+   * Drop shadow angle
+   * @type {number}
+   * @default Math.PI / 6
+   */
+  dropShadowAngle: Math.PI / 6,
+  /** Drop shadow blur */
+  dropShadowBlur: 0,
+  /** Drop shadow color */
+  dropShadowColor: "black",
+  /** Drop shadow distance */
+  dropShadowDistance: 5,
+  /** Fill */
+  fill: "black",
+  /** Font family */
+  fontFamily: "Arial",
+  /** Font size */
+  fontSize: 26,
+  /** Font style */
+  fontStyle: "normal",
+  /** Font variant */
+  fontVariant: "normal",
+  /** Font weight */
+  fontWeight: "normal",
+  /** Letter spacing */
+  letterSpacing: 0,
+  /** Line height */
+  lineHeight: 0,
+  /** Padding */
+  padding: 0,
+  /** Stroke */
+  stroke: "black",
+  /** Stroke thickness */
+  strokeThickness: 0,
+  /** White space */
+  whiteSpace: "normal",
+  /** Word wrap */
+  wordWrap: !1,
+  /** Word wrap width */
+  wordWrapWidth: 100
+};
+let HTMLTextStyle = _HTMLTextStyle;
+
+//# sourceMappingURL=HTMLTextStyle.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/@pixi/text-html/lib/index.mjs"
+/*!**********************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/@pixi/text-html/lib/index.mjs ***!
+  \**********************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   HTMLText: () => (/* reexport safe */ _HTMLText_mjs__WEBPACK_IMPORTED_MODULE_0__.HTMLText),
+/* harmony export */   HTMLTextStyle: () => (/* reexport safe */ _HTMLTextStyle_mjs__WEBPACK_IMPORTED_MODULE_1__.HTMLTextStyle)
+/* harmony export */ });
+/* harmony import */ var _HTMLText_mjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./HTMLText.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-html/lib/HTMLText.mjs");
+/* harmony import */ var _HTMLTextStyle_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HTMLTextStyle.mjs */ "../../frontend-common/game-core/node_modules/@pixi/text-html/lib/HTMLTextStyle.mjs");
+
 
 
 //# sourceMappingURL=index.mjs.map
@@ -116461,6 +129925,409 @@ function getPositionFromQuad(p, anchor, out) {
 
 /***/ },
 
+/***/ "../../frontend-common/game-core/node_modules/pixi.js/lib/filters.mjs"
+/*!****************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/pixi.js/lib/filters.mjs ***!
+  \****************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   filters: () => (/* binding */ filters)
+/* harmony export */ });
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_filter_alpha__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/filter-alpha */ "../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/index.mjs");
+/* harmony import */ var _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/filter-blur */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/index.mjs");
+/* harmony import */ var _pixi_filter_color_matrix__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @pixi/filter-color-matrix */ "../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/index.mjs");
+/* harmony import */ var _pixi_filter_displacement__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @pixi/filter-displacement */ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/index.mjs");
+/* harmony import */ var _pixi_filter_fxaa__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @pixi/filter-fxaa */ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/index.mjs");
+/* harmony import */ var _pixi_filter_noise__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @pixi/filter-noise */ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/index.mjs");
+
+
+
+
+
+
+
+const filters = {
+  /**
+   * @class
+   * @memberof PIXI.filters
+   * @deprecated since 7.1.0
+   * @see PIXI.AlphaFilter
+   */
+  AlphaFilter: _pixi_filter_alpha__WEBPACK_IMPORTED_MODULE_1__.AlphaFilter,
+  /**
+   * @class
+   * @memberof PIXI.filters
+   * @deprecated since 7.1.0
+   * @see PIXI.BlurFilter
+   */
+  BlurFilter: _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_2__.BlurFilter,
+  /**
+   * @class
+   * @memberof PIXI.filters
+   * @deprecated since 7.1.0
+   * @see PIXI.BlurFilterPass
+   */
+  BlurFilterPass: _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_2__.BlurFilterPass,
+  /**
+   * @class
+   * @memberof PIXI.filters
+   * @deprecated since 7.1.0
+   * @see PIXI.ColorMatrixFilter
+   */
+  ColorMatrixFilter: _pixi_filter_color_matrix__WEBPACK_IMPORTED_MODULE_3__.ColorMatrixFilter,
+  /**
+   * @class
+   * @memberof PIXI.filters
+   * @deprecated since 7.1.0
+   * @see PIXI.DisplacementFilter
+   */
+  DisplacementFilter: _pixi_filter_displacement__WEBPACK_IMPORTED_MODULE_4__.DisplacementFilter,
+  /**
+   * @class
+   * @memberof PIXI.filters
+   * @deprecated since 7.1.0
+   * @see PIXI.FXAAFilter
+   */
+  FXAAFilter: _pixi_filter_fxaa__WEBPACK_IMPORTED_MODULE_5__.FXAAFilter,
+  /**
+   * @class
+   * @memberof PIXI.filters
+   * @deprecated since 7.1.0
+   * @see PIXI.NoiseFilter
+   */
+  NoiseFilter: _pixi_filter_noise__WEBPACK_IMPORTED_MODULE_6__.NoiseFilter
+};
+Object.entries(filters).forEach(([key, FilterClass]) => {
+  Object.defineProperty(filters, key, {
+    get() {
+      return _pixi_core__WEBPACK_IMPORTED_MODULE_0__.utils.deprecation("7.1.0", `filters.${key} has moved to ${key}`), FilterClass;
+    }
+  });
+});
+
+//# sourceMappingURL=filters.mjs.map
+
+
+/***/ },
+
+/***/ "../../frontend-common/game-core/node_modules/pixi.js/lib/index.mjs"
+/*!**************************************************************************!*\
+  !*** ../../frontend-common/game-core/node_modules/pixi.js/lib/index.mjs ***!
+  \**************************************************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ALPHA_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ALPHA_MODES),
+/* harmony export */   AbstractMultiResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.AbstractMultiResource),
+/* harmony export */   AccessibilityManager: () => (/* reexport safe */ _pixi_accessibility__WEBPACK_IMPORTED_MODULE_4__.AccessibilityManager),
+/* harmony export */   AlphaFilter: () => (/* reexport safe */ _pixi_filter_alpha__WEBPACK_IMPORTED_MODULE_12__.AlphaFilter),
+/* harmony export */   AnimatedSprite: () => (/* reexport safe */ _pixi_sprite_animated__WEBPACK_IMPORTED_MODULE_24__.AnimatedSprite),
+/* harmony export */   Application: () => (/* reexport safe */ _pixi_app__WEBPACK_IMPORTED_MODULE_5__.Application),
+/* harmony export */   ArrayResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ArrayResource),
+/* harmony export */   Assets: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.Assets),
+/* harmony export */   AssetsClass: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.AssetsClass),
+/* harmony export */   Attribute: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Attribute),
+/* harmony export */   BLEND_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BLEND_MODES),
+/* harmony export */   BUFFER_BITS: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BUFFER_BITS),
+/* harmony export */   BUFFER_TYPE: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BUFFER_TYPE),
+/* harmony export */   BackgroundSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BackgroundSystem),
+/* harmony export */   BaseImageResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BaseImageResource),
+/* harmony export */   BasePrepare: () => (/* reexport safe */ _pixi_prepare__WEBPACK_IMPORTED_MODULE_22__.BasePrepare),
+/* harmony export */   BaseRenderTexture: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BaseRenderTexture),
+/* harmony export */   BaseTexture: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BaseTexture),
+/* harmony export */   BatchDrawCall: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BatchDrawCall),
+/* harmony export */   BatchGeometry: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BatchGeometry),
+/* harmony export */   BatchRenderer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BatchRenderer),
+/* harmony export */   BatchShaderGenerator: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BatchShaderGenerator),
+/* harmony export */   BatchSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BatchSystem),
+/* harmony export */   BatchTextureArray: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BatchTextureArray),
+/* harmony export */   BitmapFont: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.BitmapFont),
+/* harmony export */   BitmapFontData: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.BitmapFontData),
+/* harmony export */   BitmapText: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.BitmapText),
+/* harmony export */   BlobResource: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.BlobResource),
+/* harmony export */   BlurFilter: () => (/* reexport safe */ _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_13__.BlurFilter),
+/* harmony export */   BlurFilterPass: () => (/* reexport safe */ _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_13__.BlurFilterPass),
+/* harmony export */   Bounds: () => (/* reexport safe */ _pixi_display__WEBPACK_IMPORTED_MODULE_9__.Bounds),
+/* harmony export */   BrowserAdapter: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BrowserAdapter),
+/* harmony export */   Buffer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Buffer),
+/* harmony export */   BufferResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BufferResource),
+/* harmony export */   BufferSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.BufferSystem),
+/* harmony export */   CLEAR_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.CLEAR_MODES),
+/* harmony export */   COLOR_MASK_BITS: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.COLOR_MASK_BITS),
+/* harmony export */   Cache: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.Cache),
+/* harmony export */   CanvasResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.CanvasResource),
+/* harmony export */   Circle: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Circle),
+/* harmony export */   Color: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Color),
+/* harmony export */   ColorMatrixFilter: () => (/* reexport safe */ _pixi_filter_color_matrix__WEBPACK_IMPORTED_MODULE_14__.ColorMatrixFilter),
+/* harmony export */   CompressedTextureResource: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.CompressedTextureResource),
+/* harmony export */   Container: () => (/* reexport safe */ _pixi_display__WEBPACK_IMPORTED_MODULE_9__.Container),
+/* harmony export */   ContextSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ContextSystem),
+/* harmony export */   CountLimiter: () => (/* reexport safe */ _pixi_prepare__WEBPACK_IMPORTED_MODULE_22__.CountLimiter),
+/* harmony export */   CubeResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.CubeResource),
+/* harmony export */   DEG_TO_RAD: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.DEG_TO_RAD),
+/* harmony export */   DRAW_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.DRAW_MODES),
+/* harmony export */   DisplacementFilter: () => (/* reexport safe */ _pixi_filter_displacement__WEBPACK_IMPORTED_MODULE_15__.DisplacementFilter),
+/* harmony export */   DisplayObject: () => (/* reexport safe */ _pixi_display__WEBPACK_IMPORTED_MODULE_9__.DisplayObject),
+/* harmony export */   ENV: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ENV),
+/* harmony export */   Ellipse: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Ellipse),
+/* harmony export */   EventBoundary: () => (/* reexport safe */ _pixi_events__WEBPACK_IMPORTED_MODULE_10__.EventBoundary),
+/* harmony export */   EventSystem: () => (/* reexport safe */ _pixi_events__WEBPACK_IMPORTED_MODULE_10__.EventSystem),
+/* harmony export */   ExtensionType: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ExtensionType),
+/* harmony export */   Extract: () => (/* reexport safe */ _pixi_extract__WEBPACK_IMPORTED_MODULE_11__.Extract),
+/* harmony export */   FORMATS: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.FORMATS),
+/* harmony export */   FORMATS_TO_COMPONENTS: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.FORMATS_TO_COMPONENTS),
+/* harmony export */   FXAAFilter: () => (/* reexport safe */ _pixi_filter_fxaa__WEBPACK_IMPORTED_MODULE_16__.FXAAFilter),
+/* harmony export */   FederatedDisplayObject: () => (/* reexport safe */ _pixi_events__WEBPACK_IMPORTED_MODULE_10__.FederatedDisplayObject),
+/* harmony export */   FederatedEvent: () => (/* reexport safe */ _pixi_events__WEBPACK_IMPORTED_MODULE_10__.FederatedEvent),
+/* harmony export */   FederatedMouseEvent: () => (/* reexport safe */ _pixi_events__WEBPACK_IMPORTED_MODULE_10__.FederatedMouseEvent),
+/* harmony export */   FederatedPointerEvent: () => (/* reexport safe */ _pixi_events__WEBPACK_IMPORTED_MODULE_10__.FederatedPointerEvent),
+/* harmony export */   FederatedWheelEvent: () => (/* reexport safe */ _pixi_events__WEBPACK_IMPORTED_MODULE_10__.FederatedWheelEvent),
+/* harmony export */   FillStyle: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.FillStyle),
+/* harmony export */   Filter: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Filter),
+/* harmony export */   FilterState: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.FilterState),
+/* harmony export */   FilterSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.FilterSystem),
+/* harmony export */   Framebuffer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Framebuffer),
+/* harmony export */   FramebufferSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.FramebufferSystem),
+/* harmony export */   GC_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.GC_MODES),
+/* harmony export */   GLFramebuffer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.GLFramebuffer),
+/* harmony export */   GLProgram: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.GLProgram),
+/* harmony export */   GLTexture: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.GLTexture),
+/* harmony export */   GRAPHICS_CURVES: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.GRAPHICS_CURVES),
+/* harmony export */   GenerateTextureSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.GenerateTextureSystem),
+/* harmony export */   Geometry: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Geometry),
+/* harmony export */   GeometrySystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.GeometrySystem),
+/* harmony export */   Graphics: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.Graphics),
+/* harmony export */   GraphicsData: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.GraphicsData),
+/* harmony export */   GraphicsGeometry: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.GraphicsGeometry),
+/* harmony export */   HTMLText: () => (/* reexport safe */ _pixi_text_html__WEBPACK_IMPORTED_MODULE_29__.HTMLText),
+/* harmony export */   HTMLTextStyle: () => (/* reexport safe */ _pixi_text_html__WEBPACK_IMPORTED_MODULE_29__.HTMLTextStyle),
+/* harmony export */   IGLUniformData: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.IGLUniformData),
+/* harmony export */   INSTALLED: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.INSTALLED),
+/* harmony export */   INTERNAL_FORMATS: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.INTERNAL_FORMATS),
+/* harmony export */   INTERNAL_FORMAT_TO_BYTES_PER_PIXEL: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.INTERNAL_FORMAT_TO_BYTES_PER_PIXEL),
+/* harmony export */   ImageBitmapResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ImageBitmapResource),
+/* harmony export */   ImageResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ImageResource),
+/* harmony export */   LINE_CAP: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.LINE_CAP),
+/* harmony export */   LINE_JOIN: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.LINE_JOIN),
+/* harmony export */   LineStyle: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.LineStyle),
+/* harmony export */   LoaderParserPriority: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.LoaderParserPriority),
+/* harmony export */   MASK_TYPES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.MASK_TYPES),
+/* harmony export */   MIPMAP_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.MIPMAP_MODES),
+/* harmony export */   MSAA_QUALITY: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.MSAA_QUALITY),
+/* harmony export */   MaskData: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.MaskData),
+/* harmony export */   MaskSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.MaskSystem),
+/* harmony export */   Matrix: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Matrix),
+/* harmony export */   Mesh: () => (/* reexport safe */ _pixi_mesh__WEBPACK_IMPORTED_MODULE_19__.Mesh),
+/* harmony export */   MeshBatchUvs: () => (/* reexport safe */ _pixi_mesh__WEBPACK_IMPORTED_MODULE_19__.MeshBatchUvs),
+/* harmony export */   MeshGeometry: () => (/* reexport safe */ _pixi_mesh__WEBPACK_IMPORTED_MODULE_19__.MeshGeometry),
+/* harmony export */   MeshMaterial: () => (/* reexport safe */ _pixi_mesh__WEBPACK_IMPORTED_MODULE_19__.MeshMaterial),
+/* harmony export */   MultisampleSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.MultisampleSystem),
+/* harmony export */   NineSlicePlane: () => (/* reexport safe */ _pixi_mesh_extras__WEBPACK_IMPORTED_MODULE_20__.NineSlicePlane),
+/* harmony export */   NoiseFilter: () => (/* reexport safe */ _pixi_filter_noise__WEBPACK_IMPORTED_MODULE_17__.NoiseFilter),
+/* harmony export */   ObjectRenderer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ObjectRenderer),
+/* harmony export */   ObjectRendererSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ObjectRendererSystem),
+/* harmony export */   ObservablePoint: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ObservablePoint),
+/* harmony export */   PI_2: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.PI_2),
+/* harmony export */   PRECISION: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.PRECISION),
+/* harmony export */   ParticleContainer: () => (/* reexport safe */ _pixi_particle_container__WEBPACK_IMPORTED_MODULE_21__.ParticleContainer),
+/* harmony export */   ParticleRenderer: () => (/* reexport safe */ _pixi_particle_container__WEBPACK_IMPORTED_MODULE_21__.ParticleRenderer),
+/* harmony export */   PlaneGeometry: () => (/* reexport safe */ _pixi_mesh_extras__WEBPACK_IMPORTED_MODULE_20__.PlaneGeometry),
+/* harmony export */   PluginSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.PluginSystem),
+/* harmony export */   Point: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Point),
+/* harmony export */   Polygon: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Polygon),
+/* harmony export */   Prepare: () => (/* reexport safe */ _pixi_prepare__WEBPACK_IMPORTED_MODULE_22__.Prepare),
+/* harmony export */   Program: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Program),
+/* harmony export */   ProjectionSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ProjectionSystem),
+/* harmony export */   Quad: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Quad),
+/* harmony export */   QuadUv: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.QuadUv),
+/* harmony export */   RAD_TO_DEG: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.RAD_TO_DEG),
+/* harmony export */   RENDERER_TYPE: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.RENDERER_TYPE),
+/* harmony export */   Rectangle: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Rectangle),
+/* harmony export */   RenderTexture: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.RenderTexture),
+/* harmony export */   RenderTexturePool: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.RenderTexturePool),
+/* harmony export */   RenderTextureSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.RenderTextureSystem),
+/* harmony export */   Renderer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Renderer),
+/* harmony export */   ResizePlugin: () => (/* reexport safe */ _pixi_app__WEBPACK_IMPORTED_MODULE_5__.ResizePlugin),
+/* harmony export */   Resource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Resource),
+/* harmony export */   RopeGeometry: () => (/* reexport safe */ _pixi_mesh_extras__WEBPACK_IMPORTED_MODULE_20__.RopeGeometry),
+/* harmony export */   RoundedRectangle: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.RoundedRectangle),
+/* harmony export */   Runner: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Runner),
+/* harmony export */   SAMPLER_TYPES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.SAMPLER_TYPES),
+/* harmony export */   SCALE_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.SCALE_MODES),
+/* harmony export */   SHAPES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.SHAPES),
+/* harmony export */   SVGResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.SVGResource),
+/* harmony export */   ScissorSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ScissorSystem),
+/* harmony export */   Shader: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Shader),
+/* harmony export */   ShaderSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ShaderSystem),
+/* harmony export */   SimpleMesh: () => (/* reexport safe */ _pixi_mesh_extras__WEBPACK_IMPORTED_MODULE_20__.SimpleMesh),
+/* harmony export */   SimplePlane: () => (/* reexport safe */ _pixi_mesh_extras__WEBPACK_IMPORTED_MODULE_20__.SimplePlane),
+/* harmony export */   SimpleRope: () => (/* reexport safe */ _pixi_mesh_extras__WEBPACK_IMPORTED_MODULE_20__.SimpleRope),
+/* harmony export */   Sprite: () => (/* reexport safe */ _pixi_sprite__WEBPACK_IMPORTED_MODULE_23__.Sprite),
+/* harmony export */   SpriteMaskFilter: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.SpriteMaskFilter),
+/* harmony export */   Spritesheet: () => (/* reexport safe */ _pixi_spritesheet__WEBPACK_IMPORTED_MODULE_26__.Spritesheet),
+/* harmony export */   StartupSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.StartupSystem),
+/* harmony export */   State: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.State),
+/* harmony export */   StateSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.StateSystem),
+/* harmony export */   StencilSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.StencilSystem),
+/* harmony export */   SystemManager: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.SystemManager),
+/* harmony export */   TARGETS: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TARGETS),
+/* harmony export */   TEXT_GRADIENT: () => (/* reexport safe */ _pixi_text__WEBPACK_IMPORTED_MODULE_27__.TEXT_GRADIENT),
+/* harmony export */   TYPES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TYPES),
+/* harmony export */   TYPES_TO_BYTES_PER_COMPONENT: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.TYPES_TO_BYTES_PER_COMPONENT),
+/* harmony export */   TYPES_TO_BYTES_PER_PIXEL: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.TYPES_TO_BYTES_PER_PIXEL),
+/* harmony export */   TemporaryDisplayObject: () => (/* reexport safe */ _pixi_display__WEBPACK_IMPORTED_MODULE_9__.TemporaryDisplayObject),
+/* harmony export */   Text: () => (/* reexport safe */ _pixi_text__WEBPACK_IMPORTED_MODULE_27__.Text),
+/* harmony export */   TextFormat: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.TextFormat),
+/* harmony export */   TextMetrics: () => (/* reexport safe */ _pixi_text__WEBPACK_IMPORTED_MODULE_27__.TextMetrics),
+/* harmony export */   TextStyle: () => (/* reexport safe */ _pixi_text__WEBPACK_IMPORTED_MODULE_27__.TextStyle),
+/* harmony export */   Texture: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Texture),
+/* harmony export */   TextureGCSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TextureGCSystem),
+/* harmony export */   TextureMatrix: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TextureMatrix),
+/* harmony export */   TextureSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TextureSystem),
+/* harmony export */   TextureUvs: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TextureUvs),
+/* harmony export */   Ticker: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Ticker),
+/* harmony export */   TickerPlugin: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TickerPlugin),
+/* harmony export */   TilingSprite: () => (/* reexport safe */ _pixi_sprite_tiling__WEBPACK_IMPORTED_MODULE_25__.TilingSprite),
+/* harmony export */   TilingSpriteRenderer: () => (/* reexport safe */ _pixi_sprite_tiling__WEBPACK_IMPORTED_MODULE_25__.TilingSpriteRenderer),
+/* harmony export */   TimeLimiter: () => (/* reexport safe */ _pixi_prepare__WEBPACK_IMPORTED_MODULE_22__.TimeLimiter),
+/* harmony export */   Transform: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.Transform),
+/* harmony export */   TransformFeedback: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TransformFeedback),
+/* harmony export */   TransformFeedbackSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.TransformFeedbackSystem),
+/* harmony export */   UPDATE_PRIORITY: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.UPDATE_PRIORITY),
+/* harmony export */   UniformGroup: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.UniformGroup),
+/* harmony export */   VERSION: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.VERSION),
+/* harmony export */   VideoResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.VideoResource),
+/* harmony export */   ViewSystem: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ViewSystem),
+/* harmony export */   ViewableBuffer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.ViewableBuffer),
+/* harmony export */   WRAP_MODES: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.WRAP_MODES),
+/* harmony export */   XMLFormat: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.XMLFormat),
+/* harmony export */   XMLStringFormat: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.XMLStringFormat),
+/* harmony export */   accessibleTarget: () => (/* reexport safe */ _pixi_accessibility__WEBPACK_IMPORTED_MODULE_4__.accessibleTarget),
+/* harmony export */   autoDetectFormat: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.autoDetectFormat),
+/* harmony export */   autoDetectRenderer: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.autoDetectRenderer),
+/* harmony export */   autoDetectResource: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.autoDetectResource),
+/* harmony export */   cacheTextureArray: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.cacheTextureArray),
+/* harmony export */   checkDataUrl: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.checkDataUrl),
+/* harmony export */   checkExtension: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.checkExtension),
+/* harmony export */   checkMaxIfStatementsInShader: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.checkMaxIfStatementsInShader),
+/* harmony export */   convertToList: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.convertToList),
+/* harmony export */   copySearchParams: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.copySearchParams),
+/* harmony export */   createStringVariations: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.createStringVariations),
+/* harmony export */   createTexture: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.createTexture),
+/* harmony export */   createUBOElements: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.createUBOElements),
+/* harmony export */   curves: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.curves),
+/* harmony export */   defaultFilterVertex: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.defaultFilterVertex),
+/* harmony export */   defaultVertex: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.defaultVertex),
+/* harmony export */   detectAvif: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.detectAvif),
+/* harmony export */   detectCompressedTextures: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.detectCompressedTextures),
+/* harmony export */   detectDefaults: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.detectDefaults),
+/* harmony export */   detectMp4: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.detectMp4),
+/* harmony export */   detectOgv: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.detectOgv),
+/* harmony export */   detectWebm: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.detectWebm),
+/* harmony export */   detectWebp: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.detectWebp),
+/* harmony export */   extensions: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.extensions),
+/* harmony export */   filters: () => (/* reexport safe */ _filters_mjs__WEBPACK_IMPORTED_MODULE_3__.filters),
+/* harmony export */   generateProgram: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.generateProgram),
+/* harmony export */   generateUniformBufferSync: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.generateUniformBufferSync),
+/* harmony export */   getFontFamilyName: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.getFontFamilyName),
+/* harmony export */   getTestContext: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.getTestContext),
+/* harmony export */   getUBOData: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.getUBOData),
+/* harmony export */   graphicsUtils: () => (/* reexport safe */ _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__.graphicsUtils),
+/* harmony export */   groupD8: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.groupD8),
+/* harmony export */   isMobile: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.isMobile),
+/* harmony export */   isSingleItem: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.isSingleItem),
+/* harmony export */   loadBitmapFont: () => (/* reexport safe */ _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__.loadBitmapFont),
+/* harmony export */   loadDDS: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.loadDDS),
+/* harmony export */   loadImageBitmap: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.loadImageBitmap),
+/* harmony export */   loadJson: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.loadJson),
+/* harmony export */   loadKTX: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.loadKTX),
+/* harmony export */   loadSVG: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.loadSVG),
+/* harmony export */   loadTextures: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.loadTextures),
+/* harmony export */   loadTxt: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.loadTxt),
+/* harmony export */   loadVideo: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.loadVideo),
+/* harmony export */   loadWebFont: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.loadWebFont),
+/* harmony export */   parseDDS: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.parseDDS),
+/* harmony export */   parseKTX: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.parseKTX),
+/* harmony export */   resolveCompressedTextureUrl: () => (/* reexport safe */ _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__.resolveCompressedTextureUrl),
+/* harmony export */   resolveTextureUrl: () => (/* reexport safe */ _pixi_assets__WEBPACK_IMPORTED_MODULE_6__.resolveTextureUrl),
+/* harmony export */   settings: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.settings),
+/* harmony export */   spritesheetAsset: () => (/* reexport safe */ _pixi_spritesheet__WEBPACK_IMPORTED_MODULE_26__.spritesheetAsset),
+/* harmony export */   uniformParsers: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.uniformParsers),
+/* harmony export */   unsafeEvalSupported: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.unsafeEvalSupported),
+/* harmony export */   utils: () => (/* reexport safe */ _pixi_core__WEBPACK_IMPORTED_MODULE_8__.utils)
+/* harmony export */ });
+/* harmony import */ var _pixi_mixin_cache_as_bitmap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @pixi/mixin-cache-as-bitmap */ "../../frontend-common/game-core/node_modules/@pixi/mixin-cache-as-bitmap/lib/index.mjs");
+/* harmony import */ var _pixi_mixin_get_child_by_name__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @pixi/mixin-get-child-by-name */ "../../frontend-common/game-core/node_modules/@pixi/mixin-get-child-by-name/lib/index.mjs");
+/* harmony import */ var _pixi_mixin_get_global_position__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @pixi/mixin-get-global-position */ "../../frontend-common/game-core/node_modules/@pixi/mixin-get-global-position/lib/index.mjs");
+/* harmony import */ var _filters_mjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./filters.mjs */ "../../frontend-common/game-core/node_modules/pixi.js/lib/filters.mjs");
+/* harmony import */ var _pixi_accessibility__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @pixi/accessibility */ "../../frontend-common/game-core/node_modules/@pixi/accessibility/lib/index.mjs");
+/* harmony import */ var _pixi_app__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @pixi/app */ "../../frontend-common/game-core/node_modules/@pixi/app/lib/index.mjs");
+/* harmony import */ var _pixi_assets__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @pixi/assets */ "../../frontend-common/game-core/node_modules/@pixi/assets/lib/index.mjs");
+/* harmony import */ var _pixi_compressed_textures__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @pixi/compressed-textures */ "../../frontend-common/game-core/node_modules/@pixi/compressed-textures/lib/index.mjs");
+/* harmony import */ var _pixi_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @pixi/core */ "../../frontend-common/game-core/node_modules/@pixi/core/lib/index.mjs");
+/* harmony import */ var _pixi_display__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @pixi/display */ "../../frontend-common/game-core/node_modules/@pixi/display/lib/index.mjs");
+/* harmony import */ var _pixi_events__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @pixi/events */ "../../frontend-common/game-core/node_modules/@pixi/events/lib/index.mjs");
+/* harmony import */ var _pixi_extract__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @pixi/extract */ "../../frontend-common/game-core/node_modules/@pixi/extract/lib/index.mjs");
+/* harmony import */ var _pixi_filter_alpha__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @pixi/filter-alpha */ "../../frontend-common/game-core/node_modules/@pixi/filter-alpha/lib/index.mjs");
+/* harmony import */ var _pixi_filter_blur__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @pixi/filter-blur */ "../../frontend-common/game-core/node_modules/@pixi/filter-blur/lib/index.mjs");
+/* harmony import */ var _pixi_filter_color_matrix__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @pixi/filter-color-matrix */ "../../frontend-common/game-core/node_modules/@pixi/filter-color-matrix/lib/index.mjs");
+/* harmony import */ var _pixi_filter_displacement__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @pixi/filter-displacement */ "../../frontend-common/game-core/node_modules/@pixi/filter-displacement/lib/index.mjs");
+/* harmony import */ var _pixi_filter_fxaa__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @pixi/filter-fxaa */ "../../frontend-common/game-core/node_modules/@pixi/filter-fxaa/lib/index.mjs");
+/* harmony import */ var _pixi_filter_noise__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @pixi/filter-noise */ "../../frontend-common/game-core/node_modules/@pixi/filter-noise/lib/index.mjs");
+/* harmony import */ var _pixi_graphics__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @pixi/graphics */ "../../frontend-common/game-core/node_modules/@pixi/graphics/lib/index.mjs");
+/* harmony import */ var _pixi_mesh__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @pixi/mesh */ "../../frontend-common/game-core/node_modules/@pixi/mesh/lib/index.mjs");
+/* harmony import */ var _pixi_mesh_extras__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @pixi/mesh-extras */ "../../frontend-common/game-core/node_modules/@pixi/mesh-extras/lib/index.mjs");
+/* harmony import */ var _pixi_particle_container__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @pixi/particle-container */ "../../frontend-common/game-core/node_modules/@pixi/particle-container/lib/index.mjs");
+/* harmony import */ var _pixi_prepare__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @pixi/prepare */ "../../frontend-common/game-core/node_modules/@pixi/prepare/lib/index.mjs");
+/* harmony import */ var _pixi_sprite__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @pixi/sprite */ "../../frontend-common/game-core/node_modules/@pixi/sprite/lib/index.mjs");
+/* harmony import */ var _pixi_sprite_animated__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @pixi/sprite-animated */ "../../frontend-common/game-core/node_modules/@pixi/sprite-animated/lib/index.mjs");
+/* harmony import */ var _pixi_sprite_tiling__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @pixi/sprite-tiling */ "../../frontend-common/game-core/node_modules/@pixi/sprite-tiling/lib/index.mjs");
+/* harmony import */ var _pixi_spritesheet__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @pixi/spritesheet */ "../../frontend-common/game-core/node_modules/@pixi/spritesheet/lib/index.mjs");
+/* harmony import */ var _pixi_text__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @pixi/text */ "../../frontend-common/game-core/node_modules/@pixi/text/lib/index.mjs");
+/* harmony import */ var _pixi_text_bitmap__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @pixi/text-bitmap */ "../../frontend-common/game-core/node_modules/@pixi/text-bitmap/lib/index.mjs");
+/* harmony import */ var _pixi_text_html__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @pixi/text-html */ "../../frontend-common/game-core/node_modules/@pixi/text-html/lib/index.mjs");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//# sourceMappingURL=index.mjs.map
+
+
+/***/ },
+
 /***/ "./node_modules/earcut/src/earcut.js"
 /*!*******************************************!*\
   !*** ./node_modules/earcut/src/earcut.js ***!
@@ -117540,6 +131407,16 @@ function ensureScratch(n) {
 /******/ 	}
 /******/ 	
 /************************************************************************/
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		const getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
+/******/ 	
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	// define getter/value functions for harmony exports
 /******/ 	__webpack_require__.d = (exports, definition) => {

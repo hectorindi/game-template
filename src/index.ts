@@ -1,5 +1,5 @@
 import * as PIXI from "pixi.js";
-import GameCore, { Utils } from "game-core";
+import GameCore, { Engine, Utils } from "game-core";
 import { GameMain } from "./GameMain";
 
 (window as any).pixi = PIXI;
@@ -30,7 +30,7 @@ GameCore.initializeEngine(
   () => {
     setupBeforeGame(GameCore.engine);
 
-    const game: GameMain = new GameMain();
-    game.startup(game.load, GameCore.engine?.content?.mainload, true, null);
+    const game: GameMain = new GameMain('mainGame');
+    game.startup(game.load.bind(game), Engine?.getInstance().content?.mainload, true, null);
   }
 );

@@ -8,6 +8,7 @@ module.exports = (env, argv) => {
     mode: isDev ? "development" : "production",
     entry: "./src/index.ts",
     devtool: isDev ? "source-map" : false,
+    cache: isDev ? false : { type: "filesystem" },
     output: {
       filename: "bundle.js",
       path: path.resolve(__dirname, "dist"),
@@ -30,9 +31,17 @@ module.exports = (env, argv) => {
         },
       ],
     },
+    watchOptions: {
+      // linked packages resolve into node_modules, so this skips them
+      ignored: /node_modules/,
+    },
     devServer: {
       port: 8080,
       open: true,
+      hot: false,
+      liveReload: true,
+      static: { directory: path.resolve(__dirname, "dist") },
+      watchFiles: ["src/**/*", "index.html", "css/**/*"],
     },
     plugins: [
       new CopyPlugin({
